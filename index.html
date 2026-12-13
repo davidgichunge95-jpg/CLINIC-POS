@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CLINIC POS</title>
+<meta name="theme-color" content="#0E7490">
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:#ECFEFF}
+.top{background:#0E7490;color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.langBtn{background:#fff;color:#0E7490;border:0;padding:6px 10px;border-radius:20px;font-weight:bold;cursor:pointer;font-size:12px}
+.switchBtn{background:#F59E0B;color:#fff;border:0;padding:7px 10px;border-radius:20px;font-weight:bold;cursor:pointer;font-size:12px}
+.backBtn{background:#10B981;color:#fff;border:0;padding:7px 10px;border-radius:20px;font-weight:bold;cursor:pointer;font-size:12px}
+.nav{display:flex;gap:8px;padding:10px;overflow-x:auto;background:#fff;position:sticky;top:52px;z-index:9}
+.nav button{border:0;padding:10px 14px;border-radius:20px;background:#CFFAFE;font-weight:bold;white-space:nowrap;cursor:pointer}
+.nav button.active{background:#0E7490;color:#fff}
+.wrap{padding:12px;max-width:1050px;margin:auto}
+.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px}
+.stat{border-radius:14px;padding:14px;color:#fff}.stat small{opacity:.85}.stat h2{margin:6px 0 0;font-size:20px}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid #ddd;border-radius:12px;margin:6px 0;font-size:15px}
+textarea{min-height:70px}
+.passWrap{position:relative}.passWrap input{padding-right:44px}.eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:#CFFAFE;padding:7px 10px;border-radius:10px;cursor:pointer}
+.btn{background:#0E7490;color:#fff;border:0;padding:13px;border-radius:14px;font-weight:bold;width:100%;cursor:pointer;font-size:15px}
+.btn2{background:#F59E0B}.btn3{background:#EF4444}.btnG{background:#10B981}.btnW{background:#25D366}.btnGray{background:#6B7280}.btnPurple{background:#7C3AED}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.item{display:flex;justify-content:space-between;align-items:center;padding:12px;border:1px solid #eee;border-radius:14px;margin:6px 0;background:#fff}
+.badge{font-size:11px;padding:4px 8px;border-radius:20px;font-weight:bold}
+.badge-wait{background:#FEF3C7;color:#92400E}.badge-done{background:#DCFCE7;color:#166534}.badge-today{background:#DBEAFE;color:#1E40AF}.badge-tom{background:#EDE9FE;color:#4C1D95}
+.hidden{display:none}.center{text-align:center}
+.loginBox{max-width:440px;margin:40px auto;background:#fff;border-radius:22px;padding:24px;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+.bigLogo{width:72px;height:72px;background:#0E7490;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;margin:auto}
+.bigBtn{padding:18px;border-radius:16px;font-size:17px;font-weight:bold;border:2px solid #0E7490;cursor:pointer;width:100%;margin:6px 0}
+.adminBtn{background:#0E7490;color:#fff}.opBtn{background:#fff;color:#0E7490}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px;text-align:left;border-bottom:1px solid #eee}
+.permBox{border:1.5px solid #CFFAFE;border-radius:12px;padding:10px;margin:6px 0}.permBox label{display:block;margin:5px 0;font-size:14px}.permBox input{width:auto;margin-right:8px}
+.noteBox{background:#FFFBEB;border:2px dashed #F59E0B;border-radius:14px;padding:14px;margin-top:10px}
+.rxBox{background:#F0FDF4;border:2px solid #10B981;border-radius:14px;padding:14px}
+@media(max-width:600px){.grid,.grid3,.grid4{grid-template-columns:1fr 1fr}.stat h2{font-size:18px}}
+@media print{body *{visibility:hidden}#printArea,#printArea *{visibility:visible}#printArea{position:absolute;left:0;top:0;width:100%;padding:20px}}
+</style>
+</head>
+<body>
+
+<div id="loginSelect"><div class="loginBox"><div style="text-align:right"><button type="button" id="langBtnLogin" style="background:#CFFAFE;border:0;padding:6px 12px;border-radius:20px;font-weight:bold;cursor:pointer">Kiswahili 🇹🇿</button></div><div class="bigLogo">🏥</div><h2 class="center" style="color:#0E7490">CLINIC POS</h2><p class="center" style="color:#666;margin-top:0">Health • Care • Life</p><button type="button" class="bigBtn adminBtn" id="btnAdmin">🔐 ADMIN PANEL</button><button type="button" class="bigBtn opBtn" id="btnOperator">👤 RECEPTION / NURSE</button><p class="center" style="font-size:12px;color:#999;margin-top:14px" id="selectPanelText">Select your panel to continue</p></div></div>
+
+<div id="loginForm" class="hidden"><div class="loginBox"><div class="bigLogo" id="loginIcon">🔐</div><h2 class="center" id="loginTitle" style="color:#0E7490">ADMIN PANEL</h2><p class="center" style="color:#666;font-size:13px" id="loginSub">Enter your password</p><label>Password</label><div class="passWrap"><input id="loginPass" type="password" placeholder="Enter Password"><button type="button" class="eye" onclick="toggleEye('loginPass',this)">👁️</button></div><button type="button" class="btn" id="btnLogin">LOGIN →</button><p class="center" style="margin-top:12px"><a href="#" id="backLink" style="color:#999;font-size:13px">Back</a></p></div></div>
+
+<div id="app" class="hidden">
+<div class="top"><div><b>🏥 CLINIC POS</b><br><small id="userLabel"></small><br><small id="viewLabel" style="background:#F59E0B;padding:2px 8px;border-radius:10px;color:#fff;display:none">VIEWING AS RECEPTION</small><br><small id="todayLabel"></small></div><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><button type="button" id="langBtnTop" class="langBtn">SW 🇹🇿</button><button type="button" id="switchBtn" class="switchBtn hidden">👤 View as Reception</button><button type="button" id="backAdminBtn" class="backBtn hidden">↩ Back to Admin</button><button type="button" onclick="logout()" style="background:#fff;color:#0E7490;border:0;padding:8px 12px;border-radius:20px;font-weight:bold">Logout</button></div></div>
+<div class="nav" id="mainNav">
+<button type="button" data-nav="home" class="active">🏠 Home</button>
+<button type="button" data-nav="patients">👥 Patients</button>
+<button type="button" data-nav="appoint">📅 Appointments</button>
+<button type="button" data-nav="consult">🩺 Consultation</button>
+<button type="button" data-nav="services">💊 Services & Lab</button>
+<button type="button" data-nav="payments">💰 Payments</button>
+<button type="button" data-nav="doctors">👨‍⚕️ Doctors</button>
+<button type="button" data-nav="reports">📊 Reports</button>
+<button type="button" data-nav="admin" id="n-admin">⚙️ Admin</button>
+</div>
+<div class="wrap">
+
+<div id="p-home">
+<div id="todayAppBox"></div>
+<div id="homeAdminStats"></div><div id="homeOpStats"></div>
+<div class="card"><h3>⚡ Quick Actions</h3><div class="row"><button type="button" class="btn" onclick="show('patients')">➕ New Patient</button><button type="button" class="btn btnG" onclick="show('appoint')">📅 Book Appointment</button></div><div class="row" style="margin-top:8px"><button type="button" class="btn btn2" onclick="show('consult')">🩺 Start Consultation</button><button type="button" class="btn btnPurple" onclick="show('payments')">💰 Receive Payment</button></div></div>
+<div class="card"><h3>📅 Today's Appointments</h3><div id="homeApp"></div></div>
+<div class="card"><h3>🕐 Recent Visits</h3><div id="recentVisits"></div></div>
+<div class="card"><h3>💊 Next Appointments - Coming Up</h3><div id="homeNextApp"></div></div>
+</div>
+
+<div id="p-patients" class="hidden">
+<div class="card"><h3>➕ Register / Edit Patient</h3>
+<input id="ptName" placeholder="Full Name *"><div class="row"><input id="ptPhone" placeholder="Phone *"><input id="ptAge" type="number" placeholder="Age"></div>
+<div class="row"><select id="ptGender"><option>Male</option><option>Female</option><option>Other</option></select><input id="ptID" placeholder="ID / NIDA"></div>
+<input id="ptArea" placeholder="Area / Village"><input id="ptKin" placeholder="Next of Kin + Phone"><select id="ptBlood"><option value="">Blood Group (Optional)</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select>
+<textarea id="ptHistory" placeholder="Medical History / Allergies / Chronic Illness"></textarea>
+<label style="font-size:13px;font-weight:bold">📅 Registration Date</label><input id="ptDate" type="date">
+<button type="button" class="btn" onclick="savePatient()">💾 SAVE PATIENT</button></div>
+<div class="card"><h3>👥 All Patients</h3><input id="ptSearch" placeholder="🔍 Search name / phone..." oninput="renderPatients()"><div id="ptList"></div></div>
+</div>
+
+<div id="p-appoint" class="hidden">
+<div class="card" style="border:2px solid #0E7490"><h3>📅 Book Appointment</h3>
+<label>Select Patient</label><select id="apPatient"></select>
+<label>Doctor</label><select id="apDoctor"></select>
+<label>Service / Reason</label><select id="apService"></select>
+<div class="row"><div><label>📅 Date</label><input id="apDate" type="date"></div><div><label>🕐 Time</label><input id="apTime" type="time" value="09:00"></div></div>
+<textarea id="apNotes" placeholder="Notes / Symptoms"></textarea>
+<button type="button" class="btn btnG" onclick="saveAppointment()">📅 BOOK APPOINTMENT</button></div>
+<div class="card"><h3>📅 All Appointments</h3><div class="row"><button type="button" class="btn" onclick="filterApp='all';renderApp()">All</button><button type="button" class="btn btn2" onclick="filterApp='today';renderApp()">Today</button><button type="button" class="btn btnPurple" onclick="filterApp='upcoming';renderApp()">Upcoming</button></div><div id="apList" style="margin-top:10px"></div></div>
+<div class="card hidden" id="nextNoteCard"><h3>📝 Next Appointment Note - Print This</h3><div id="printArea"></div><div class="row" style="margin-top:10px"><button type="button" class="btn" onclick="window.print()">🖨️ Print / Save as PDF</button><button type="button" class="btn btnW" onclick="sendNextAppWA()">📱 Send via WhatsApp</button></div><button type="button" class="btn btnGray" style="margin-top:8px" onclick="copyNextNote()">📋 Copy Note Text</button></div>
+</div>
+
+<div id="p-consult" class="hidden">
+<div class="card"><h3>🩺 New Consultation</h3>
+<label>Patient</label><select id="csPatient"></select><label>Doctor</label><select id="csDoctor"></select>
+<div class="grid4"><div><label>🌡 Temp °C</label><input id="vTemp" placeholder="36.5"></div><div><label>❤️ BP</label><input id="vBP" placeholder="120/80"></div><div><label>⚖️ Weight Kg</label><input id="vWeight" placeholder="65"></div><div><label>🩸 Sugar</label><input id="vSugar" placeholder="5.4"></div></div>
+<div class="row"><div><label>💓 Pulse</label><input id="vPulse" placeholder="72"></div><div><label>🫁 Oxygen %</label><input id="vOxy" placeholder="98"></div></div>
+<label>Symptoms / Complaints</label><textarea id="csSymptoms" placeholder="e.g Fever, headache 3 days"></textarea>
+<label>Diagnosis</label><textarea id="csDiag" placeholder="e.g Malaria, Typhoid"></textarea>
+<label>💊 Prescription / Treatment</label><textarea id="csRx" placeholder="e.g Coartem 24s - 2x daily 3 days, Paracetamol 500mg"></textarea>
+<label>📅 Next Appointment Date</label><input id="csNextDate" type="date"><input id="csNextTime" type="time" value="09:00">
+<label>Consultation Fee KSh</label><input id="csFee" type="number" value="500"><select id="csPay"><option value="Cash">Cash</option><option value="M-Pesa">M-Pesa</option><option value="Debt">Debt / Insurance</option></select>
+<button type="button" class="btn btnG" onclick="saveConsult()">✅ SAVE CONSULTATION + PRINT NOTE</button></div>
+<div class="card"><h3>📋 Visit History</h3><div id="visitList"></div></div>
+</div>
+
+<div id="p-services" class="hidden">
+<div class="card"><h3>➕ Add Service / Lab Test</h3><input id="svName" placeholder="Service Name e.g Malaria Test"><input id="svPrice" type="number" placeholder="Price KSh"><input id="svCost" type="number" placeholder="Cost KSh"><select id="svCat"><option>Consultation</option><option>Lab Test</option><option>Scan / Ultrasound</option><option>Dental</option><option>Eye Care</option><option>Family Planning</option><option>Antenatal</option><option>Vaccination</option><option>Minor Surgery</option><option>Pharmacy</option></select><button type="button" class="btn" onclick="saveService()">💾 SAVE SERVICE</button></div>
+<div class="card"><h3>All Services</h3><div id="svList"></div></div>
+</div>
+
+<div id="p-payments" class="hidden">
+<div class="card" style="border:2px solid #10B981"><h3>💰 Payments Summary</h3><div class="grid3"><div class="stat" style="background:#0E7490"><small>Today Collection</small><h2 id="payToday">KSh 0</h2></div><div class="stat" style="background:#10B981"><small>This Month</small><h2 id="payMonth">KSh 0</h2></div><div class="stat" style="background:#EF4444"><small>Unpaid / Debts</small><h2 id="payDebt">KSh 0</h2></div></div></div>
+<div class="card"><h3>💰 Record Payment</h3><label>Patient</label><select id="payPatient"></select><input id="payAmount" type="number" placeholder="Amount KSh"><input id="payFor" placeholder="For what? e.g Consultation, Lab"><select id="payMethod"><option>Cash</option><option>M-Pesa</option><option>Debt</option><option>Insurance / NHIF</option></select><label>📅 Date</label><input id="payDate" type="date"><button type="button" class="btn btnG" onclick="addPayment()">💾 SAVE PAYMENT</button></div>
+<div class="card"><h3>All Payments</h3><div id="payList"></div></div>
+</div>
+
+<div id="p-doctors" class="hidden">
+<div class="card"><h3>👨‍⚕️ Add Doctor</h3><input id="docName" placeholder="Doctor Name"><input id="docSpec" placeholder="Speciality e.g General, Paediatric"><input id="docPhone" placeholder="Phone"><input id="docFee" type="number" placeholder="Consultation Fee"><button type="button" class="btn" onclick="addDoctor()">➕ Add Doctor</button></div>
+<div class="card"><h3>Doctors List</h3><div id="docList"></div></div>
+</div>
+
+<div id="p-reports" class="hidden">
+<div class="card"><h3>📊 Clinic Reports</h3><div class="grid3"><div class="stat" style="background:#0E7490"><small>Today Patients</small><h2 id="rTodayPat">0</h2></div><div class="stat" style="background:#2563EB"><small>Today Revenue</small><h2 id="rTodayRev">KSh 0</h2></div><div class="stat" style="background:#10B981"><small>This Month Revenue</small><h2 id="rMonthRev">KSh 0</h2></div></div><div class="grid3" style="margin-top:10px"><div class="stat" style="background:#059669"><small>Total Patients</small><h2 id="rTotalPat">0</h2></div><div class="stat" style="background:#F59E0B"><small>Appointments Today</small><h2 id="rAppToday">0</h2></div><div class="stat" style="background:#7C3AED"><small>Pending Appointments</small><h2 id="rAppPend">0</h2></div></div></div>
+<div class="card"><h3>🔥 Top Diagnosis</h3><div id="topDiag"></div></div>
+<div class="card"><h3>🔥 Top Services</h3><div id="topServ"></div></div>
+</div>
+
+<div id="p-admin" class="hidden">
+<div class="card"><h3>⚙️ Admin Settings</h3>
+<label>Clinic Name</label><input id="clinicName" value="CLINIC POS">
+<label>Clinic Location / Address</label><input id="clinicLoc" value="Meru Town">
+<label>Clinic Phone</label><input id="clinicPhone" value="0712345678">
+<label>Admin ID Number</label><input id="adminID" placeholder="e.g 12345678">
+<label>Admin Password</label><div class="passWrap"><input id="adminPass" type="password"><button type="button" class="eye" onclick="toggleEye('adminPass',this)">👁️</button></div>
+<button type="button" class="btn" onclick="saveClinic()">Save Clinic Settings</button>
+</div>
+<div class="card"><h3>👤 Staff - Reception / Nurse</h3><div id="opList"></div></div>
+<div class="card"><h3>👤 Create Staff</h3><input id="opName" placeholder="Staff Name"><input id="opPhone" placeholder="Staff Phone"><input id="opID" placeholder="Staff ID"><div class="permBox"><b>Permissions:</b><label><input type="checkbox" id="permPatients" checked> Patients</label><label><input type="checkbox" id="permApp" checked> Appointments</label><label><input type="checkbox" id="permConsult"> Consultation</label><label><input type="checkbox" id="permPay"> Payments</label></div><button type="button" class="btn btnG" onclick="addOperator()">Create Staff</button></div>
+<div class="card"><h3>💾 Backup</h3><button type="button" class="btn btnG" onclick="exportBackup()">⬇️ Download Backup</button><button type="button" class="btn btn2" style="margin-top:8px" onclick="document.getElementById('importFile').click()">📥 Import Backup</button><input type="file" id="importFile" accept=".json" style="display:none" onchange="importBackup(event)"></div>
+</div>
+
+</div>
+</div>
+
+<script>
+function cleanPhone(raw){let p=(raw||"").toString().replace(/[\s+\-()]/g,"");if(p.startsWith("0"))p="254"+p.slice(1);if(p.startsWith("254")===false&&p.length===9)p="254"+p;return p}
+function toggleEye(id,btn){let inp=document.getElementById(id);if(!inp)return;if(inp.type==='password'){inp.type='text';btn.innerText='🙈'}else{inp.type='password';btn.innerText='👁️'}}
+function curLang(){try{return localStorage.getItem('clinicLang')||'en'}catch(e){return 'en'}}
+function setLang(l){try{localStorage.setItem('clinicLang',l)}catch(e){} let b=document.getElementById('langBtnTop');if(b)b.innerText=l==='en'?'SW 🇹🇿':'EN 🇬🇧'; let bl=document.getElementById('langBtnLogin');if(bl)bl.innerText=l==='en'?'Kiswahili 🇹🇿':'English 🇬🇧';}
+let DB=null; try{DB=JSON.parse(localStorage.getItem('clinicDB')||'null')}catch(e){DB=null}
+if(!DB){DB={admin:{pass:"1234",id:"12345678",clinic:"CLINIC POS",loc:"Meru Town",phone:"0712345678"},patients:[{name:"Mary Wanjiru",phone:"0711111111",age:28,gender:"Female",id:"12345678",area:"Meru Town",kin:"John - 0722222222",blood:"O+",history:"No allergies",date:"2026-12-13"},{name:"Peter Kamau",phone:"0722222222",age:35,gender:"Male",id:"87654321",area:"Nkubu",kin:"Jane - 0733333333",blood:"A+",history:"Diabetic",date:"2026-12-13"}],doctors:[{name:"Dr. James Mwangi",spec:"General Doctor",phone:"0710000001",fee:500},{name:"Dr. Sarah Njeri",spec:"Paediatric",phone:"0710000002",fee:800}],services:[{n:"General Consultation",price:500,cost:0,cat:"Consultation"},{n:"Malaria Test (BS)",price:300,cost:80,cat:"Lab Test"},{n:"Pregnancy Test",price:250,cost:50,cat:"Lab Test"},{n:"Blood Sugar Test",price:200,cost:50,cat:"Lab Test"},{n:"Blood Pressure Check",price:150,cost:0,cat:"Consultation"},{n:"Ultrasound Scan",price:1500,cost:400,cat:"Scan / Ultrasound"},{n:"HIV Test",price:500,cost:100,cat:"Lab Test"},{n:"Antenatal Checkup",price:800,cost:100,cat:"Antenatal"}],appointments:[],visits:[],payments:[{patient:"Mary Wanjiru",amount:500,for:"Consultation",method:"Cash",date:"2026-12-13"}],ops:[{name:"ANNE - Reception",phone:"0711111111",id:"11111111",perms:{patients:true,app:true,consult:false,pay:true}}],currentUser:null,editPt:-1,lastNote:null}}
+let loginMode='admin'; let adminViewingAsOp=false; let filterApp='all';
+function todayStr(){return new Date().toISOString().slice(0,10)}
+function setDefaults(){let t=todayStr();['ptDate','apDate','payDate','csNextDate'].forEach(id=>{let el=document.getElementById(id);if(el&&!el.value)el.value=t});let td=document.getElementById('todayLabel');if(td)td.innerText="📅 Today: "+new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+function save(){try{localStorage.setItem('clinicDB',JSON.stringify(DB))}catch(e){}}
+function openLogin(mode){loginMode=mode;document.getElementById('loginSelect').classList.add('hidden');document.getElementById('loginForm').classList.remove('hidden');document.getElementById('loginTitle').innerText=mode==='admin'?'ADMIN PANEL':'RECEPTION / NURSE';document.getElementById('loginIcon').innerText=mode==='admin'?'🔐':'👤';document.getElementById('loginSub').innerText=mode==='admin'?'Enter Admin Password':'Enter your Phone Number as Password';document.getElementById('loginPass').value="";}
+function backToSelect(){document.getElementById('loginForm').classList.add('hidden');document.getElementById('loginSelect').classList.remove('hidden')}
+function doLogin(){let pw=document.getElementById('loginPass').value.trim();if(loginMode==='admin'){if(pw===DB.admin.pass){DB.currentUser={role:'admin',name:'Admin',perms:{patients:true,app:true,consult:true,pay:true}};adminViewingAsOp=false;enter()}else alert("Wrong Password - Default 1234")}else{let op=DB.ops.find(o=>o.phone===pw);if(op){DB.currentUser={role:'operator',name:op.name,perms:op.perms,opPhone:op.phone};adminViewingAsOp=false;enter()}else alert("Wrong Password. Staff password = phone e.g 0711111111")}}
+function enter(){document.getElementById('loginForm').classList.add('hidden');document.getElementById('loginSelect').classList.add('hidden');document.getElementById('app').classList.remove('hidden');updateTopBar();applyPerms();renderAll();setDefaults()}
+function updateTopBar(){let isAdmin=DB.currentUser.role==='admin';let viewingOp=adminViewingAsOp;document.getElementById('userLabel').innerText=(isAdmin&&!viewingOp)?'Admin • '+DB.admin.clinic:DB.currentUser.name+' • Staff'+(viewingOp?' (Admin Viewing)':'');let vl=document.getElementById('viewLabel');if(vl)vl.style.display=viewingOp?'inline-block':'none';let sw=document.getElementById('switchBtn');if(sw)sw.classList.toggle('hidden',!(isAdmin&&!viewingOp));let bk=document.getElementById('backAdminBtn');if(bk)bk.classList.toggle('hidden',!viewingOp)}
+function switchToOperatorView(){if(DB.currentUser.role!=='admin')return;let op=DB.ops[0];if(!op){alert("No staff yet. Create staff first.");return}DB.currentUser={role:'operator',name:op.name,perms:op.perms,opPhone:op.phone};adminViewingAsOp=true;updateTopBar();applyPerms();renderAll();show('home')}
+function backToAdmin(){if(!adminViewingAsOp)return;DB.currentUser={role:'admin',name:'Admin',perms:{patients:true,app:true,consult:true,pay:true}};adminViewingAsOp=false;updateTopBar();applyPerms();renderAll();show('home')}
+function applyPerms(){let p=DB.currentUser.perms;let isAdmin=DB.currentUser.role==='admin'&&!adminViewingAsOp;let na=document.getElementById('n-admin');if(na)na.style.display=isAdmin?'':'none';document.querySelectorAll('[data-nav]').forEach(b=>{let nav=b.getAttribute('data-nav');if(nav==='admin'||nav==='reports'){b.style.display=isAdmin?'':'none'}else if(nav==='patients'){b.style.display=(p.patients||isAdmin)?'':'none'}else if(nav==='appoint'){b.style.display=(p.app||isAdmin)?'':'none'}else if(nav==='consult'){b.style.display=(p.consult||isAdmin)?'':'none'}else if(nav==='payments'){b.style.display=(p.pay||isAdmin)?'':'none'}})}
+function logout(){location.reload()}
+function show(id){document.querySelectorAll('[id^="p-"]').forEach(e=>e.classList.add('hidden'));document.getElementById('p-'+id).classList.remove('hidden');document.querySelectorAll('[data-nav]').forEach(b=>b.classList.remove('active'));let a=document.querySelector('[data-nav="'+id+'"]');if(a)a.classList.add('active');renderAll();setDefaults()}
+function renderAll(){renderHome();renderPatients();renderApp();renderVisits();renderServices();renderPayments();renderDoctors();renderOps();renderReports();syncAdmin();syncSelects()}
+function syncAdmin(){let c=document.getElementById('clinicName');if(c)c.value=DB.admin.clinic;let l=document.getElementById('clinicLoc');if(l)l.value=DB.admin.loc;let ph=document.getElementById('clinicPhone');if(ph)ph.value=DB.admin.phone;let id=document.getElementById('adminID');if(id)id.value=DB.admin.id;let ps=document.getElementById('adminPass');if(ps)ps.value=DB.admin.pass}
+function syncSelects(){let ptOpts=DB.patients.map((p,i)=>`<option value="${i}">${p.name} - ${p.phone}</option>`).join('');['apPatient','csPatient','payPatient'].forEach(id=>{let el=document.getElementById(id);if(el)el.innerHTML=ptOpts});let docOpts=DB.doctors.map((d,i)=>`<option value="${i}">${d.name} - ${d.spec}</option>`).join('');['apDoctor','csDoctor'].forEach(id=>{let el=document.getElementById(id);if(el)el.innerHTML=docOpts});let svOpts=DB.services.map((s,i)=>`<option value="${i}">${s.n} - KSh ${s.price}</option>`).join('');let apS=document.getElementById('apService');if(apS)apS.innerHTML=svOpts}
+function renderHome(){let today=todayStr();let todApp=DB.appointments.filter(a=>a.date===today);let todPay=DB.payments.filter(p=>p.date===today).reduce((a,p)=>a+p.amount,0);let monthPay=DB.payments.filter(p=>p.date.startsWith(today.slice(0,7))).reduce((a,p)=>a+p.amount,0);let isAdmin=DB.currentUser&&DB.currentUser.role==='admin'&&!adminViewingAsOp;if(isAdmin){document.getElementById('homeAdminStats').innerHTML=`<div class="grid3"><div class="stat" style="background:#0E7490"><small>Today Patients</small><h2>${DB.visits.filter(v=>v.date===today).length}</h2></div><div class="stat" style="background:#2563EB"><small>Today Revenue</small><h2>KSh ${todPay.toLocaleString()}</h2></div><div class="stat" style="background:#10B981"><small>This Month</small><h2>KSh ${monthPay.toLocaleString()}</h2></div></div><div class="grid3" style="margin-top:10px"><div class="stat" style="background:#059669"><small>Total Patients</small><h2>${DB.patients.length}</h2></div><div class="stat" style="background:#F59E0B"><small>Appointments Today</small><h2>${todApp.length}</h2></div><div class="stat" style="background:#7C3AED"><small>Pending</small><h2>${DB.appointments.filter(a=>a.status==='Waiting').length}</h2></div></div>`;document.getElementById('homeOpStats').innerHTML=""}else{document.getElementById('homeAdminStats').innerHTML="";document.getElementById('homeOpStats').innerHTML=`<div class="grid"><div class="stat" style="background:#0E7490"><small>Today Appointments</small><h2>${todApp.length}</h2></div><div class="stat" style="background:#10B981"><small>Total Patients</small><h2>${DB.patients.length}</h2></div></div>`}
+document.getElementById('todayAppBox').innerHTML=todApp.length?`<div class="card" style="border:2px solid #F59E0B;background:#FFFBEB"><b>🔔 TODAY: ${todApp.length} Appointments</b><br>${todApp.map(a=>`• ${a.time} - ${a.patient} - ${a.service}`).join('<br>')}</div>`:"";
+document.getElementById('homeApp').innerHTML=todApp.length?todApp.map((a,i)=>{let idx=DB.appointments.indexOf(a);return `<div class="item"><div><b>${a.patient}</b><br><small>${a.time} • ${a.doctor} • ${a.service}</small></div><div><span class="badge ${a.status==='Done'?'badge-done':'badge-wait'}">${a.status}</span><br><button type="button" onclick="startConsultFromApp(${idx})" style="border:0;background:#0E7490;color:#fff;padding:6px 10px;border-radius:10px;margin-top:4px">Start →</button></div></div>`}).join(''):"<p>No appointments today</p>";
+document.getElementById('recentVisits').innerHTML=DB.visits.slice(-5).reverse().map(v=>`<div class="item"><div><b>${v.patient}</b><br><small>${v.date} • ${v.doctor} • ${v.diagnosis}</small></div><b>KSh ${v.fee}</b></div>`).join('')||"No visits yet";
+let upcoming=DB.appointments.filter(a=>a.date>=today&&a.status!=='Done').sort((a,b)=>a.date.localeCompare(b.date)).slice(0,5);document.getElementById('homeNextApp').innerHTML=upcoming.length?upcoming.map(a=>`<div class="item"><b>${a.patient} - ${a.service}</b><span class="badge badge-tom">${a.date} ${a.time}</span></div>`).join(''):"<p>No upcoming appointments</p>"}
+function savePatient(){let n=document.getElementById('ptName').value.trim(),ph=document.getElementById('ptPhone').value.trim();if(!n||!ph){alert("Enter Name and Phone");return}let obj={name:n,phone:ph,age:document.getElementById('ptAge').value,gender:document.getElementById('ptGender').value,id:document.getElementById('ptID').value,area:document.getElementById('ptArea').value,kin:document.getElementById('ptKin').value,blood:document.getElementById('ptBlood').value,history:document.getElementById('ptHistory').value,date:document.getElementById('ptDate').value||todayStr()};if(DB.editPt>=0){DB.patients[DB.editPt]=obj;DB.editPt=-1}else DB.patients.push(obj);save();["ptName","ptPhone","ptAge","ptID","ptArea","ptKin","ptHistory"].forEach(id=>document.getElementById(id).value="");renderAll();alert("✅ Patient Saved!")}
+function renderPatients(){let q=(document.getElementById('ptSearch').value||"").toLowerCase();document.getElementById('ptList').innerHTML=DB.patients.map((p,i)=>{if(q&&!p.name.toLowerCase().includes(q)&&!p.phone.includes(q))return "";return `<div class="item"><div><b>👤 ${p.name} • ${p.age||''}y • ${p.gender}</b><br><small>📞 ${p.phone} • ${p.area} • Blood: ${p.blood||'-'}</small><br><small>History: ${p.history||'-'}</small></div><div style="display:flex;gap:4px;flex-direction:column"><button type="button" onclick="bookForPatient(${i})" style="background:#10B981;color:#fff;border:0;padding:6px 10px;border-radius:10px">📅 Book</button><button type="button" onclick="editPatient(${i})" style="background:#CFFAFE;border:0;padding:6px 10px;border-radius:10px">✏️ Edit</button><button type="button" onclick="if(confirm('Delete patient?')){DB.patients.splice(${i},1);save();renderAll()}" style="background:#FEE2E2;border:0;padding:6px 10px;border-radius:10px">🗑️</button></div></div>`}).join('')||"<p>No patients</p>"}
+function editPatient(i){let p=DB.patients[i];DB.editPt=i;document.getElementById('ptName').value=p.name;document.getElementById('ptPhone').value=p.phone;document.getElementById('ptAge').value=p.age;document.getElementById('ptGender').value=p.gender;document.getElementById('ptID').value=p.id;document.getElementById('ptArea').value=p.area;document.getElementById('ptKin').value=p.kin;document.getElementById('ptBlood').value=p.blood;document.getElementById('ptHistory').value=p.history;show('patients')}
+function bookForPatient(i){show('appoint');setTimeout(()=>{document.getElementById('apPatient').value=i},100)}
+function saveAppointment(){let pi=document.getElementById('apPatient').value;if(pi===""||pi===null){alert("Add a patient first");return}let p=DB.patients[pi];let d=DB.doctors[document.getElementById('apDoctor').value]||{name:"Any Doctor"};let s=DB.services[document.getElementById('apService').value]||{n:"General Consultation",price:500};let date=document.getElementById('apDate').value||todayStr();let time=document.getElementById('apTime').value||"09:00";let ap={patient:p.name,phone:p.phone,doctor:d.name,service:s.n,price:s.price,date,time,notes:document.getElementById('apNotes').value,status:"Waiting"};DB.appointments.push(ap);save();renderAll();showNextNote(ap);alert("✅ Appointment Booked for "+p.name+" on "+date+" at "+time)}
+function renderApp(){let today=todayStr();let list=DB.appointments;if(filterApp==='today')list=list.filter(a=>a.date===today);if(filterApp==='upcoming')list=list.filter(a=>a.date>=today&&a.status!=='Done');document.getElementById('apList').innerHTML=list.map(a=>{let idx=DB.appointments.indexOf(a);let isToday=a.date===today;return `<div class="item"><div><b>${a.patient} • ${a.date} ${a.time}</b><br><small>${a.doctor} • ${a.service} • KSh ${a.price} • ${a.notes||''}</small></div><div style="display:flex;gap:4px;flex-direction:column"><span class="badge ${a.status==='Done'?'badge-done':'badge-wait'}">${a.status}</span><button type="button" onclick="showNextNoteByIdx(${idx})" style="background:#F59E0B;color:#fff;border:0;padding:6px 10px;border-radius:10px">🖨️ Print Note</button><button type="button" onclick="markDone(${idx})" style="background:#10B981;color:#fff;border:0;padding:6px 10px;border-radius:10px">Done ✓</button><button type="button" onclick="DB.appointments.splice(${idx},1);save();renderAll()" style="background:#FEE2E2;border:0;padding:6px 10px;border-radius:10px">🗑️</button></div></div>`}).join('')||"<p>No appointments</p>"}
+function markDone(i){DB.appointments[i].status='Done';save();renderAll()}
+function startConsultFromApp(i){let a=DB.appointments[i];let pi=DB.patients.findIndex(p=>p.name===a.patient);show('consult');setTimeout(()=>{if(pi>=0)document.getElementById('csPatient').value=pi;document.getElementById('csSymptoms').value=a.notes||""},100)}
+function buildNextNote(ap, visit){let v=visit||{};return {clinic:DB.admin.clinic,loc:DB.admin.loc,phone:DB.admin.phone,patient:ap.patient,phonePat:ap.phone,doctor:ap.doctor,service:ap.service,date:ap.date,time:ap.time,diagnosis:v.diagnosis||"",rx:v.rx||"",vitals:v.vitals||"",nextDate:ap.date,nextTime:ap.time}}
+function showNextNoteByIdx(i){showNextNote(DB.appointments[i])}
+function showNextNote(ap){DB.lastNote=buildNextNote(ap);document.getElementById('nextNoteCard').classList.remove('hidden');renderNextNote();show('appoint');setTimeout(()=>{document.getElementById('nextNoteCard').scrollIntoView({behavior:'smooth'})},200)}
+function renderNextNote(){let n=DB.lastNote;if(!n)return;document.getElementById('printArea').innerHTML=`<div style="text-align:center;border-bottom:2px solid #0E7490;padding-bottom:10px"><h2 style="margin:0;color:#0E7490">🏥 ${n.clinic}</h2><p style="margin:4px 0">${n.loc} • Tel: ${n.phone}</p><h3 style="margin:8px 0">📝 NEXT APPOINTMENT NOTE</h3></div><div style="padding:14px 0"><p><b>Patient:</b> ${n.patient}</p><p><b>Phone:</b> ${n.phonePat}</p><p><b>Doctor:</b> ${n.doctor}</p><p><b>Reason / Service:</b> ${n.service}</p>${n.diagnosis?`<p><b>Diagnosis:</b> ${n.diagnosis}</p>`:''}${n.rx?`<p><b>Prescription:</b><br>${n.rx}</p>`:''}${n.vitals?`<p><b>Vitals:</b> ${n.vitals}</p>`:''}<div class="noteBox" style="text-align:center"><h3 style="margin:0;color:#92400E">📅 NEXT APPOINTMENT</h3><h1 style="margin:8px 0;color:#0E7490">${n.nextDate} at ${n.nextTime}</h1><p>Please come 15 minutes early. Bring this note + ID.</p></div><p style="margin-top:14px"><b>Instructions:</b> Take medicine as prescribed. If condition worsens, come immediately / call ${n.phone}.</p><br><br><div style="display:flex;justify-content:space-between"><span>Doctor Signature: ___________</span><span>Date: ${todayStr()}</span></div><p style="text-align:center;color:#888;font-size:12px;margin-top:14px">Thank you for choosing ${n.clinic} • Get well soon! 🙏</p></div>`}
+function nextNoteText(){let n=DB.lastNote;if(!n)return "";return `*${n.clinic} - NEXT APPOINTMENT NOTE*\n${n.loc} • Tel: ${n.phone}\n\nPatient: ${n.patient}\nPhone: ${n.phonePat}\nDoctor: ${n.doctor}\nService: ${n.service}\n${n.diagnosis?'Diagnosis: '+n.diagnosis+'\n':''}${n.rx?'Prescription: '+n.rx+'\n':''}\n📅 NEXT APPOINTMENT: ${n.nextDate} at ${n.nextTime}\nPlease come 15 mins early. Bring this note + ID.\n\nThank you! Get well soon!`}
+function sendNextAppWA(){let n=DB.lastNote;if(!n){alert("No note yet");return}let phone=cleanPhone(n.phonePat);if(!phone||phone.length<12){alert("Invalid patient phone");return}window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(nextNoteText()),'_blank')}
+function copyNextNote(){navigator.clipboard.writeText(nextNoteText()).then(()=>alert("Note copied!"))}
+function saveConsult(){let pi=document.getElementById('csPatient').value;if(pi===""||pi===null){alert("Add patient first");return}let p=DB.patients[pi];let d=DB.doctors[document.getElementById('csDoctor').value]||{name:"Doctor"};let vitals=`Temp ${document.getElementById('vTemp').value||'-'}°C • BP ${document.getElementById('vBP').value||'-'} • Weight ${document.getElementById('vWeight').value||'-'}kg • Sugar ${document.getElementById('vSugar').value||'-'} • Pulse ${document.getElementById('vPulse').value||'-'} • O2 ${document.getElementById('vOxy').value||'-'}%`;let diag=document.getElementById('csDiag').value;let rx=document.getElementById('csRx').value;let fee=+document.getElementById('csFee').value||0;let pay=document.getElementById('csPay').value;let nextDate=document.getElementById('csNextDate').value||todayStr();let nextTime=document.getElementById('csNextTime').value||"09:00";let visit={patient:p.name,phone:p.phone,doctor:d.name,diagnosis:diag,rx,symptoms:document.getElementById('csSymptoms').value,vitals,fee,date:todayStr(),nextDate,nextTime};DB.visits.push(visit);DB.payments.push({patient:p.name,amount:fee,for:"Consultation - "+diag,payMethod:pay,method:pay,date:todayStr()});let ap={patient:p.name,phone:p.phone,doctor:d.name,service:"Follow-up - "+diag,date:nextDate,time:nextTime,notes:"Follow-up visit",status:"Waiting"};DB.appointments.push(ap);save();renderAll();DB.lastNote=buildNextNote(ap,visit);document.getElementById('nextNoteCard').classList.remove('hidden');renderNextNote();show('appoint');alert("✅ Consultation Saved! Next Appointment Note is ready to PRINT below.");setTimeout(()=>{document.getElementById('nextNoteCard').scrollIntoView({behavior:'smooth'})},300)}
+function renderVisits(){document.getElementById('visitList').innerHTML=DB.visits.slice().reverse().map((v,i)=>`<div class="item"><div><b>${v.patient} • ${v.date}</b><br><small>${v.doctor} • Dx: ${v.diagnosis}</small><br><small>Vitals: ${v.vitals}</small><br><small>Rx: ${v.rx}</small><br><small>Next: ${v.nextDate} ${v.nextTime}</small></div><b>KSh ${v.fee}</b></div>`).join('')||"No visits yet"}
+function saveService(){let n=document.getElementById('svName').value.trim(),pr=+document.getElementById('svPrice').value;if(!n||!pr)return alert("Enter name and price");DB.services.push({n,price:pr,cost:+document.getElementById('svCost').value||0,cat:document.getElementById('svCat').value});save();renderAll();alert("Service Saved!")}
+function renderServices(){document.getElementById('svList').innerHTML=DB.services.map((s,i)=>`<div class="item"><div><b>${s.n}</b><br><small>${s.cat}</small></div><div><b>KSh ${s.price}</b> <button type="button" onclick="DB.services.splice(${i},1);save();renderAll()" style="border:0;background:#FEE2E2;padding:6px 10px;border-radius:10px">🗑️</button></div></div>`).join('')}
+function addPayment(){let pi=document.getElementById('payPatient').value;if(pi===""||pi===null)return alert("Select patient");let p=DB.patients[pi];let am=+document.getElementById('payAmount').value;if(!am)return alert("Enter amount");DB.payments.push({patient:p.name,amount:am,for:document.getElementById('payFor').value||"Payment",method:document.getElementById('payMethod').value,date:document.getElementById('payDate').value||todayStr()});save();renderAll();alert("Payment Saved!")}
+function renderPayments(){let today=todayStr();let tod=DB.payments.filter(p=>p.date===today).reduce((a,p)=>a+p.amount,0);let mon=DB.payments.filter(p=>p.date.startsWith(today.slice(0,7))).reduce((a,p)=>a+p.amount,0);let debt=DB.payments.filter(p=>p.method==='Debt').reduce((a,p)=>a+p.amount,0);document.getElementById('payToday').innerText="KSh "+tod.toLocaleString();document.getElementById('payMonth').innerText="KSh "+mon.toLocaleString();document.getElementById('payDebt').innerText="KSh "+debt.toLocaleString();document.getElementById('payList').innerHTML=DB.payments.slice().reverse().map(p=>`<div class="item"><div><b>${p.patient}</b><br><small>${p.for} • ${p.date} • ${p.method}</small></div><b>KSh ${p.amount.toLocaleString()}</b></div>`).join('')||"No payments"}
+function addDoctor(){let n=document.getElementById('docName').value.trim();if(!n)return alert("Enter doctor name");DB.doctors.push({name:n,spec:document.getElementById('docSpec').value,phone:document.getElementById('docPhone').value,fee:+document.getElementById('docFee').value||500});save();renderAll();alert("Doctor Added!")}
+function renderDoctors(){document.getElementById('docList').innerHTML=DB.doctors.map((d,i)=>`<div class="item"><div><b>👨‍⚕️ ${d.name}</b><br><small>${d.spec} • ${d.phone} • Fee KSh ${d.fee}</small></div><button type="button" onclick="DB.doctors.splice(${i},1);save();renderAll()" style="border:0;background:#FEE2E2;padding:6px 10px;border-radius:10px">Delete</button></div>`).join('')}
+function renderReports(){let today=todayStr();document.getElementById('rTodayPat').innerText=DB.visits.filter(v=>v.date===today).length;document.getElementById('rTodayRev').innerText="KSh "+DB.payments.filter(p=>p.date===today).reduce((a,p)=>a+p.amount,0).toLocaleString();document.getElementById('rMonthRev').innerText="KSh "+DB.payments.filter(p=>p.date.startsWith(today.slice(0,7))).reduce((a,p)=>a+p.amount,0).toLocaleString();document.getElementById('rTotalPat').innerText=DB.patients.length;document.getElementById('rAppToday').innerText=DB.appointments.filter(a=>a.date===today).length;document.getElementById('rAppPend').innerText=DB.appointments.filter(a=>a.status==='Waiting').length;let diagCount={};DB.visits.forEach(v=>{if(v.diagnosis)diagCount[v.diagnosis]=(diagCount[v.diagnosis]||0)+1});document.getElementById('topDiag').innerHTML=Object.entries(diagCount).sort((a,b)=>b[1]-a[1]).slice(0,5).map(e=>`<div class="item"><b>${e[0]}</b><b>${e[1]} cases</b></div>`).join('')||"No data yet";let servCount={};DB.appointments.forEach(a=>{servCount[a.service]=(servCount[a.service]||0)+1});document.getElementById('topServ').innerHTML=Object.entries(servCount).sort((a,b)=>b[1]-a[1]).slice(0,5).map(e=>`<div class="item"><b>${e[0]}</b><b>${e[1]}</b></div>`).join('')||"No data yet"}
+function addOperator(){let n=document.getElementById('opName').value.trim(),ph=document.getElementById('opPhone').value.trim();if(!n||!ph)return alert("Enter name and phone");DB.ops.push({name:n,phone:ph,id:document.getElementById('opID').value,perms:{patients:document.getElementById('permPatients').checked,app:document.getElementById('permApp').checked,consult:document.getElementById('permConsult').checked,pay:document.getElementById('permPay').checked}});save();renderOps();alert("Staff Created! Password = "+ph)}
+function renderOps(){document.getElementById('opList').innerHTML=DB.ops.map((o,i)=>`<div class="item"><div><b>${o.name}</b><br><small>Password = ${o.phone}</small></div><button type="button" onclick="DB.ops.splice(${i},1);save();renderOps()" style="border:0;background:#FEE2E2;padding:6px 10px;border-radius:10px">Delete</button></div>`).join('')||"<p>No staff</p>"}
+function saveClinic(){DB.admin.clinic=document.getElementById('clinicName').value;DB.admin.loc=document.getElementById('clinicLoc').value;DB.admin.phone=document.getElementById('clinicPhone').value;DB.admin.id=document.getElementById('adminID').value;DB.admin.pass=document.getElementById('adminPass').value;save();alert("Clinic Settings Saved!")}
+function exportBackup(){let blob=new Blob([JSON.stringify(DB,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download="CLINIC_BACKUP_"+todayStr()+".json";a.click()}
+function importBackup(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let obj=JSON.parse(r.result);if(!obj.patients)return alert("Invalid backup");DB=obj;save();location.reload()}catch(err){alert("Invalid file")}};r.readAsText(f)}
+document.getElementById('btnAdmin').addEventListener('click',function(){openLogin('admin')});
+document.getElementById('btnOperator').addEventListener('click',function(){openLogin('operator')});
+document.getElementById('btnLogin').addEventListener('click',function(){doLogin()});
+document.getElementById('langBtnLogin').addEventListener('click',function(){setLang(curLang()==='en'?'sw':'en')});
+document.getElementById('langBtnTop').addEventListener('click',function(){setLang(curLang()==='en'?'sw':'en')});
+document.getElementById('backLink').addEventListener('click',function(e){e.preventDefault();backToSelect()});
+document.querySelectorAll('[data-nav]').forEach(function(btn){btn.addEventListener('click',function(){show(btn.getAttribute('data-nav'))})});
+let swBtn=document.getElementById('switchBtn');if(swBtn)swBtn.addEventListener('click',function(){switchToOperatorView()});
+let bkBtn=document.getElementById('backAdminBtn');if(bkBtn)bkBtn.addEventListener('click',function(){backToAdmin()});
+setLang(curLang()); setDefaults();
+</script>
+</body>
+</html>
