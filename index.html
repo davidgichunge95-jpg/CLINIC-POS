@@ -1,6 +1,6 @@
-  <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Clinic POS - Offline</title>
+<title>Clinic POS</title>
 <style>
 :root{--main:#0e7490}*{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:#ecfeff}
 .top{background:var(--main);color:#fff;padding:12px;display:flex;justify-content:space-between;gap:8px;position:sticky;top:0;z-index:10;flex-wrap:wrap}
@@ -11,8 +11,7 @@
 .stat{border-radius:14px;padding:14px;color:#fff}input,select,textarea{width:100%;padding:12px;border:1.5px solid #ddd;border-radius:12px;margin:6px 0}
 label{font-weight:700;font-size:14px}.btn{background:var(--main);color:#fff;border:0;padding:13px;border-radius:14px;font-weight:700;width:100%;margin:4px 0;cursor:pointer}
 .btnG{background:#10b981}.btnW{background:#25d366}.btnRed{background:#ef4444}.btn2{background:#f59e0b}.btnGray{background:#6b7280}
-button:disabled{opacity:.45;cursor:not-allowed}.row{display:flex;gap:8px}.row>*{flex:1}
-.item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px;border:1px solid #eee;border-radius:14px;margin:6px 0}
+.row{display:flex;gap:8px}.row>*{flex:1}.item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px;border:1px solid #eee;border-radius:14px;margin:6px 0}
 .hidden{display:none}.center{text-align:center}.loginBox{max-width:480px;margin:30px auto;background:#fff;border-radius:22px;padding:24px}
 .bigLogo{width:92px;height:92px;border:2px solid var(--main);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:auto;font-size:32px;overflow:hidden}
 .bigLogo img,.receiptLogo{width:90px;height:90px;object-fit:contain}.receiptLogo{display:block;margin:0 auto 8px}
@@ -21,12 +20,10 @@ button:disabled{opacity:.45;cursor:not-allowed}.row{display:flex;gap:8px}.row>*{
 .adminBtn{background:var(--main);color:#fff}.opBtn{background:#fff;color:var(--main)}
 .totalBox{background:#059669;color:#fff;padding:14px;border-radius:14px;margin:10px 0;font-weight:700;font-size:18px;text-align:center}
 table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid #ddd;padding:8px}th{background:var(--main);color:#fff}
-#offlineBar{background:#059669;color:#fff;padding:8px;text-align:center;font-weight:700}
 .eyeWrap{position:relative}.eyeWrap input{padding-right:48px}.eyeBtn{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:20px}
 .radioCard{display:block;padding:10px;border:1px solid #ddd;border-radius:12px;margin:6px 0}.radioCard input{width:auto}
 @media(max-width:600px){.grid3{grid-template-columns:1fr 1fr}}
 </style></head><body>
-<div id="offlineBar">Offline-first system. Data is saved on this device.</div>
 
 <div id="loginSelect"><div class="loginBox">
 <div class="bigLogo" id="loginLogo">🏥</div><h2 class="center" id="loginClinicName">Clinic POS</h2>
@@ -168,7 +165,7 @@ function scopeName(s){s=s||scope();return s==='master'?'Master - '+DB.admin.loc:
 function allScopes(){return['master',...DB.branches.map((b,i)=>String(i))]}
 function canViewDebtorsCreditors(){return isAdmin()||DB.staffPermissions.canViewDebtorsCreditors}
 function canEditDebtorsCreditors(){return isAdmin()||(DB.staffPermissions.canViewDebtorsCreditors&&DB.staffPermissions.canEditDebtorsCreditors)}
-function adminOnly(){alert('Access denied. This section is available to Admin only.');return false}
+function adminOnly(){alert('Access denied.');return false}
 
 const PAGES=[['home','Home'],['patients','Patients'],['appoint','Appointments'],['consult','Consultation'],
 ['pharmacy','Pharmacy'],['followup','Follow-up'],['services','Services and Lab'],['payments','PAYMENTS'],
@@ -207,24 +204,24 @@ if(!s)return alert('Invalid username or password.');
 DB.currentUser={name:s.name,role:'staff',branch:String(s.branch)};adminSession=false;
 }
 save();$('loginForm').classList.add('hidden');$('app').classList.remove('hidden');show('home')}
-function toggleViewAs(){if(!adminSession)return alert('Only Admin can switch view.');
+function toggleViewAs(){if(!adminSession)return alert('Access denied.');
 DB.currentUser=isAdmin()?{name:'Admin - Viewing as Clinician / Pharmacist',role:'staff',branch:adminScope}:{name:'Admin',role:'admin'};
 save();show('home')}
 function changeAdminScope(v){if(!isAdmin())return adminOnly();adminScope=v;renderAll()}
 function show(id){
-if(['reports','admin'].includes(id)&&!isAdmin()){alert('Access denied. Reports and Admin are available to Admin only.');id='home'}
-if(id==='debt'&&!canViewDebtorsCreditors()){alert('Access denied. Debtors and Creditors are available on the Admin Panel only unless Admin allows access.');id='home'}
+if(['reports','admin'].includes(id)&&!isAdmin())id='home';
+if(id==='debt'&&!canViewDebtorsCreditors())id='home';
 PAGES.forEach(p=>$('p-'+p[0]).classList.toggle('hidden',p[0]!==id));renderAll();
 document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===id))}
 
 function wa(phone,text){if(!phone)return alert('Enter recipient phone number.');
 if(!confirm('Send WhatsApp to '+phone+'?\n\n'+text))return;
-if(!navigator.onLine){DB.whatsappQueue.push({phone:cp(phone),text,date:today(),scope:scope()});save();renderAll();return alert('Offline. WhatsApp message queued.')}
+if(!navigator.onLine){DB.whatsappQueue.push({phone:cp(phone),text,date:today(),scope:scope()});save();renderAll();return alert('WhatsApp message queued.')}
 window.open('https://wa.me/'+cp(phone)+'?text='+encodeURIComponent(text),'_blank')}
 function sendSMS(phone,text){if(!phone)return alert('Enter recipient phone number.');
 if(!confirm('Send SMS to '+phone+'?\n\n'+text))return;
 location.href='sms:+'+cp(phone)+'?&body='+encodeURIComponent(text)}
-function sendQueued(){if(!navigator.onLine)return alert('Still offline.');
+function sendQueued(){if(!navigator.onLine)return alert('No internet connection.');
 let i=DB.whatsappQueue.findIndex(q=>isAdmin()||q.scope===scope());
 if(i<0)return alert('Queue empty.');let q=DB.whatsappQueue.splice(i,1)[0];save();wa(q.phone,q.text)}
 function downloadCSV(name,rows){let a=document.createElement('a');
@@ -320,9 +317,8 @@ function renderAll(){
 document.documentElement.style.setProperty('--main',DB.admin.theme||'#0e7490');
 $('topClinicName').innerText=DB.admin.clinic;$('loginClinicName').innerText=DB.admin.clinic;
 renderNav();applyLogo();
-$('offlineBar').innerText=navigator.onLine?'Online. Offline-first system. Data is saved on this device.':'Offline. The system remains fully operational.';
 $('userLabel').innerText=DB.currentUser?.name||'';
-$('scopeLabel').innerText='Current Location: '+scopeName()+(isAdmin()?' (Admin access)':' (Locked to this location)');
+$('scopeLabel').innerText='Current Location: '+scopeName();
 let sel=$('adminScope');sel.style.display=isAdmin()?'block':'none';
 sel.innerHTML=allScopes().map(s=>`<option value="${s}" ${s===adminScope?'selected':''}>${esc(scopeName(s))}</option>`).join('');
 $('viewToggleBtn').style.display=adminSession?'block':'none';
@@ -332,16 +328,17 @@ renderPayments,renderDebt,renderReferral,renderDoctors,renderReports,renderAdmin
 .forEach(fn=>{try{fn()}catch(e){console.error(fn.name,e)}})}
 
 function renderHome(){let d=D();
-$('p-home').innerHTML=`<div class="card"><h3>Home - ${esc(scopeName())}</h3>
-<p>${isAdmin()?'Admin may select Master or any branch above. Each location has separate data.':'You are locked to this location. Other branches and Master are blocked.'}</p>
+$('p-home').innerHTML=`
+<div class="card" style="text-align:center"><h2>${isAdmin()?'Welcome back, Admin':'Welcome, '+esc(DB.currentUser.name.replace('Admin - Viewing as Clinician / Pharmacist','Admin'))}</h2></div>
+<div class="card"><h3>Home - ${esc(scopeName())}</h3>
 <div class="row"><button class="btn" onclick="show('patients')">New Patient</button><button class="btn btnG" onclick="show('appoint')">Book Appointment</button></div>
 <div class="row"><button class="btn btn2" onclick="show('consult')">Start Consultation</button><button class="btn" onclick="show('pharmacy')">Dispense Medicine</button></div>
 <div class="row"><button class="btn btnG" onclick="show('followup')">Thank You Message</button><button class="btn" onclick="show('services')">Lab Result</button></div>
-${isAdmin()?`<div class="row"><button class="btn" onclick="show('reports')">Reports - Admin Only</button><button class="btn btnGray" onclick="show('admin')">Admin Panel</button></div>`:''}</div>
+${isAdmin()?`<div class="row"><button class="btn" onclick="show('reports')">Reports</button><button class="btn btnGray" onclick="show('admin')">Admin Panel</button></div>`:''}</div>
 <div class="card"><h3>Today Appointments</h3>${d.appointments.filter(a=>a.date===today()).map(a=>`<div class="item"><b>${esc(a.patient)}</b><span>${a.time} ${esc(a.doctor)}</span></div>`).join('')||'<p>None</p>'}</div>
 <div class="card"><h3>Upcoming Appointments</h3>${d.appointments.filter(a=>a.date>today()||a.upcomingDate>=today()).map(a=>`<div class="item"><b>${esc(a.patient)}</b><span>${a.upcomingDate||a.date} ${a.upcomingTime||a.time}</span></div>`).join('')||'<p>None</p>'}</div>
 <div class="card"><h3>Recent Visits</h3>${d.visits.slice(-5).reverse().map(v=>`<div class="item"><b>${esc(v.patient)}</b><span>${esc(v.diagnosis||'')} ${money(v.total)}</span></div>`).join('')||'<p>No visits</p>'}</div>
-${isAdmin()?`<div class="card"><h3>All Locations - Admin Only</h3>
+${isAdmin()?`<div class="card"><h3>All Locations</h3>
 ${allScopes().map(s=>{let x=D(s),st=medStats(x.medicines);return `<div class="item" style="display:block"><b>${esc(scopeName(s))}</b><br>
 <small>Patients: ${x.patients.length} | Appointments: ${x.appointments.length} | Visits: ${x.visits.length} |
 Payments: ${money(scopeSales(s))} | Debtors: ${money(x.debts.reduce((a,v)=>a+v.remaining,0))} |
@@ -363,7 +360,7 @@ function renderPatients(){$('p-patients').innerHTML=`<div class="card"><h3>Regis
 <label>Medical History (Optional)</label><textarea id="ptHistory"></textarea>
 <label>Registration Date</label><input id="ptDate" type="date" value="${today()}">
 <button class="btn" onclick="savePatient()">SAVE PATIENT</button></div>
-<div class="card"><h3>Patients - ${esc(scopeName())} Only</h3>
+<div class="card"><h3>Patients - ${esc(scopeName())}</h3>
 <label>Search Patient</label><input placeholder="Search" oninput="renderPatientList(this.value)"><div id="ptList"></div></div>`;
 renderPatientList('')}
 function renderPatientList(q){$('ptList').innerHTML=D().patients.map((p,i)=>({p,i}))
@@ -380,7 +377,9 @@ allergy:$('ptAllergy').value,sha:$('ptSha').value,history:$('ptHistory').value,d
 if(edit.patient>=0){D().patients[edit.patient]=o;edit.patient=-1}else D().patients.push(o);
 save();renderAll();alert('Patient saved in '+scopeName()+'.')}
 function editPatient(i){let p=D().patients[i];edit.patient=i;
-['Name','Phone','Age','ID','Area','Kin','Sha','History'].forEach(k=>$('pt'+k).value=p[k.toLowerCase()]||'');
+$('ptName').value=p.name;$('ptPhone').value=p.phone||'';$('ptAge').value=p.age||'';
+$('ptID').value=p.id||'';$('ptArea').value=p.area||'';$('ptKin').value=p.kin||'';
+$('ptSha').value=p.sha||'';$('ptHistory').value=p.history||'';
 $('ptGender').value=p.gender||'Male';$('ptBlood').value=p.blood||'';$('ptServiceType').value=p.serviceType||'';
 $('ptAllergy').value=p.allergy||'';scrollTo({top:0,behavior:'smooth'});alert('Editing patient: '+p.name)}
 
@@ -499,36 +498,34 @@ claimNo:$('csShaClaim').value||'SHA',amount:+$('csShaAmount').value,status:'Pend
 DB.lastReceiptData=buildReceiptData(payment);DB.lastReceiptPhone=p.phone||'';
 consultItems=[];save();renderAll();alert('Consultation saved. Receipt is ready under PAYMENTS.')}
 
-function renderPharmacy(){let d=D(),st=medStats(d.medicines),allowed=isAdmin();
+function renderPharmacy(){let d=D(),st=medStats(d.medicines);
 $('p-pharmacy').innerHTML=`<div class="card"><h3>Pharmacy - ${esc(scopeName())}</h3>
-<p>${isAdmin()?'Admin may select Master or any branch above. Stock is separate for every location.':'You are locked to this pharmacy. Master and other branches are blocked.'}</p>
 ${isAdmin()?`<button class="btn btn2" onclick="restoreDefaultBranches()">Restore Default Branches - Nkubu, Maua, Timau</button>
-<button class="btn btnG" onclick="transferMedicine()">Transfer Medicine Between Locations - Admin Only</button>`:''}</div>
+<button class="btn btnG" onclick="transferMedicine()">Transfer Medicine Between Locations</button>`:''}</div>
 <div class="card"><h3>Pharmacy Summary</h3><div class="grid3">
 <div class="stat" style="background:var(--main)"><small>Total Types</small><h2>${st.types}</h2></div>
 <div class="stat" style="background:#f59e0b"><small>Low Stock</small><h2>${d.medicines.filter(m=>m.stock<=DB.admin.lowStock).length}</h2></div>
 <div class="stat" style="background:#ef4444"><small>Expiring Soon</small><h2>${d.medicines.filter(m=>daysLeft(m.expiry)>=0&&daysLeft(m.expiry)<=DB.admin.expiryDays).length}</h2></div></div>
 <div class="grid3" style="margin-top:10px">
 <div class="stat" style="background:#059669"><small>Total Items</small><h2>${st.units}</h2></div>
-<div class="stat" style="background:#2563eb"><small>Stock Buying Value</small><h2>${money(st.buy)}</h2></div>
-<div class="stat" style="background:#7c3aed"><small>Stock Sale Value</small><h2>${money(st.sell)}</h2></div></div>
-<p>Expected Profit: ${money(st.sell-st.buy)}</p>
+${isAdmin()?`<div class="stat" style="background:#2563eb"><small>Stock Buying Value</small><h2>${money(st.buy)}</h2></div>
+<div class="stat" style="background:#7c3aed"><small>Stock Sale Value</small><h2>${money(st.sell)}</h2></div>`:''}</div>
+${isAdmin()?`<p>Expected Profit: ${money(st.sell-st.buy)}</p>`:''}
 <div class="totalBox">Dispensed Today: ${money(d.dispensed.filter(x=>x.date===today()).reduce((s,x)=>s+x.total,0))}</div></div>
-<div class="card"><h3>Add / Edit Medicine - Admin Only</h3>
-<p style="font-weight:700;color:${allowed?'#059669':'#ef4444'}">${allowed?'Admin may edit buying price, selling price and stock.':'Blocked. Clinicians and Pharmacists cannot edit buying price, selling price or stock in Master or any branch.'}</p>
-<label>Medicine Name</label><input id="mName" ${allowed?'':'disabled'}>
-<div class="row"><div><label>Selling Price</label><input id="mPrice" type="number" ${allowed?'':'disabled'}></div>
-<div><label>Buying Price</label><input id="mCost" type="number" ${allowed?'':'disabled'}></div></div>
-<div class="row"><div><label>Stock Quantity</label><input id="mStock" type="number" ${allowed?'':'disabled'}></div>
-<div><label>Dosage</label><input id="mDosage" ${allowed?'':'disabled'}></div></div>
-<div class="row"><div><label>Batch Number</label><input id="mBatch" ${allowed?'':'disabled'}></div>
-<div><label>Expiry Date</label><input id="mExpiry" type="date" ${allowed?'':'disabled'}></div></div>
-<label>Symptoms</label><input id="mSymptoms" ${allowed?'':'disabled'}>
-<div class="row"><div><label>Supplier</label><input id="mSupplier" ${allowed?'':'disabled'}></div>
-<div><label>Supplier Phone</label><input id="mSupPhone" ${allowed?'':'disabled'}></div></div>
-<label>Category</label><select id="mCat" ${allowed?'':'disabled'}>${DB.medCats.map(c=>`<option>${esc(c)}</option>`).join('')}</select>
-<button class="btn" onclick="saveMedicine()" ${allowed?'':'disabled'}>SAVE MEDICINE</button></div>
-<div class="card"><h3>Medicine Stock - ${esc(scopeName())} Only</h3>
+${isAdmin()?`<div class="card"><h3>Add / Edit Medicine</h3>
+<label>Medicine Name</label><input id="mName">
+<div class="row"><div><label>Selling Price</label><input id="mPrice" type="number"></div>
+<div><label>Buying Price</label><input id="mCost" type="number"></div></div>
+<div class="row"><div><label>Stock Quantity</label><input id="mStock" type="number"></div>
+<div><label>Dosage</label><input id="mDosage"></div></div>
+<div class="row"><div><label>Batch Number</label><input id="mBatch"></div>
+<div><label>Expiry Date</label><input id="mExpiry" type="date"></div></div>
+<label>Symptoms</label><input id="mSymptoms">
+<div class="row"><div><label>Supplier</label><input id="mSupplier"></div>
+<div><label>Supplier Phone</label><input id="mSupPhone"></div></div>
+<label>Category</label><select id="mCat">${DB.medCats.map(c=>`<option>${esc(c)}</option>`).join('')}</select>
+<button class="btn" onclick="saveMedicine()">SAVE MEDICINE</button></div>`:''}
+<div class="card"><h3>Medicine Stock - ${esc(scopeName())}</h3>
 <label>Search Medicine</label><input id="phSearch" oninput="renderMedList()">
 <label>Filter</label><select id="phFilter" onchange="renderMedList()"><option value="">All Categories</option>
 ${DB.medCats.map(c=>`<option>${esc(c)}</option>`).join('')}<option value="soon">Expiring Soon</option>
@@ -536,19 +533,19 @@ ${DB.medCats.map(c=>`<option>${esc(c)}</option>`).join('')}<option value="soon">
 <div class="card"><h3>Dispense History</h3>
 ${d.dispensed.slice().reverse().map(x=>`<div class="item"><div><b>${esc(x.name)}</b><br><small>${esc(x.patient)} | ${x.date} | Served by ${esc(x.servedBy||'')}</small></div><b>${money(x.total)}</b></div>`).join('')||'<p>None</p>'}</div>`;
 renderMedList()}
-function renderMedList(){if(!$('phList'))return;let q=($('phSearch').value||'').toLowerCase(),f=$('phFilter').value,allowed=isAdmin();
+function renderMedList(){if(!$('phList'))return;let q=($('phSearch').value||'').toLowerCase(),f=$('phFilter').value;
 $('phList').innerHTML=D().medicines.map((m,i)=>({m,i}))
 .filter(x=>(x.m.n.toLowerCase().includes(q)||(x.m.symptoms||'').includes(q))&&
 (!f||x.m.cat===f||(f==='low'&&x.m.stock<=DB.admin.lowStock)||
 (f==='expired'&&daysLeft(x.m.expiry)<0)||(f==='soon'&&daysLeft(x.m.expiry)>=0&&daysLeft(x.m.expiry)<=DB.admin.expiryDays)))
-.map(x=>`<div class="item" style="display:block"><b>${esc(x.m.n)}</b><br>
-<small>${esc(x.m.cat)} | Batch ${esc(x.m.batch||'')} | Expiry ${esc(x.m.expiry||'')} | ${esc(x.m.supplier||'')}</small>
-<div class="row"><label>Buying Price<input id="buy-${x.i}" type="number" value="${x.m.cost}" ${allowed?'':'disabled'}></label>
-<label>Selling Price<input id="sell-${x.i}" type="number" value="${x.m.price}" ${allowed?'':'disabled'}></label>
-<label>Stock<input id="stock-${x.i}" type="number" value="${x.m.stock}" ${allowed?'':'disabled'}></label></div>
-<div class="row"><button class="btn btnG" onclick="saveMedInline(${x.i})" ${allowed?'':'disabled'}>Save Price and Stock</button>
-<button class="btn btnGray" onclick="editMedicine(${x.i})" ${allowed?'':'disabled'}>Edit Details</button>
-<button class="btn btnRed" onclick="deleteMedicine(${x.i})" ${allowed?'':'disabled'}>Delete</button></div></div>`).join('')}
+.map(x=>`<div class="item" style="display:block"><b>${esc(x.m.n)}</b> - ${money(x.m.price)} - Stock ${x.m.stock}<br>
+<small>${esc(x.m.cat)} | Batch ${esc(x.m.batch||'')} | Expiry ${esc(x.m.expiry||'')}</small>
+${isAdmin()?`<div class="row"><label>Buying Price<input id="buy-${x.i}" type="number" value="${x.m.cost}"></label>
+<label>Selling Price<input id="sell-${x.i}" type="number" value="${x.m.price}"></label>
+<label>Stock<input id="stock-${x.i}" type="number" value="${x.m.stock}"></label></div>
+<div class="row"><button class="btn btnG" onclick="saveMedInline(${x.i})">Save Price and Stock</button>
+<button class="btn btnGray" onclick="editMedicine(${x.i})">Edit Details</button>
+<button class="btn btnRed" onclick="deleteMedicine(${x.i})">Delete</button></div>`:''}</div>`).join('')}
 function saveMedInline(i){if(!isAdmin())return adminOnly();let m=D().medicines[i];
 m.cost=+$('buy-'+i).value||0;m.price=+$('sell-'+i).value||0;m.stock=+$('stock-'+i).value||0;
 save();renderAll();alert(m.n+' updated in '+scopeName()+'.')}
@@ -585,7 +582,7 @@ function renderFollowup(){let f=window.followFilter||'tomorrow';
 let list=D().appointments.filter(a=>f==='all'?isUpcoming(a)||a.date>=today():f==='today'?a.date===today():a.date===dStr(1)||a.upcomingDate===dStr(1));
 let visits=D().visits.filter(v=>v.date===today());
 $('p-followup').innerHTML=`<div class="card"><h3>Follow-up - ${esc(scopeName())}</h3>
-<p>${navigator.onLine?'Online':'Offline. Messages will be queued.'} | Queued: ${DB.whatsappQueue.filter(q=>isAdmin()||q.scope===scope()).length}</p>
+<p>Queued WhatsApp messages: ${DB.whatsappQueue.filter(q=>isAdmin()||q.scope===scope()).length}</p>
 <label>Message Template</label><textarea id="followTemplate">${esc(DB.admin.followTemplate)}</textarea>
 <button class="btn" onclick="DB.admin.followTemplate=$('followTemplate').value;save();alert('Template saved.')">Save Template</button>
 <label>Filter</label><select onchange="window.followFilter=this.value;renderAll()">
@@ -628,18 +625,18 @@ type==='wa'?wa(phone,msg):sendSMS(phone,msg)}
 const LAB=[['Blood Sugar Test','mmol/L',4,6],['Malaria Test (BS)','parasites',0,0],
 ['Haemoglobin (Hb)','g/dL',12,17],['Typhoid Test','titre',0,80],['Urine Pus Cells','/HPF',0,5],
 ['BP Systolic','mmHg',90,120],['Pregnancy Test','mIU/mL',0,5]].map(x=>({n:x[0],unit:x[1],low:x[2],high:x[3]}));
-function renderServices(){let allowed=isAdmin();
-$('p-services').innerHTML=`<div class="card"><h3>Add / Edit Service - Admin Only</h3>
-<p style="font-weight:700;color:${allowed?'#059669':'#ef4444'}">${allowed?'Admin may add, edit and delete services in the selected location.':'Blocked. Clinicians and Pharmacists cannot add, edit or delete services or service prices in Master or any branch.'}</p>
-<label>Service Name</label><input id="svName" ${allowed?'':'disabled'}>
-<label>Service Fee</label><input id="svPrice" type="number" ${allowed?'':'disabled'}>
-<label>Cost Price</label><input id="svCost" type="number" ${allowed?'':'disabled'}>
-<label>Category</label><select id="svCat" ${allowed?'':'disabled'}><option>Consultation</option><option>Lab Test</option><option>Scan / Ultrasound</option><option>Dental</option><option>Eye Care</option><option>Antenatal</option><option>Vaccination</option><option>Family Planning</option><option>Physiotherapy</option><option>Minor Surgery</option></select>
-<label>Test Administrator</label><input id="svAdmin" ${allowed?'':'disabled'}>
-<label>Symptoms</label><input id="svSymptoms" ${allowed?'':'disabled'}>
-<label>Remarks</label><textarea id="svRemarks" ${allowed?'':'disabled'}></textarea>
-<button class="btn" onclick="saveService()" ${allowed?'':'disabled'}>SAVE SERVICE</button></div>
-<div class="card"><h3>Services and Lab - ${esc(scopeName())} Only</h3>
+function renderServices(){
+$('p-services').innerHTML=`
+${isAdmin()?`<div class="card"><h3>Add / Edit Service</h3>
+<label>Service Name</label><input id="svName">
+<label>Service Fee</label><input id="svPrice" type="number">
+<label>Cost Price</label><input id="svCost" type="number">
+<label>Category</label><select id="svCat"><option>Consultation</option><option>Lab Test</option><option>Scan / Ultrasound</option><option>Dental</option><option>Eye Care</option><option>Antenatal</option><option>Vaccination</option><option>Family Planning</option><option>Physiotherapy</option><option>Minor Surgery</option></select>
+<label>Test Administrator</label><input id="svAdmin">
+<label>Symptoms</label><input id="svSymptoms">
+<label>Remarks</label><textarea id="svRemarks"></textarea>
+<button class="btn" onclick="saveService()">SAVE SERVICE</button></div>`:''}
+<div class="card"><h3>Services and Lab - ${esc(scopeName())}</h3>
 <label>Search Service</label><input oninput="renderServiceList(this.value)"><div id="svList"></div></div>
 <div class="card" style="border:2px solid #2563eb"><h3>Lab Auto Interpretation</h3>
 <label>Select Patient</label><select id="labPatient">${patOpts()}</select>
@@ -656,12 +653,13 @@ ${D().labResults.slice().reverse().map(l=>`<div class="item"><b>${esc(l.patient)
 <label>SHA Claim Number</label><input id="svShaClaim"><label>SHA Amount</label><input id="svShaAmount" type="number">
 <button class="btn btnG" onclick="saveSHA('svShaMember','svShaClaim','svShaAmount')">SAVE SHA</button></div>`;
 renderServiceList('');onLabChange()}
-function renderServiceList(q){let allowed=isAdmin();
+function renderServiceList(q){
 $('svList').innerHTML=D().services.map((s,i)=>({s,i}))
 .filter(x=>x.s.n.toLowerCase().includes(q.toLowerCase())||(x.s.symptoms||'').toLowerCase().includes(q.toLowerCase()))
 .map(x=>`<div class="item"><div><b>${esc(x.s.n)}</b><br><small>${esc(x.s.cat)} | ${esc(x.s.admin||'')} | ${esc(x.s.remarks||'')}</small></div>
-<div><b>${money(x.s.price)}</b> <button onclick="editService(${x.i})" ${allowed?'':'disabled'}>Edit</button>
-<button onclick="deleteService(${x.i})" ${allowed?'':'disabled'}>Delete</button></div></div>`).join('')}
+<div><b>${money(x.s.price)}</b>
+${isAdmin()?`<button onclick="editService(${x.i})">Edit</button>
+<button onclick="deleteService(${x.i})">Delete</button>`:''}</div></div>`).join('')}
 function deleteService(i){if(!isAdmin())return adminOnly();
 if(confirm('Delete this service from '+scopeName()+'?')){D().services.splice(i,1);save();renderAll()}}
 function saveService(){if(!isAdmin())return adminOnly();
@@ -690,7 +688,7 @@ function renderPayments(){let d=D(),sum=m=>d.payments.filter(p=>p.method===m).re
 $('p-payments').innerHTML=`<div class="card"><h3>PAYMENTS - ${esc(scopeName())}</h3><div class="grid3">
 <div class="stat" style="background:var(--main)"><small>Today</small><h2>${money(d.payments.filter(p=>p.date===today()).reduce((s,p)=>s+p.amount,0))}</h2></div>
 <div class="stat" style="background:#10b981"><small>Total</small><h2>${money(d.payments.reduce((s,p)=>s+p.amount,0))}</h2></div>
-<div class="stat" style="background:#ef4444"><small>Debtors</small><h2>${canViewDebtorsCreditors()?money(d.debts.reduce((s,x)=>s+x.remaining,0)):'Admin Only'}</h2></div></div>
+${canViewDebtorsCreditors()?`<div class="stat" style="background:#ef4444"><small>Debtors</small><h2>${money(d.debts.reduce((s,x)=>s+x.remaining,0))}</h2></div>`:''}</div>
 <div class="grid3" style="margin-top:10px">
 <div class="stat" style="background:#059669"><small>Cash</small><h2>${money(sum('Cash'))}</h2></div>
 <div class="stat" style="background:#2563eb"><small>M-Pesa</small><h2>${money(sum('M-Pesa'))}</h2></div>
@@ -711,7 +709,7 @@ ${DB.lastReceiptData?receiptHTML(DB.lastReceiptData):'<p style="padding:12px">Se
 <button class="btn" onclick="sendSMS($('receiptPhone').value,receiptText())">SMS Receipt</button></div>
 <button class="btn btn2" onclick="connectBluetoothPrinter()">Connect Bluetooth Printer</button>
 <button class="btn btnG" onclick="printBluetooth(receiptText())">Print Receipt via Bluetooth</button></div>
-<div class="card"><h3>All Payments - ${esc(scopeName())} Only</h3>
+<div class="card"><h3>All Payments - ${esc(scopeName())}</h3>
 ${d.payments.slice().reverse().map((p,ri)=>{let i=d.payments.length-1-ri;
 return `<div class="item"><div><b>${esc(p.patient)}</b><br><small>${esc(p.method)} ${esc(p.ref||'')} | ${p.date} | Served by ${esc(p.servedBy||'')}</small></div>
 <span><b>${money(p.amount)}</b> <button onclick="showReceipt(${i})">Receipt</button></span></div>`}).join('')||'<p>None</p>'}</div>
@@ -739,57 +737,52 @@ function debtMsg(d){return DB.admin.debtTemplate.replace('{name}',d.patient)
 function creditorMsg(c){return DB.admin.creditorTemplate.replace('{name}',c.name)
 .replace('{remaining}',money(c.remaining)).replace('{clinic}',DB.admin.clinic)}
 function renderDebt(){
-if(!canViewDebtorsCreditors()){
-$('p-debt').innerHTML=`<div class="card"><h3>Debtors and Creditors - Admin Panel Only</h3>
-<p style="font-weight:700;color:#ef4444">Access denied. Admin has not allowed Clinicians / Pharmacists to view Debtors and Creditors.</p></div>`;return}
+if(!canViewDebtorsCreditors()){$('p-debt').innerHTML='';return}
 let allowed=canEditDebtorsCreditors(),d=D();
 $('p-debt').innerHTML=`<div class="card"><h3>Debtors and Creditors - ${esc(scopeName())}</h3>
-<p style="font-weight:700;color:${allowed?'#059669':'#ef4444'}">${isAdmin()?'Admin may view and edit Debtors and Creditors for every location.':
-allowed?'Admin has allowed you to view and edit Debtors and Creditors for this location only.':
-'Admin has allowed you to view Debtors and Creditors for this location only. Editing is blocked.'}</p>
 <div class="grid3">
 <div class="stat" style="background:#ef4444"><small>Debtors Remaining</small><h2>${money(d.debts.reduce((s,x)=>s+x.remaining,0))}</h2></div>
 <div class="stat" style="background:#7c3aed"><small>Creditors Remaining</small><h2>${money(d.creditors.reduce((s,x)=>s+x.remaining,0))}</h2></div>
 <div class="stat" style="background:#2563eb"><small>Net Position</small><h2>${money(d.debts.reduce((s,x)=>s+x.remaining,0)-d.creditors.reduce((s,x)=>s+x.remaining,0))}</h2></div></div></div>
 
-<div class="card"><h3>Follow-up Settings</h3><label>Follow-up Days</label>
-<div class="grid3"><input id="debtDay1" type="number" value="${DB.admin.debtDays[0]}" ${isAdmin()?'':'disabled'}>
-<input id="debtDay2" type="number" value="${DB.admin.debtDays[1]}" ${isAdmin()?'':'disabled'}>
-<input id="debtDay3" type="number" value="${DB.admin.debtDays[2]}" ${isAdmin()?'':'disabled'}></div>
-<label>Debtor Message Template</label><textarea id="debtTemplate" ${isAdmin()?'':'disabled'}>${esc(DB.admin.debtTemplate)}</textarea>
-<label>Creditor Message Template</label><textarea id="creditorTemplate" ${isAdmin()?'':'disabled'}>${esc(DB.admin.creditorTemplate)}</textarea>
-<button class="btn" ${isAdmin()?'':'disabled'} onclick="saveDebtSettings()">Save Settings - Admin Only</button>
-<button class="btn btnW" onclick="runDebtAuto()">Run Debtor Follow-up</button></div>
+${isAdmin()?`<div class="card"><h3>Follow-up Settings</h3><label>Follow-up Days</label>
+<div class="grid3"><input id="debtDay1" type="number" value="${DB.admin.debtDays[0]}">
+<input id="debtDay2" type="number" value="${DB.admin.debtDays[1]}">
+<input id="debtDay3" type="number" value="${DB.admin.debtDays[2]}"></div>
+<label>Debtor Message Template</label><textarea id="debtTemplate">${esc(DB.admin.debtTemplate)}</textarea>
+<label>Creditor Message Template</label><textarea id="creditorTemplate">${esc(DB.admin.creditorTemplate)}</textarea>
+<button class="btn" onclick="saveDebtSettings()">Save Settings</button></div>`:''}
+<div class="card"><button class="btn btnW" onclick="runDebtAuto()">Run Debtor Follow-up</button></div>
 
-<div class="card"><h3>Add / Edit Debtor</h3>
-<label>Select Patient</label><select id="debtPatient" ${allowed?'':'disabled'} onchange="$('debtPhone').value=D().patients[this.value]?.phone||''">${patOpts()}</select>
-<label>Phone Number</label><input id="debtPhone" ${allowed?'':'disabled'}>
-<div class="row"><div><label>Total Debt</label><input id="debtTotal" type="number" oninput="calcBalance('debt')" ${allowed?'':'disabled'}></div>
-<div><label>Amount Paid</label><input id="debtPaid" type="number" oninput="calcBalance('debt')" ${allowed?'':'disabled'}></div></div>
+${allowed?`<div class="card"><h3>Add / Edit Debtor</h3>
+<label>Select Patient</label><select id="debtPatient" onchange="$('debtPhone').value=D().patients[this.value]?.phone||''">${patOpts()}</select>
+<label>Phone Number</label><input id="debtPhone">
+<div class="row"><div><label>Total Debt</label><input id="debtTotal" type="number" oninput="calcBalance('debt')"></div>
+<div><label>Amount Paid</label><input id="debtPaid" type="number" oninput="calcBalance('debt')"></div></div>
 <div class="row"><div><label>Remaining</label><input id="debtRemaining" readonly></div>
-<div><label>Date</label><input id="debtDate" type="date" value="${today()}" ${allowed?'':'disabled'}></div></div>
-<label>Description</label><input id="debtFor" ${allowed?'':'disabled'}>
-<button class="btn btnRed" onclick="saveDebtor()" ${allowed?'':'disabled'}>SAVE DEBTOR</button></div>
+<div><label>Date</label><input id="debtDate" type="date" value="${today()}"></div></div>
+<label>Description</label><input id="debtFor">
+<button class="btn btnRed" onclick="saveDebtor()">SAVE DEBTOR</button></div>`:''}
 
-<div class="card"><h3>All Debtors - ${esc(scopeName())} Only</h3>
+<div class="card"><h3>All Debtors - ${esc(scopeName())}</h3>
 <label>Search Debtor</label><input oninput="renderDebtorList(this.value)"><div id="debtorList"></div>
 <div class="row"><button class="btn btnG" onclick="downloadDebtors()">Download Debtors CSV</button>
-<button class="btn btn2" onclick="markAllPaid('debts')" ${allowed?'':'disabled'}>Mark All Debtors Paid</button></div></div>
+${allowed?`<button class="btn btn2" onclick="markAllPaid('debts')">Mark All Debtors Paid</button>`:''}</div></div>
 
-<div class="card"><h3>Add / Edit Creditor</h3>
-<label>Creditor Name</label><input id="credName" ${allowed?'':'disabled'}>
-<label>Phone Number</label><input id="credPhone" ${allowed?'':'disabled'}>
-<div class="row"><div><label>Total Amount Owed</label><input id="credTotal" type="number" oninput="calcBalance('cred')" ${allowed?'':'disabled'}></div>
-<div><label>Amount Paid</label><input id="credPaid" type="number" oninput="calcBalance('cred')" ${allowed?'':'disabled'}></div></div>
+${allowed?`<div class="card"><h3>Add / Edit Creditor</h3>
+<label>Creditor Name</label><input id="credName">
+<label>Phone Number</label><input id="credPhone">
+<div class="row"><div><label>Total Amount Owed</label><input id="credTotal" type="number" oninput="calcBalance('cred')"></div>
+<div><label>Amount Paid</label><input id="credPaid" type="number" oninput="calcBalance('cred')"></div></div>
 <div class="row"><div><label>Remaining</label><input id="credRemaining" readonly></div>
-<div><label>Date</label><input id="credDate" type="date" value="${today()}" ${allowed?'':'disabled'}></div></div>
-<label>Description</label><input id="credFor" ${allowed?'':'disabled'}>
-<button class="btn" style="background:#7c3aed" onclick="saveCreditor()" ${allowed?'':'disabled'}>SAVE CREDITOR</button></div>
+<div><label>Date</label><input id="credDate" type="date" value="${today()}"></div></div>
+<label>Description</label><input id="credFor">
+<button class="btn" style="background:#7c3aed" onclick="saveCreditor()">SAVE CREDITOR</button></div>`:''}
 
-<div class="card"><h3>All Creditors - ${esc(scopeName())} Only</h3>
+<div class="card"><h3>All Creditors - ${esc(scopeName())}</h3>
 <label>Search Creditor</label><input oninput="renderCreditorList(this.value)"><div id="creditorList"></div>
 <div class="row"><button class="btn btnG" onclick="downloadCreditors()">Download Creditors CSV</button>
-<button class="btn btn2" onclick="markAllPaid('creditors')" ${allowed?'':'disabled'}>Mark All Creditors Paid</button></div></div>`;
+${allowed?`<button class="btn btn2" onclick="markAllPaid('creditors')">Mark All Creditors Paid</button>`:''}</div></div>`;
 renderDebtorList('');renderCreditorList('')}
 function saveDebtSettings(){if(!isAdmin())return adminOnly();
 DB.admin.debtDays=[+$('debtDay1').value,+$('debtDay2').value,+$('debtDay3').value];
@@ -803,9 +796,9 @@ $('debtorList').innerHTML=D().debts.map((d,i)=>({d,i}))
 .map(x=>`<div class="item" style="display:block"><b>${esc(x.d.patient)}</b> Remaining ${money(x.d.remaining)}<br>
 <small>Total ${money(x.d.total)} | Paid ${money(x.d.paid)} | ${esc(x.d.for||'')} | ${x.d.date||''}</small>
 <label>Recipient Phone Number</label><input id="debtorPhone-${x.i}" value="${esc(x.d.phone||'')}">
-<div class="row"><button class="btn btnG" onclick="payBalance('debts',${x.i})" ${allowed?'':'disabled'}>Add Payment</button>
-<button class="btn btnGray" onclick="editDebtor(${x.i})" ${allowed?'':'disabled'}>Edit</button>
-<button class="btn btnRed" onclick="deleteBalance('debts',${x.i})" ${allowed?'':'disabled'}>Delete</button></div>
+${allowed?`<div class="row"><button class="btn btnG" onclick="payBalance('debts',${x.i})">Add Payment</button>
+<button class="btn btnGray" onclick="editDebtor(${x.i})">Edit</button>
+<button class="btn btnRed" onclick="deleteBalance('debts',${x.i})">Delete</button></div>`:''}
 <div class="row"><button class="btn btnW" onclick="D().debts[${x.i}].phone=$('debtorPhone-${x.i}').value;save();wa(D().debts[${x.i}].phone,debtMsg(D().debts[${x.i}]))">WhatsApp</button>
 <button class="btn" onclick="D().debts[${x.i}].phone=$('debtorPhone-${x.i}').value;save();sendSMS(D().debts[${x.i}].phone,debtMsg(D().debts[${x.i}]))">SMS</button></div></div>`).join('')||'<p>None</p>'}
 function renderCreditorList(q){if(!$('creditorList'))return;let allowed=canEditDebtorsCreditors();
@@ -814,39 +807,39 @@ $('creditorList').innerHTML=D().creditors.map((c,i)=>({c,i}))
 .map(x=>`<div class="item" style="display:block"><b>${esc(x.c.name)}</b> Remaining ${money(x.c.remaining)}<br>
 <small>Total ${money(x.c.total)} | Paid ${money(x.c.paid)} | ${esc(x.c.for||'')} | ${x.c.date||''}</small>
 <label>Recipient Phone Number</label><input id="creditorPhone-${x.i}" value="${esc(x.c.phone||'')}">
-<div class="row"><button class="btn btnG" onclick="payBalance('creditors',${x.i})" ${allowed?'':'disabled'}>Add Payment</button>
-<button class="btn btnGray" onclick="editCreditor(${x.i})" ${allowed?'':'disabled'}>Edit</button>
-<button class="btn btnRed" onclick="deleteBalance('creditors',${x.i})" ${allowed?'':'disabled'}>Delete</button></div>
+${allowed?`<div class="row"><button class="btn btnG" onclick="payBalance('creditors',${x.i})">Add Payment</button>
+<button class="btn btnGray" onclick="editCreditor(${x.i})">Edit</button>
+<button class="btn btnRed" onclick="deleteBalance('creditors',${x.i})">Delete</button></div>`:''}
 <div class="row"><button class="btn btnW" onclick="D().creditors[${x.i}].phone=$('creditorPhone-${x.i}').value;save();wa(D().creditors[${x.i}].phone,creditorMsg(D().creditors[${x.i}]))">WhatsApp</button>
 <button class="btn" onclick="D().creditors[${x.i}].phone=$('creditorPhone-${x.i}').value;save();sendSMS(D().creditors[${x.i}].phone,creditorMsg(D().creditors[${x.i}]))">SMS</button></div></div>`).join('')||'<p>None</p>'}
-function saveDebtor(){if(!canEditDebtorsCreditors())return alert('Editing Debtors is blocked by Admin.');
+function saveDebtor(){if(!canEditDebtorsCreditors())return adminOnly();
 let p=D().patients[$('debtPatient').value],total=+$('debtTotal').value,paid=+$('debtPaid').value||0;
 if(!p||!total)return alert('Patient and total debt are required.');
 let o={patient:p.name,phone:$('debtPhone').value,total,paid,remaining:Math.max(0,total-paid),
 for:$('debtFor').value,date:$('debtDate').value};
 if(edit.debtor>=0){D().debts[edit.debtor]=o;edit.debtor=-1}else D().debts.push(o);
 save();renderAll();alert('Debtor saved in '+scopeName()+'.')}
-function saveCreditor(){if(!canEditDebtorsCreditors())return alert('Editing Creditors is blocked by Admin.');
+function saveCreditor(){if(!canEditDebtorsCreditors())return adminOnly();
 let total=+$('credTotal').value,paid=+$('credPaid').value||0;
 if(!$('credName').value||!total)return alert('Creditor name and total amount are required.');
 let o={name:$('credName').value,phone:$('credPhone').value,total,paid,
 remaining:Math.max(0,total-paid),for:$('credFor').value,date:$('credDate').value};
 if(edit.creditor>=0){D().creditors[edit.creditor]=o;edit.creditor=-1}else D().creditors.push(o);
 save();renderAll();alert('Creditor saved in '+scopeName()+'.')}
-function editDebtor(i){if(!canEditDebtorsCreditors())return alert('Editing Debtors is blocked by Admin.');
+function editDebtor(i){if(!canEditDebtorsCreditors())return adminOnly();
 let d=D().debts[i];edit.debtor=i;$('debtPhone').value=d.phone||'';$('debtTotal').value=d.total;
 $('debtPaid').value=d.paid;$('debtFor').value=d.for||'';$('debtDate').value=d.date||today();
 calcBalance('debt');scrollTo({top:0,behavior:'smooth'})}
-function editCreditor(i){if(!canEditDebtorsCreditors())return alert('Editing Creditors is blocked by Admin.');
+function editCreditor(i){if(!canEditDebtorsCreditors())return adminOnly();
 let c=D().creditors[i];edit.creditor=i;$('credName').value=c.name;$('credPhone').value=c.phone||'';
 $('credTotal').value=c.total;$('credPaid').value=c.paid;$('credFor').value=c.for||'';
 $('credDate').value=c.date||today();calcBalance('cred');scrollTo({top:document.body.scrollHeight,behavior:'smooth'})}
-function payBalance(type,i){if(!canEditDebtorsCreditors())return alert('Editing is blocked by Admin.');
+function payBalance(type,i){if(!canEditDebtorsCreditors())return adminOnly();
 let amount=+prompt('Amount paid now');if(!amount)return;
 let x=D()[type][i];x.paid+=amount;x.remaining=Math.max(0,x.total-x.paid);save();renderAll()}
-function deleteBalance(type,i){if(!canEditDebtorsCreditors())return alert('Editing is blocked by Admin.');
+function deleteBalance(type,i){if(!canEditDebtorsCreditors())return adminOnly();
 if(confirm('Delete this record from '+scopeName()+'?')){D()[type].splice(i,1);save();renderAll()}}
-function markAllPaid(type){if(!canEditDebtorsCreditors())return alert('Editing is blocked by Admin.');
+function markAllPaid(type){if(!canEditDebtorsCreditors())return adminOnly();
 if(confirm('Mark all records as paid in '+scopeName()+'?')){
 D()[type].forEach(x=>{x.paid=x.total;x.remaining=0});save();renderAll()}}
 function downloadDebtors(){downloadCSV('DEBTORS_'+scopeName()+'.csv',
@@ -861,7 +854,7 @@ if(d.remaining>0&&d.phone&&DB.admin.debtDays.includes(days)){wa(d.phone,debtMsg(
 alert(n?n+' message(s) sent or queued.':'No debtor follow-up is due.')}
 
 function renderReferral(){let a=DB.ambulance;
-$('p-referral').innerHTML=`<div class="card" style="border:2px solid #ef4444"><h3>Ambulance - Admin Only Edit</h3>
+$('p-referral').innerHTML=`<div class="card" style="border:2px solid #ef4444"><h3>Ambulance</h3>
 <label>Referral Hospital</label><input id="ambHospital" value="${esc(a.hospital)}" ${isAdmin()?'':'disabled'}>
 <label>Emergency Number</label><input id="ambEmergency" value="${esc(a.emergency)}" ${isAdmin()?'':'disabled'}>
 <label>Ambulance Number Plate</label><input id="ambNumber" value="${esc(a.number)}" ${isAdmin()?'':'disabled'}>
@@ -870,7 +863,7 @@ $('p-referral').innerHTML=`<div class="card" style="border:2px solid #ef4444"><h
 <label>Status</label><select id="ambStatus" ${isAdmin()?'':'disabled'}>
 <option ${a.status==='Available'?'selected':''}>Available</option>
 <option ${a.status==='On Trip'?'selected':''}>On Trip</option><option>Under Maintenance</option></select>
-<button class="btn btnRed" onclick="saveAmbulance()" ${isAdmin()?'':'disabled'}>SAVE AMBULANCE</button>
+${isAdmin()?`<button class="btn btnRed" onclick="saveAmbulance()">SAVE AMBULANCE</button>`:''}
 <div class="row"><button class="btn btnRed" onclick="location.href='tel:${esc(a.emergency)}'">Call Now</button>
 <button class="btn btnW" onclick="wa('${esc(a.emergency)}','Ambulance needed at ${esc(DB.admin.clinic)}, ${esc(scopeName())}')">WhatsApp Ambulance</button></div></div>
 <div class="card"><h3>Referral - ${esc(scopeName())}</h3>
@@ -882,7 +875,7 @@ $('p-referral').innerHTML=`<div class="card" style="border:2px solid #ef4444"><h
 <label>Reason</label><textarea id="refReason"></textarea>
 <label>Recommendations</label><textarea id="refRecommend"></textarea>
 <button class="btn btnRed" onclick="saveReferral()">SAVE REFERRAL</button></div>
-<div class="card"><h3>Referrals - ${esc(scopeName())} Only</h3>
+<div class="card"><h3>Referrals - ${esc(scopeName())}</h3>
 ${D().referrals.map((r,i)=>`<div class="item"><div><b>${esc(r.patient)} to ${esc(r.hospital)}</b><br><small>${esc(r.urgency||'')} ${r.date||''}</small></div>
 <button onclick="referralLetter(${i})">Letter</button></div>`).join('')||'<p>None</p>'}</div>
 <div class="card ${DB.lastReferral?'':'hidden'}"><h3>Referral Letter</h3><div>${DB.lastReferral||''}</div>
@@ -912,7 +905,7 @@ function renderDoctors(){$('p-doctors').innerHTML=`<div class="card"><h3>Add / E
 <label>Phone Number</label><input id="docPhone"><label>Consultation Fee</label><input id="docFee" type="number">
 <label>Remarks</label><textarea id="docRemarks"></textarea>
 <button class="btn" onclick="addDoctor()">Save Doctor</button></div>
-<div class="card"><h3>Doctors - ${esc(scopeName())} Only</h3>
+<div class="card"><h3>Doctors - ${esc(scopeName())}</h3>
 <label>Search Doctor</label><input oninput="renderDoctorList(this.value)"><div id="docList"></div></div>`;
 renderDoctorList('')}
 function renderDoctorList(q){$('docList').innerHTML=D().doctors.map((d,i)=>({d,i}))
@@ -941,12 +934,11 @@ let gross=revenue-medicineCost-serviceCost;
 return{...st,revenue,revenueToday,medicineCost,serviceCost,cost:medicineCost+serviceCost,
 gross,expenses,expensesToday,net:gross-expenses,netToday:revenueToday-expensesToday}}
 function renderReports(){
-if(!isAdmin()){$('p-reports').innerHTML=`<div class="card"><h3>Reports - Admin Panel Only</h3>
-<p style="font-weight:700;color:#ef4444">Access denied. All reports, including Debtors and Creditors reports, are available to Admin only.</p></div>`;return}
+if(!isAdmin()){$('p-reports').innerHTML='';return}
 let total=allScopes().reduce((a,s)=>{let p=profitFor(s);
 Object.keys(p).forEach(k=>a[k]=(a[k]||0)+p[k]);return a},{});
 $('p-reports').innerHTML=`
-<div class="card"><h3>Reports - Admin Panel Only</h3><p>Admin can view Master and every branch. Data remains separate by location.</p>
+<div class="card"><h3>Reports</h3>
 <div class="grid3">
 <div class="stat" style="background:var(--main)"><small>Total Revenue</small><h2>${money(total.revenue)}</h2><small>Today ${money(total.revenueToday)}</small></div>
 <div class="stat" style="background:#f59e0b"><small>Cost of Sales</small><h2>${money(total.cost)}</h2></div>
@@ -972,14 +964,14 @@ ${allScopes().map(s=>{let p=profitFor(s);return `<tr><td><b>${esc(scopeName(s))}
 <tr><td><b>TOTAL</b></td><td>${total.types}</td><td>${total.units}</td><td><b>${money(total.buy)}</b></td>
 <td><b>${money(total.sell)}</b></td><td><b>${money(total.sell-total.buy)}</b></td></tr></table></div>
 
-<div class="card"><h3>Debtors Report - Admin Only</h3><table>
+<div class="card"><h3>Debtors Report</h3><table>
 <tr><th>Location</th><th>Debtor</th><th>Phone</th><th>Total</th><th>Paid</th><th>Remaining</th><th>Date</th></tr>
 ${allScopes().flatMap(s=>D(s).debts.map(d=>`<tr><td>${esc(scopeName(s))}</td><td>${esc(d.patient)}</td>
 <td>${esc(d.phone||'')}</td><td>${money(d.total)}</td><td>${money(d.paid)}</td>
 <td>${money(d.remaining)}</td><td>${d.date||''}</td></tr>`)).join('')||'<tr><td colspan="7">None</td></tr>'}
 </table></div>
 
-<div class="card"><h3>Creditors Report - Admin Only</h3><table>
+<div class="card"><h3>Creditors Report</h3><table>
 <tr><th>Location</th><th>Creditor</th><th>Phone</th><th>Total</th><th>Paid</th><th>Remaining</th><th>Date</th></tr>
 ${allScopes().flatMap(s=>D(s).creditors.map(c=>`<tr><td>${esc(scopeName(s))}</td><td>${esc(c.name)}</td>
 <td>${esc(c.phone||'')}</td><td>${money(c.total)}</td><td>${money(c.paid)}</td>
@@ -1006,13 +998,13 @@ let ex=DB.branches.find(b=>(b.name||'').toLowerCase().includes(def.loc.toLowerCa
 if(ex){ex.name=ex.name||def.name;ex.loc=ex.loc||def.loc;ex.manager=ex.manager||def.manager;
 ex.paybill=ex.paybill||def.paybill;ex.till=ex.till||def.till}
 else{DB.branches.splice(i,0,def);if(!DB.data[String(i)])DB.data[String(i)]=emptyData(false)}});
-save();renderAll();alert('Branches restored without deleting branch data.')}
+save();renderAll();alert('Branches restored.')}
 
 function renderAdmin(){
-if(!isAdmin()){$('p-admin').innerHTML=`<div class="card"><h3>Admin - Access Denied</h3>
-<p style="font-weight:700;color:#ef4444">Clinicians and Pharmacists from Master and all branches are blocked from Admin.</p></div>`;return}
+if(!isAdmin()){$('p-admin').innerHTML='';return}
 let a=DB.admin;
 $('p-admin').innerHTML=`
+<div class="card"><h3>Welcome back, Admin</h3></div>
 <div class="card"><h3>Clinic Logo</h3><div class="center">
 ${a.logo?`<img src="${a.logo}" style="width:140px;height:140px;object-fit:contain;border:1px solid #ddd;border-radius:16px">`:'<p>No logo uploaded.</p>'}</div>
 <label>Upload Clinic Logo</label><input type="file" accept="image/*" onchange="uploadLogo(event)">
@@ -1057,11 +1049,9 @@ ${a.logo?`<img src="${a.logo}" style="width:140px;height:140px;object-fit:contai
 <button class="btn" onclick="saveClinic()">Save Clinic Settings</button>
 <div class="row"><button class="btn btn2" onclick="reloadSample()">Reload Sample Data</button>
 <button class="btn btnRed" onclick="clearAll()">Clear Selected Location Records</button></div>
-<button class="btn btnRed" onclick="resetCustomer()">RESET FOR NEW CUSTOMER</button></div>
+<button class="btn btnRed" onclick="resetCustomer()">RESET TO FACTORY SETTINGS</button></div>
 
-<div class="card" style="border:2px solid #f59e0b"><h3>Staff Permissions - Admin Panel Only</h3>
-<p><b>Always blocked for Clinicians / Pharmacists:</b> Admin, Reports, other branches, Master-to-branch access,
-branch-to-branch access, medicine buying price, medicine selling price, stock editing and service editing.</p>
+<div class="card" style="border:2px solid #f59e0b"><h3>Staff Permissions</h3>
 <label style="display:flex;gap:10px;font-weight:700;margin:14px 0">
 <input type="checkbox" style="width:24px;height:24px" ${DB.staffPermissions.canViewDebtorsCreditors?'checked':''}
 onchange="setDebtPermission('view',this.checked)">
@@ -1070,12 +1060,10 @@ Allow Clinicians / Pharmacists to View Debtors and Creditors</label>
 <input type="checkbox" style="width:24px;height:24px" ${DB.staffPermissions.canEditDebtorsCreditors?'checked':''}
 onchange="setDebtPermission('edit',this.checked)">
 Allow Clinicians / Pharmacists to Edit Debtors and Creditors</label>
-<p><small>View permission must be allowed before Edit permission can work. Staff can access only their assigned location.
-Debtors and Creditors reports remain on the Admin Panel only.</small></p>
-<button class="btn" onclick="show('reports')">Open Reports - Admin Only</button>
+<button class="btn" onclick="show('reports')">Open Reports</button>
 <button class="btn btn2" onclick="show('debt')">Open Debtors and Creditors</button></div>
 
-<div class="card" style="border:2px solid #059669"><h3>Backup - Admin Only</h3>
+<div class="card" style="border:2px solid #059669"><h3>Backup</h3>
 <label class="radioCard"><input type="radio" name="backupDest" value="download" checked> <b>Download</b></label>
 <label class="radioCard"><input type="radio" name="backupDest" value="whatsapp"> <b>WhatsApp</b></label>
 <label class="radioCard"><input type="radio" name="backupDest" value="email"> <b>Email</b></label>
@@ -1086,7 +1074,7 @@ Debtors and Creditors reports remain on the Admin Panel only.</small></p>
 <button class="btn btnG" onclick="runBackup()">BACKUP NOW</button>
 <button class="btn btnGray" onclick="copyBackup()">Copy Backup Text</button></div>
 
-<div class="card" style="border:2px solid var(--main)"><h3>Restore - Admin Only</h3>
+<div class="card" style="border:2px solid var(--main)"><h3>Restore</h3>
 <label class="radioCard"><input type="radio" name="restoreSource" value="download" checked> <b>Download / Device Storage</b></label>
 <label class="radioCard"><input type="radio" name="restoreSource" value="whatsapp"> <b>WhatsApp</b></label>
 <label class="radioCard"><input type="radio" name="restoreSource" value="email"> <b>Email</b></label>
@@ -1096,9 +1084,7 @@ Debtors and Creditors reports remain on the Admin Panel only.</small></p>
 <button class="btn btn2" onclick="runRestore()">RESTORE NOW</button>
 <input type="file" id="importFile" class="hidden" accept=".json,application/json" onchange="importBackup(event)"></div>
 
-<div class="card" style="border:2px solid #f59e0b"><h3>All Locations - Admin Only</h3>
-<p>Every location has separate patients, appointments, consultations, medicines, services, payments,
-debtors, creditors, lab results, referrals, expenses and reports.</p>
+<div class="card" style="border:2px solid #f59e0b"><h3>All Locations</h3>
 <button class="btn btn2" onclick="restoreDefaultBranches()">Restore Default Branches - Nkubu, Maua, Timau</button>
 ${allScopes().map(s=>{let d=D(s),st=medStats(d.medicines);
 let info=s==='master'?{loc:a.loc,phone:a.phone,manager:a.mgrClin,paybill:a.paybill,till:a.till}:DB.branches[+s];
@@ -1129,8 +1115,6 @@ ${DB.medCats.map((c,i)=>`<div class="item"><b>${esc(c)}</b>
 <button class="btn" onclick="addCat()">Add Category</button></div>
 
 <div class="card"><h3>Staff - Clinician / Pharmacy</h3>
-<p>Each staff member is locked to the assigned location. Master staff cannot access branches.
-Branch staff cannot access Master or another branch.</p>
 ${DB.ops.map((o,i)=>`<div class="item"><div><b>${esc(o.name)}</b><br>
 <small>Location: ${esc(scopeName(String(o.branch)))} | ID ${esc(o.id)} | ${esc(o.phone)}</small></div>
 <div><button onclick="editStaffFn(${i})">Edit</button>
@@ -1160,8 +1144,8 @@ if(checked)DB.staffPermissions.canViewDebtorsCreditors=true;
 }
 save();renderAll();
 alert('Debtors and Creditors permission updated. View: '+
-(DB.staffPermissions.canViewDebtorsCreditors?'Allowed':'Disallowed')+
-' | Edit: '+(DB.staffPermissions.canEditDebtorsCreditors?'Allowed':'Disallowed'))}
+(DB.staffPermissions.canViewDebtorsCreditors?'Allowed':'Not allowed')+
+' | Edit: '+(DB.staffPermissions.canEditDebtorsCreditors?'Allowed':'Not allowed'))}
 function setTheme(c){if(!isAdmin())return adminOnly();DB.admin.theme=c;save();renderAll()}
 function addCat(){if(!isAdmin())return adminOnly();
 let v=$('newMedCat').value.trim();if(v){DB.medCats.push(v);save();renderAll()}}
@@ -1207,7 +1191,7 @@ let o={name:$('opName').value,phone:$('opPhone').value,id:$('opID').value,
 branch:$('opBranch').value,role:'staff'};
 if(!o.name||!o.phone||!o.id)return alert('Staff name, phone number and ID are required.');
 if(edit.staff>=0){DB.ops[edit.staff]=o;edit.staff=-1}else DB.ops.push(o);
-save();renderAll();alert('Staff saved and locked to '+scopeName(o.branch)+'.')}
+save();renderAll();alert('Staff saved for '+scopeName(o.branch)+'.')}
 function editStaffFn(i){if(!isAdmin())return adminOnly();
 let o=DB.ops[i];edit.staff=i;$('opName').value=o.name;$('opPhone').value=o.phone;
 $('opID').value=o.id;$('opBranch').value=o.branch;
@@ -1219,10 +1203,10 @@ exportBackup();
 'appointments','shaClaims','expenses','referrals'].forEach(k=>D()[k]=[]);
 save();renderAll();alert(scopeName()+' records cleared. Other locations were not changed.')}
 function resetCustomer(){if(!isAdmin())return adminOnly();
-if(!confirm('Reset the system for a new customer? A backup will be downloaded first.'))return;
+if(!confirm('Reset the system to factory settings? A backup will be downloaded first.'))return;
 exportBackup();let user=DB.currentUser;DB=buildDB();DB.currentUser=user;
 DB.admin.clinic='NEW CLINIC';adminScope='master';save();renderAll();
-alert('System is ready for a new customer.')}
+alert('System has been reset to factory settings.')}
 
 window.addEventListener('online',()=>{if(DB.currentUser)renderAll()});
 window.addEventListener('offline',()=>{if(DB.currentUser)renderAll()});
