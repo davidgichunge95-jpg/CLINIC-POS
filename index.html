@@ -242,6 +242,56 @@ body{
 input,select,textarea{
   border-color:color-mix(in srgb,var(--main) 55%,#ffffff)!important;
 }
+/* Professional Nav and Welcome */
+.nav{
+  justify-content:center!important;
+}
+.nav button{
+  flex:0 1 calc(25% - 6px)!important;
+  text-align:center!important;
+}
+#dashHome>.card:first-child{
+  padding:12px 16px!important;
+}
+#dashHome>.card:first-child h3{
+  margin:0!important;
+  text-align:left!important;
+}
+/* Buttons Fit Without Scrolling */
+.nav{
+  flex-wrap:wrap!important;
+  overflow:visible!important;
+}
+.nav button{
+  min-width:0!important;
+  white-space:normal!important;
+  overflow:visible!important;
+}
+/* Professional Home Corrected */
+#p-home>.card:first-child{
+  min-height:0!important;
+  height:auto!important;
+  padding:12px 16px!important;
+}
+#p-home>.card:first-child h2{
+  margin:0!important;
+}
+#p-home>.card:nth-child(2) .row>.btn{
+  color:#ffffff!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.35)!important;
+}
+#p-home>.card:nth-child(2) .row:nth-of-type(1)>.btn:nth-child(1){background:linear-gradient(135deg,#1976D2,#0B5FA5)!important}
+#p-home>.card:nth-child(2) .row:nth-of-type(1)>.btn:nth-child(2){background:linear-gradient(135deg,#00897B,#00695C)!important}
+#p-home>.card:nth-child(2) .row:nth-of-type(2)>.btn:nth-child(1){background:linear-gradient(135deg,#EF6C00,#D84315)!important}
+#p-home>.card:nth-child(2) .row:nth-of-type(2)>.btn:nth-child(2){background:linear-gradient(135deg,#2E7D32,#1B5E20)!important}
+#p-home>.card:nth-child(2) .row:nth-of-type(3)>.btn:nth-child(1){background:linear-gradient(135deg,#673AB7,#4527A0)!important}
+#p-home>.card:nth-child(2) .row:nth-of-type(3)>.btn:nth-child(2){background:linear-gradient(135deg,#455A64,#263238)!important}
+#p-home>.card:nth-child(2) .row:nth-of-type(4)>.btn:nth-child(1){background:linear-gradient(135deg,#1565C0,#0D47A1)!important}
+#p-home>.card:nth-child(2) .row:nth-of-type(4)>.btn:nth-child(2){background:linear-gradient(135deg,#546E7A,#37474F)!important}
+/* Darker Home Buttons */
+#p-home>.card:nth-child(2) .row>.btn{
+  filter:brightness(.82) saturate(1.15)!important;
+}
 </style></head><body>
 
 <div id="loginSelect"><div class="loginBox">
@@ -369,7 +419,7 @@ function canViewDebtorsCreditors(){return isAdmin()||DB.staffPermissions.canView
 function canEditDebtorsCreditors(){return isAdmin()||(DB.staffPermissions.canViewDebtorsCreditors&&DB.staffPermissions.canEditDebtorsCreditors)}
 function adminOnly(){alert('Access denied.');return false}
 const PAGES=[['home','Home'],['patients','Patients'],['appoint','Appointments'],['consult','Consultation'],
-['pharmacy','Pharmacy'],['followup','Follow-up'],['services','Services and Lab'],['payments','PAYMENTS'],
+['pharmacy','Pharmacy'],['followup','Follow-up'],['services','Services and Lab'],['payments','Payments'],
 ['debt','Debtors and Creditors'],['referral','Referral and Ambulance'],['doctors','Doctors'],
 ['reports','Reports'],['admin','Admin']];
 function visiblePages(){return PAGES.filter(p=>{
@@ -523,7 +573,7 @@ renderPayments,renderDebt,renderReferral,renderDoctors,renderReports,renderAdmin
 .forEach(fn=>{try{fn()}catch(e){console.error(fn.name,e)}})}
 function renderHome(){let d=D();
 $('p-home').innerHTML=`
-<div class="card" style="text-align:center"><h2>${isAdmin()?'WELCOME BACK,ADMIN':'WELCOME, '+esc(DB.currentUser.name.replace('Admin - Viewing as Clinician / Pharmacist','Admin'))}</h2></div>
+<div class="card" style="text-align:center"><h2>${isAdmin()?'WELCOME BACK, ADMIN':'WELCOME, '+esc(DB.currentUser.name.replace('Admin - Viewing as Clinician / Pharmacist','Admin'))}</h2></div>
 <div class="card"><h3>Home - ${esc(scopeName())}</h3>
 <div class="row"><button class="btn" onclick="show('patients')">New Patient</button><button class="btn btnG" onclick="show('appoint')">Book Appointment</button></div>
 <div class="row"><button class="btn btn2" onclick="show('consult')">Start Consultation</button><button class="btn" onclick="show('pharmacy')">Dispense Medicine</button></div>
@@ -1193,7 +1243,11 @@ ${a.logo?`<img src="${a.logo}" style="width:140px;height:140px;object-fit:contai
 <button class="btn" style="background:linear-gradient(135deg,#93c5fd,#2563eb 48%,#7c3aed)!important" onclick="setTheme('#2563eb')">Blue Blend</button>
 <button class="btn" style="background:linear-gradient(135deg,#bef264,#22c55e 48%,#0e7490)!important" onclick="setTheme('#059669')">Green Blend</button>
 <button class="btn" style="background:linear-gradient(135deg,#f0abfc,#9333ea 48%,#2563eb)!important" onclick="setTheme('#7c3aed')">Purple Blend</button>
-<button class="btn" style="background:linear-gradient(135deg,#fda4af,#ef4444 48%,#f97316)!important" onclick="setTheme('#dc2626')">Red Blend</button></div>
+<button class="btn" style="background:linear-gradient(135deg,#fda4af,#ef4444 48%,#f97316)!important" onclick="setTheme('#dc2626')">Red Blend</button>
+<button class="btn" style="background:#00796B!important" onclick="setTheme('#00796B')">Teal</button>
+<button class="btn" style="background:#1B7A43!important" onclick="setTheme('#1B7A43')">Green</button>
+<button class="btn" style="background:#5E35B1!important" onclick="setTheme('#5E35B1')">Purple</button>
+<button class="btn" style="background:#37474F!important" onclick="setTheme('#37474F')">Charcoal</button></div>
 <h4>Bluetooth Printer</h4>
 <button class="btn btn2" onclick="connectBluetoothPrinter()">Connect Bluetooth Printer</button>
 <button class="btn btnG" onclick="printBluetooth(DB.admin.clinic+'\\nBluetooth printer test successful.')">Test Bluetooth Print</button>
