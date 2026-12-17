@@ -1,6 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Clinic POS</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Clinic POS</title>
 <style>
 :root{--main:#0e7490}*{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:#ecfeff}
 .top{background:var(--main);color:#fff;padding:12px;display:flex;justify-content:space-between;gap:8px;position:sticky;top:0;z-index:10;flex-wrap:wrap}
@@ -23,6 +22,83 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid 
 .eyeWrap{position:relative}.eyeWrap input{padding-right:48px}.eyeBtn{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:20px}
 .radioCard{display:block;padding:10px;border:1px solid #ddd;border-radius:12px;margin:6px 0}.radioCard input{width:auto}
 @media(max-width:600px){.grid3{grid-template-columns:1fr 1fr}}
+/* Professional Classic 3D Design */
+body{
+  background:linear-gradient(180deg,#f0f9ff,#ecfeff 45%,#f8fafc);
+}
+.top{
+  background:linear-gradient(90deg,#0f3b4c,#0e7490 55%,#155e75);
+  box-shadow:0 4px 12px rgba(15,59,76,.35),inset 0 1px 0 rgba(255,255,255,.35);
+}
+.nav{
+  position:static;
+  flex-wrap:wrap;
+  overflow-x:visible;
+  background:linear-gradient(180deg,#ffffff,#eef6f8);
+  box-shadow:0 3px 10px rgba(15,59,76,.14);
+}
+.nav button{
+  flex:1 1 auto;
+  background:linear-gradient(180deg,#ffffff,#dff3f7)!important;
+  color:#164e63;
+  border:1px solid #b8dbe3;
+  box-shadow:0 3px 0 #9fc6cf,0 5px 9px rgba(15,59,76,.16),inset 0 1px 0 #fff;
+  text-shadow:none;
+}
+.nav button.active{
+  background:linear-gradient(180deg,#fbbf24,#f59e0b 55%,#d97706)!important;
+  color:#fff;
+  border-color:#b45309;
+  box-shadow:0 3px 0 #92400e,0 6px 11px rgba(146,64,14,.28),inset 0 1px 0 rgba(255,255,255,.65);
+  text-shadow:0 1px 2px rgba(0,0,0,.35);
+}
+.card{
+  background:linear-gradient(180deg,#ffffff,#f7fcfd);
+  border:1px solid #d7e8ec;
+  box-shadow:0 6px 16px rgba(15,59,76,.13),inset 0 1px 0 #fff;
+}
+.btn,.bigBtn{
+  background-image:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,.05) 42%,rgba(0,0,0,.14))!important;
+  border:1px solid rgba(15,59,76,.25);
+  box-shadow:0 4px 0 rgba(0,0,0,.28),0 7px 13px rgba(15,59,76,.22),inset 0 1px 0 rgba(255,255,255,.65);
+  text-shadow:0 1px 2px rgba(0,0,0,.35);
+  transition:transform .08s,box-shadow .08s,filter .15s;
+}
+.btn:hover,.bigBtn:hover,.nav button:hover{filter:brightness(1.06)}
+.btn:active,.bigBtn:active,.nav button:active{
+  transform:translateY(3px);
+  box-shadow:0 1px 0 rgba(0,0,0,.28),0 4px 8px rgba(15,59,76,.2),inset 0 1px 0 rgba(255,255,255,.55);
+}
+.btn{background-color:#0e7490}
+.btnG{background:linear-gradient(180deg,#34d399,#059669 55%,#047857)!important}
+.btnW{background:linear-gradient(180deg,#4ade80,#22c55e 55%,#15803d)!important}
+.btn2{background:linear-gradient(180deg,#fbbf24,#f59e0b 55%,#b45309)!important}
+.btnRed{background:linear-gradient(180deg,#f87171,#dc2626 55%,#991b1b)!important}
+.btnGray{background:linear-gradient(180deg,#9ca3af,#6b7280 55%,#4b5563)!important}
+.adminBtn{background:linear-gradient(180deg,#0891b2,#0e7490 55%,#155e75)!important;color:#fff}
+.opBtn{background:linear-gradient(180deg,#ffffff,#e0f2fe)!important;color:#155e75}
+.stat,.totalBox{
+  padding:12px;
+  background-image:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,.04) 42%,rgba(0,0,0,.16))!important;
+  border:1px solid rgba(15,59,76,.22);
+  box-shadow:0 4px 0 rgba(0,0,0,.24),0 8px 15px rgba(15,59,76,.2),inset 0 1px 0 rgba(255,255,255,.6);
+  text-shadow:0 1px 2px rgba(0,0,0,.4);
+}
+.stat small{
+  display:block;
+  color:#fff;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.4px;
+  text-transform:uppercase;
+  opacity:1;
+}
+.stat h2{margin:6px 0 2px;font-size:24px;line-height:1.15}
+.totalBox{background:linear-gradient(180deg,#10b981,#059669 55%,#047857)!important}
+input,select,textarea{
+  background:linear-gradient(180deg,#ffffff,#f8fafc);
+  box-shadow:inset 0 2px 5px rgba(15,59,76,.12),0 1px 0 #fff;
+}
 </style></head><body>
 
 <div id="loginSelect"><div class="loginBox">
@@ -37,6 +113,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid 
 <label>Username</label><div class="eyeWrap"><input id="loginUser" type="password"><button class="eyeBtn" onclick="toggleEye('loginUser',this)">👁️</button></div>
 <label>Password</label><div class="eyeWrap"><input id="loginPass" type="password"><button class="eyeBtn" onclick="toggleEye('loginPass',this)">👁️</button></div>
 <button class="btn" onclick="doLogin()">LOGIN</button>
+<button class="btn btnGray" onclick="forgotPassword()">FORGOT PASSWORD</button>
 <p class="center"><a href="#" onclick="backToSelect();return false">Back</a></p>
 </div></div>
 
@@ -52,11 +129,9 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid 
 </div>
 
 <script>
-let DB,loginMode='admin',adminSession=false,adminScope='master',consultItems=[],filterApp='all';
+let DB,loginMode='admin',adminSession=false,adminScope='master',consultItems=[],filterApp='all',btChar=null;
 let edit={patient:-1,medicine:-1,service:-1,doctor:-1,debtor:-1,creditor:-1,staff:-1,branch:-1,appointment:-1};
-let btChar=null;
-const $=id=>document.getElementById(id);
-const today=()=>new Date().toISOString().slice(0,10);
+const $=id=>document.getElementById(id),today=()=>new Date().toISOString().slice(0,10);
 const dStr=o=>{let d=new Date();d.setDate(d.getDate()+o);return d.toISOString().slice(0,10)};
 const money=n=>'KSh '+Number(n||0).toLocaleString();
 const cp=p=>{p=(p||'').replace(/[\s+\-()]/g,'');return p[0]=='0'?'254'+p.slice(1):p};
@@ -67,17 +142,13 @@ function defaultBranches(){return[
 {name:'Branch 1 - Nkubu',loc:'Nkubu',phone:'',manager:'Branch Manager - Nkubu',paybill:'400200',till:'456789'},
 {name:'Branch 2 - Maua',loc:'Maua',phone:'',manager:'Branch Manager - Maua',paybill:'400200',till:'456789'},
 {name:'Branch 3 - Timau',loc:'Timau',phone:'',manager:'Branch Manager - Timau',paybill:'400200',till:'456789'}]}
-
-function defaultMedicines(){
-let groups=[
+function defaultMedicines(){let g=[
 ['Painkillers',[['Paracetamol 500mg',50,30,'fever headache pain'],['Ibuprofen 400mg',70,40,'pain headache'],['Diclofenac 50mg',60,35,'pain joint'],['Aspirin 75mg',40,20,'pain heart'],['Tramadol 50mg',150,80,'severe pain']]],
 ['Antibiotics',[['Amoxicillin 500mg',250,170,'infection throat cough'],['Azithromycin 500mg',320,200,'infection chest'],['Ciprofloxacin 500mg',200,120,'infection urine'],['Doxycycline 100mg',150,90,'infection chest'],['Metronidazole 400mg',100,60,'stomach diarrhoea']]],
 ['Anti-Malaria',[['Coartem 24s',350,240,'malaria fever'],['Quinine 300mg',280,180,'malaria severe'],['Fansidar',250,150,'malaria'],['Malarid',300,200,'malaria fever'],['Artemether Injection',400,250,'severe malaria']]],
 ['Cough and Cold',[['Cough Syrup',200,120,'cough cold'],['Cetirizine 10mg',50,30,'allergy cold'],['Loratadine 10mg',70,40,'allergy'],['Ambroxol Syrup',220,130,'cough chest'],['Vitamin C',90,50,'cold flu']]],
 ['Stomach',[['Omeprazole 20mg',110,60,'acidity ulcers'],['Ranitidine 150mg',90,50,'acidity'],['Antacid Syrup',180,100,'acidity gas'],['Buscopan 10mg',120,70,'stomach pain'],['ORS',50,30,'diarrhoea vomiting']]]];
-let out=[];groups.forEach(g=>g[1].forEach((m,i)=>out.push({n:m[0],price:m[1],cost:m[2],stock:100,cat:g[0],symptoms:m[3],dosage:'',batch:'B-'+i,expiry:'2027-06-30',supplier:'MEDS Ltd',supPhone:''})));
-return out}
-
+let o=[];g.forEach(x=>x[1].forEach((m,i)=>o.push({n:m[0],price:m[1],cost:m[2],stock:100,cat:x[0],symptoms:m[3],dosage:'',batch:'B-'+i,expiry:'2027-06-30',supplier:'MEDS Ltd',supPhone:''})));return o}
 function defaultServices(){return[
 ['General Consultation',500,0,'Consultation','fever headache'],['Malaria Test (BS)',300,80,'Lab Test','fever malaria'],
 ['Blood Sugar Test',200,50,'Lab Test','diabetes sugar'],['Typhoid Test',500,150,'Lab Test','fever stomach'],
@@ -86,14 +157,12 @@ function defaultServices(){return[
 ['Dental Check',800,200,'Dental','tooth pain'],['Eye Check',700,200,'Eye Care','eye vision'],
 ['Antenatal',500,100,'Antenatal','pregnancy'],['Vaccination',500,200,'Vaccination','child'],
 ['Wound Dressing',300,80,'Minor Surgery','wound'],['Family Planning',300,100,'Family Planning','family planning'],
-['Physiotherapy',1000,300,'Physiotherapy','back pain']
-].map(s=>({n:s[0],price:s[1],cost:s[2],cat:s[3],symptoms:s[4],admin:'Lab Administrator',remarks:''}))}
-
-function emptyData(withSample){
-let d={patients:[],doctors:[{name:'Dr. James Mwangi',spec:'General Doctor',phone:'',fee:500,remarks:''},{name:'Dr. Sarah Njeri',spec:'Paediatric',phone:'',fee:800,remarks:''}],
+['Physiotherapy',1000,300,'Physiotherapy','back pain']]
+.map(s=>({n:s[0],price:s[1],cost:s[2],cat:s[3],symptoms:s[4],admin:'Lab Administrator',remarks:''}))}
+function emptyData(sample){let d={patients:[],doctors:[{name:'Dr. James Mwangi',spec:'General Doctor',phone:'',fee:500,remarks:''},{name:'Dr. Sarah Njeri',spec:'Paediatric',phone:'',fee:800,remarks:''}],
 services:defaultServices(),medicines:defaultMedicines(),appointments:[],visits:[],payments:[],debts:[],creditors:[],
 dispensed:[],labResults:[],referrals:[],shaClaims:[],expenses:[]};
-if(withSample){
+if(sample){
 d.patients=[{name:'Mary Wanjiru',phone:'',age:28,gender:'Female',id:'32456789',area:'Meru Town',kin:'John Wanjiru',blood:'O+',allergy:'Pregnancy 28 weeks. Penicillin allergy.',sha:'SHA-12345678',history:'Antenatal',serviceType:'Appointment',date:dStr(-5)},
 {name:'Peter Kamau',phone:'',age:35,gender:'Male',id:'28765432',area:'Nkubu',kin:'Jane Kamau',blood:'A+',allergy:'Diabetes Type 2.',sha:'SHA-87654321',history:'Diabetes',serviceType:'Lab Services',date:dStr(-4)}];
 d.appointments=[{patient:'Mary Wanjiru',phone:'',doctor:'Dr. Sarah Njeri',service:'General Consultation',serviceType:'Appointment',date:dStr(1),time:'09:00',notes:'',upcomingDate:dStr(14),upcomingTime:'09:00'}];
@@ -105,10 +174,8 @@ d.dispensed=[{name:'Paracetamol 500mg',patient:'Mary Wanjiru',price:50,qty:2,tot
 d.labResults=[{patient:'Peter Kamau',test:'Blood Sugar Test',result:12.4,unit:'mmol/L',status:'HIGH',date:dStr(-1)}];
 d.referrals=[{patient:'Peter Kamau',phone:'',hospital:'Meru County Referral Hospital',doctor:'Dr. James Mwangi',urgency:'Normal',reason:'Diabetes review',date:today()}];
 d.shaClaims=[{patient:'Mary Wanjiru',member:'SHA-12345678',claimNo:'SHA-CLAIM-001',amount:800,status:'Pending',date:today()}];
-d.expenses=[{name:'Rent',amount:12000,date:dStr(-1)},{name:'Electricity',amount:2500,date:today()}];
-}
+d.expenses=[{name:'Rent',amount:12000,date:dStr(-1)},{name:'Electricity',amount:2500,date:today()}]}
 return d}
-
 function buildDB(){return{
 admin:{language:'en',logo:'',id:'CLINIC',pass:'1234',clinic:'MERU FAMILY CLINIC',loc:'Meru Town',phone:'0712345678',
 paybill:'400200',payAcc:'CLINIC',till:'456789',shif:'SHA-MERU-001',emergency:'0712345678',theme:'#0e7490',
@@ -122,41 +189,33 @@ staffPermissions:{canViewDebtorsCreditors:false,canEditDebtorsCreditors:false},
 branches:defaultBranches(),
 data:{master:emptyData(true),'0':emptyData(false),'1':emptyData(false),'2':emptyData(false)},
 medCats:['Painkillers','Antibiotics','Anti-Malaria','Cough and Cold','Stomach'],
-ops:[{name:'Grace Njeri',phone:'0722222222',id:'22222222',branch:'0',role:'staff'},
-{name:'James Mwangi',phone:'0710000001',id:'11111111',branch:'master',role:'staff'}],
+ops:[{name:'Grace Njeri',phone:'0722222222',pass:'0722222222',id:'22222222',branch:'0',role:'staff'},
+{name:'James Mwangi',phone:'0710000001',pass:'0710000001',id:'11111111',branch:'master',role:'staff'}],
 ambulance:{hospital:'Meru County Referral Hospital',emergency:'0712345678',number:'KDL 123A',driver:'John Mwenda',location:'Meru Town',status:'Available'},
 whatsappQueue:[],currentUser:null,lastReceiptData:null,lastReceiptPhone:'',lastNote:'',lastNoteText:'',lastNotePhone:'',
 lastReferral:'',lastReferralText:'',lastReferralPhone:''}}
-
 try{DB=JSON.parse(localStorage.getItem('clinicDB_OFFLINE_V4'))}catch(e){}
 if(!DB||!DB.admin)DB=buildDB();
-
-(function migrate(){
-let fresh=buildDB();DB.admin={...fresh.admin,...DB.admin};DB.admin.language='en';
+(function(){let f=buildDB();DB.admin={...f.admin,...DB.admin};DB.admin.language='en';
 if(!Array.isArray(DB.branches)||!DB.branches.length)DB.branches=defaultBranches();
-defaultBranches().forEach((def,i)=>{
-let ex=DB.branches.find(b=>(b.name||'').toLowerCase().includes(def.loc.toLowerCase())||(b.loc||'').toLowerCase()===def.loc.toLowerCase());
+defaultBranches().forEach((def,i)=>{let ex=DB.branches.find(b=>(b.name||'').toLowerCase().includes(def.loc.toLowerCase())||(b.loc||'').toLowerCase()===def.loc.toLowerCase());
 if(ex){ex.name=ex.name||def.name;ex.loc=ex.loc||def.loc;ex.manager=ex.manager||def.manager;ex.paybill=ex.paybill||def.paybill;ex.till=ex.till||def.till}
 else DB.branches.splice(i,0,def)});
-if(!DB.data){
-DB.data={master:emptyData(false)};
+if(!DB.data){DB.data={master:emptyData(false)};
 ['patients','doctors','services','medicines','appointments','visits','payments','debts','creditors','dispensed','labResults','referrals','shaClaims','expenses']
 .forEach(k=>{if(Array.isArray(DB[k]))DB.data.master[k]=DB[k]});
 DB.branches.forEach((b,i)=>{DB.data[String(i)]=emptyData(false);
-if(Array.isArray(b.medicines)&&b.medicines.length)DB.data[String(i)].medicines=b.medicines;delete b.medicines});
-}
+if(Array.isArray(b.medicines)&&b.medicines.length)DB.data[String(i)].medicines=b.medicines})}
 DB.branches.forEach((b,i)=>{if(!DB.data[String(i)])DB.data[String(i)]=emptyData(false);delete b.medicines});
 if(!DB.data.master)DB.data.master=emptyData(false);
-Object.values(DB.data).forEach(d=>{let e=emptyData(false);
-Object.keys(e).forEach(k=>{if(!Array.isArray(d[k]))d[k]=e[k]})});
+Object.values(DB.data).forEach(d=>{let e=emptyData(false);Object.keys(e).forEach(k=>{if(!Array.isArray(d[k]))d[k]=e[k]})});
 DB.staffPermissions={canViewDebtorsCreditors:false,canEditDebtorsCreditors:false,...(DB.staffPermissions||{})};
-delete DB.staffPermissions.canEditPriceStock;delete DB.staffPermissions.canEditServices;delete DB.staffPermissions.canEditDebtors;
-if(!Array.isArray(DB.ops))DB.ops=fresh.ops;
-if(!Array.isArray(DB.medCats))DB.medCats=fresh.medCats;
-if(!DB.ambulance)DB.ambulance=fresh.ambulance;
+if(!Array.isArray(DB.ops))DB.ops=f.ops;
+DB.ops.forEach(o=>{o.id=String(o.id).trim();o.phone=String(o.phone||'').trim();if(!o.pass)o.pass=o.phone});
+if(!Array.isArray(DB.medCats))DB.medCats=f.medCats;
+if(!DB.ambulance)DB.ambulance=f.ambulance;
 if(!Array.isArray(DB.whatsappQueue))DB.whatsappQueue=[];
 save()})();
-
 function save(){localStorage.setItem('clinicDB_OFFLINE_V4',JSON.stringify(DB))}
 function isAdmin(){return DB.currentUser&&DB.currentUser.role==='admin'}
 function scope(){return isAdmin()?adminScope:String(DB.currentUser?.branch??'master')}
@@ -166,20 +225,16 @@ function allScopes(){return['master',...DB.branches.map((b,i)=>String(i))]}
 function canViewDebtorsCreditors(){return isAdmin()||DB.staffPermissions.canViewDebtorsCreditors}
 function canEditDebtorsCreditors(){return isAdmin()||(DB.staffPermissions.canViewDebtorsCreditors&&DB.staffPermissions.canEditDebtorsCreditors)}
 function adminOnly(){alert('Access denied.');return false}
-
 const PAGES=[['home','Home'],['patients','Patients'],['appoint','Appointments'],['consult','Consultation'],
 ['pharmacy','Pharmacy'],['followup','Follow-up'],['services','Services and Lab'],['payments','PAYMENTS'],
 ['debt','Debtors and Creditors'],['referral','Referral and Ambulance'],['doctors','Doctors'],
 ['reports','Reports'],['admin','Admin']];
-
 function visiblePages(){return PAGES.filter(p=>{
 if(['reports','admin'].includes(p[0]))return isAdmin();
-if(p[0]==='debt')return canViewDebtorsCreditors();
-return true})}
+if(p[0]==='debt')return canViewDebtorsCreditors();return true})}
 function renderNav(){$('nav').innerHTML=visiblePages().map(p=>`<button data-nav="${p[0]}" onclick="show('${p[0]}')">${p[1]}</button>`).join('')}
 $('pages').innerHTML=PAGES.map(p=>`<div id="p-${p[0]}" class="hidden"></div>`).join('');
-
-function logoHTML(cls){return DB.admin.logo?`<img src="${DB.admin.logo}" class="${cls}" alt="Clinic Logo">`:''}
+function logoHTML(c){return DB.admin.logo?`<img src="${DB.admin.logo}" class="${c}" alt="Clinic Logo">`:''}
 function applyLogo(){$('loginLogo').innerHTML=DB.admin.logo?`<img src="${DB.admin.logo}">`:'🏥';
 $('loginLogo2').innerHTML=DB.admin.logo?`<img src="${DB.admin.logo}">`:'🔐';$('topLogoWrap').innerHTML=logoHTML('topLogo')}
 function uploadLogo(e){if(!isAdmin())return adminOnly();let f=e.target.files[0];if(!f)return;let r=new FileReader();
@@ -192,35 +247,36 @@ function openLogin(m){loginMode=m;$('loginSelect').classList.add('hidden');$('lo
 $('loginTitle').innerText=m==='admin'?'ADMIN PANEL':'CLINICIAN / PHARMACY';$('loginUser').value='';$('loginPass').value=''}
 function backToSelect(){$('loginForm').classList.add('hidden');$('loginSelect').classList.remove('hidden')}
 function servedByInfo(){let u=DB.currentUser||{name:'Admin'},s=DB.ops.find(o=>o.name===u.name);
-return{name:u.name.replace('Admin - Viewing as Clinician / Pharmacist','Admin'),
-phone:s?s.phone:(u.role==='admin'?DB.admin.phone:'')}}
+return{name:u.name.replace('Admin - Viewing as Clinician / Pharmacist','Admin'),phone:s?s.phone:(u.role==='admin'?DB.admin.phone:'')}}
+function forgotPassword(){let id=prompt('Enter your ID Number to reset your password:');if(!id)return;id=id.trim();
+if(loginMode==='admin'){if(id!==String(DB.admin.id).trim())return alert('ID Number not found.');
+DB.admin.pass=id;save();alert('Admin password has been reset. Your new password is your ID Number.');return}
+let staff=DB.ops.find(o=>String(o.id).trim()===id);
+if(!staff)return alert('ID Number not found.');
+staff.pass=id;save();alert('Password reset successful. Your new password is your ID Number.')}
 function doLogin(){let u=$('loginUser').value.trim(),p=$('loginPass').value.trim();
 if(loginMode==='admin'){
-if(u!==DB.admin.id||p!==DB.admin.pass)return alert('Invalid username or password.');
+if(u!==String(DB.admin.id).trim()||p!==String(DB.admin.pass).trim())return alert('Invalid username or password.');
 DB.currentUser={name:'Admin',role:'admin'};adminSession=true;adminScope='master';
 }else{
-let s=DB.ops.find(o=>o.id===u&&o.phone===p);
-if(!s)return alert('Invalid username or password.');
-DB.currentUser={name:s.name,role:'staff',branch:String(s.branch)};adminSession=false;
-}
+let s=DB.ops.find(o=>String(o.id).trim()===u&&String(o.pass||o.phone).trim()===p);
+if(!s)return alert('Invalid username or password. Username is the Staff ID Number. Password is the Staff Phone Number.');
+DB.currentUser={name:s.name,role:'staff',branch:String(s.branch)};adminSession=false}
 save();$('loginForm').classList.add('hidden');$('app').classList.remove('hidden');show('home')}
 function toggleViewAs(){if(!adminSession)return alert('Access denied.');
 DB.currentUser=isAdmin()?{name:'Admin - Viewing as Clinician / Pharmacist',role:'staff',branch:adminScope}:{name:'Admin',role:'admin'};
 save();show('home')}
 function changeAdminScope(v){if(!isAdmin())return adminOnly();adminScope=v;renderAll()}
-function show(id){
-if(['reports','admin'].includes(id)&&!isAdmin())id='home';
+function show(id){if(['reports','admin'].includes(id)&&!isAdmin())id='home';
 if(id==='debt'&&!canViewDebtorsCreditors())id='home';
 PAGES.forEach(p=>$('p-'+p[0]).classList.toggle('hidden',p[0]!==id));renderAll();
 document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===id))}
-
 function wa(phone,text){if(!phone)return alert('Enter recipient phone number.');
 if(!confirm('Send WhatsApp to '+phone+'?\n\n'+text))return;
 if(!navigator.onLine){DB.whatsappQueue.push({phone:cp(phone),text,date:today(),scope:scope()});save();renderAll();return alert('WhatsApp message queued.')}
 window.open('https://wa.me/'+cp(phone)+'?text='+encodeURIComponent(text),'_blank')}
 function sendSMS(phone,text){if(!phone)return alert('Enter recipient phone number.');
-if(!confirm('Send SMS to '+phone+'?\n\n'+text))return;
-location.href='sms:+'+cp(phone)+'?&body='+encodeURIComponent(text)}
+if(!confirm('Send SMS to '+phone+'?\n\n'+text))return;location.href='sms:+'+cp(phone)+'?&body='+encodeURIComponent(text)}
 function sendQueued(){if(!navigator.onLine)return alert('No internet connection.');
 let i=DB.whatsappQueue.findIndex(q=>isAdmin()||q.scope===scope());
 if(i<0)return alert('Queue empty.');let q=DB.whatsappQueue.splice(i,1)[0];save();wa(q.phone,q.text)}
@@ -257,13 +313,11 @@ if(s==='sheets')return alert('Google Sheets is for records and reporting. Full r
 alert('Download the backup file first, then select it.');setTimeout(()=>$('importFile').click(),400)}
 async function copyBackup(){if(!isAdmin())return adminOnly();
 try{await navigator.clipboard.writeText(backupText());alert('Backup copied.')}catch(e){prompt('Copy backup:',backupText())}}
-
 const patOpts=()=>D().patients.map((p,i)=>`<option value="${i}">${esc(p.name)} - ${esc(p.phone||'No phone')}</option>`).join('');
 const docOpts=()=>D().doctors.map(d=>`<option>${esc(d.name)}</option>`).join('');
 function medStats(m){m=m||[];return{types:m.length,units:m.reduce((s,x)=>s+x.stock,0),
 buy:m.reduce((s,x)=>s+(x.cost||0)*x.stock,0),sell:m.reduce((s,x)=>s+x.price*x.stock,0)}}
 function scopeSales(s){return D(s).payments.reduce((a,p)=>a+p.amount,0)}
-
 async function connectBluetoothPrinter(){try{
 if(!navigator.bluetooth)return alert('Bluetooth is not supported. Please use Chrome.');
 let device=await navigator.bluetooth.requestDevice({acceptAllDevices:true,
@@ -276,7 +330,6 @@ alert('Bluetooth printer connected.')}catch(e){alert('Bluetooth failed: '+e.mess
 async function printBluetooth(text){if(!btChar){await connectBluetoothPrinter();if(!btChar)return}
 let data=new TextEncoder().encode(text+'\n\n\n');
 for(let i=0;i<data.length;i+=100)await btChar.writeValue(data.slice(i,i+100));alert('Sent to printer.')}
-
 function buildReceiptData(p){let items=p.items?.length?p.items:D().dispensed.filter(d=>d.patient===p.patient&&d.date===p.date);
 let served=p.servedBy?{name:p.servedBy,phone:p.servedPhone||''}:servedByInfo();
 return{patient:p.patient,amount:p.amount,for:p.for||'Clinic Services',method:p.method,ref:p.ref||'',
@@ -312,12 +365,10 @@ w.document.write(`<html><head><title>${esc(title)}</title></head><body onload="w
 <p style="text-align:center">${esc(scopeName())} | ${esc(DB.admin.phone)}</p><p><b>Date:</b> ${today()}</p><hr>
 <pre style="white-space:pre-wrap;font-family:Arial">${esc(text)}</pre><hr>
 <p style="text-align:center"><b>${esc(DB.admin.clinic)} thanks you for trusting our services.</b></p></div></body></html>`);w.document.close()}
-
 function renderAll(){
 document.documentElement.style.setProperty('--main',DB.admin.theme||'#0e7490');
 $('topClinicName').innerText=DB.admin.clinic;$('loginClinicName').innerText=DB.admin.clinic;
-renderNav();applyLogo();
-$('userLabel').innerText=DB.currentUser?.name||'';
+renderNav();applyLogo();$('userLabel').innerText=DB.currentUser?.name||'';
 $('scopeLabel').innerText='Current Location: '+scopeName();
 let sel=$('adminScope');sel.style.display=isAdmin()?'block':'none';
 sel.innerHTML=allScopes().map(s=>`<option value="${s}" ${s===adminScope?'selected':''}>${esc(scopeName(s))}</option>`).join('');
@@ -326,14 +377,13 @@ $('viewToggleBtn').innerText=isAdmin()?'View as Clinician / Pharmacist':'Back to
 [renderHome,renderPatients,renderAppoint,renderConsult,renderPharmacy,renderFollowup,renderServices,
 renderPayments,renderDebt,renderReferral,renderDoctors,renderReports,renderAdmin]
 .forEach(fn=>{try{fn()}catch(e){console.error(fn.name,e)}})}
-
 function renderHome(){let d=D();
 $('p-home').innerHTML=`
-<div class="card" style="text-align:center"><h2>${isAdmin()?'Welcome back, Admin':'Welcome, '+esc(DB.currentUser.name.replace('Admin - Viewing as Clinician / Pharmacist','Admin'))}</h2></div>
+<div class="card" style="text-align:center"><h2>${isAdmin()?'WELCOME BACK,ADMIN':'WELCOME, '+esc(DB.currentUser.name.replace('Admin - Viewing as Clinician / Pharmacist','Admin'))}</h2></div>
 <div class="card"><h3>Home - ${esc(scopeName())}</h3>
 <div class="row"><button class="btn" onclick="show('patients')">New Patient</button><button class="btn btnG" onclick="show('appoint')">Book Appointment</button></div>
 <div class="row"><button class="btn btn2" onclick="show('consult')">Start Consultation</button><button class="btn" onclick="show('pharmacy')">Dispense Medicine</button></div>
-<div class="row"><button class="btn btnG" onclick="show('followup')">Thank You Message</button><button class="btn" onclick="show('services')">Lab Result</button></div>
+<div class="row"><button class="btn btnG" onclick="show('followup')">Thank You Message</button><button class="btn" onclick="show('services')">Services and Lab</button></div>
 ${isAdmin()?`<div class="row"><button class="btn" onclick="show('reports')">Reports</button><button class="btn btnGray" onclick="show('admin')">Admin Panel</button></div>`:''}</div>
 <div class="card"><h3>Today Appointments</h3>${d.appointments.filter(a=>a.date===today()).map(a=>`<div class="item"><b>${esc(a.patient)}</b><span>${a.time} ${esc(a.doctor)}</span></div>`).join('')||'<p>None</p>'}</div>
 <div class="card"><h3>Upcoming Appointments</h3>${d.appointments.filter(a=>a.date>today()||a.upcomingDate>=today()).map(a=>`<div class="item"><b>${esc(a.patient)}</b><span>${a.upcomingDate||a.date} ${a.upcomingTime||a.time}</span></div>`).join('')||'<p>None</p>'}</div>
@@ -346,7 +396,6 @@ Creditors: ${money(x.creditors.reduce((a,v)=>a+v.remaining,0))}<br>
 Medicine Types: ${st.types} | Items: ${st.units} | Stock Buying Value: ${money(st.buy)} | Stock Sale Value: ${money(st.sell)}</small>
 <button class="btn" onclick="adminScope='${s}';renderAll()">Open This Location</button></div>`}).join('')}</div>`:''}
 <div class="card"><h3>Low Stock Alerts</h3>${d.medicines.filter(m=>m.stock<=DB.admin.lowStock).map(m=>`<div class="item"><b>${esc(m.n)}</b><span>Stock ${m.stock}</span></div>`).join('')||'<p>No low stock</p>'}</div>`}
-
 function renderPatients(){$('p-patients').innerHTML=`<div class="card"><h3>Register / Edit Patient - ${esc(scopeName())}</h3>
 <label>Full Name *</label><input id="ptName">
 <div class="row"><div><label>Phone Number</label><input id="ptPhone"></div><div><label>Age</label><input id="ptAge" type="number"></div></div>
@@ -382,7 +431,6 @@ $('ptID').value=p.id||'';$('ptArea').value=p.area||'';$('ptKin').value=p.kin||''
 $('ptSha').value=p.sha||'';$('ptHistory').value=p.history||'';
 $('ptGender').value=p.gender||'Male';$('ptBlood').value=p.blood||'';$('ptServiceType').value=p.serviceType||'';
 $('ptAllergy').value=p.allergy||'';scrollTo({top:0,behavior:'smooth'});alert('Editing patient: '+p.name)}
-
 function isUpcoming(a){return a.date>today()||(a.upcomingDate&&a.upcomingDate>=today())}
 function renderAppoint(){let list=D().appointments.filter(a=>filterApp==='all'||(filterApp==='today'&&a.date===today())||(filterApp==='upcoming'&&isUpcoming(a)));
 $('p-appoint').innerHTML=`<div class="card"><h3>${edit.appointment>=0?'Edit Appointment':'Book Appointment'} - ${esc(scopeName())}</h3>
@@ -430,7 +478,6 @@ DB.lastNote=`${logoHTML('receiptLogo')}<b>${esc(DB.admin.clinic)}</b><br>${esc(s
 DB.lastNotePhone=a.followPhone||a.phone||'';
 DB.lastNoteText=DB.admin.clinic+'\n'+scopeName()+'\nHello '+a.patient+', your next appointment is '+(a.upcomingDate||a.date)+' at '+(a.upcomingTime||a.time)+'.';
 save();renderAll()}
-
 function renderConsult(){$('p-consult').innerHTML=`<div class="card"><h3>New Consultation - ${esc(scopeName())}</h3>
 <label>Select Patient</label><select id="csPatient" onchange="onPatientChange()">${patOpts()}</select>
 <div id="csInfo" style="background:#dcfce7;padding:10px;border-radius:12px"></div>
@@ -497,7 +544,6 @@ if($('csShaMember').value&&$('csShaAmount').value)D().shaClaims.push({patient:p.
 claimNo:$('csShaClaim').value||'SHA',amount:+$('csShaAmount').value,status:'Pending',date:today()});
 DB.lastReceiptData=buildReceiptData(payment);DB.lastReceiptPhone=p.phone||'';
 consultItems=[];save();renderAll();alert('Consultation saved. Receipt is ready under PAYMENTS.')}
-
 function renderPharmacy(){let d=D(),st=medStats(d.medicines);
 $('p-pharmacy').innerHTML=`<div class="card"><h3>Pharmacy - ${esc(scopeName())}</h3>
 ${isAdmin()?`<button class="btn btn2" onclick="restoreDefaultBranches()">Restore Default Branches - Nkubu, Maua, Timau</button>
@@ -575,7 +621,6 @@ $('mSymptoms').value=m.symptoms||'';$('mSupplier').value=m.supplier||'';$('mSupP
 $('mCat').value=m.cat;scrollTo({top:0,behavior:'smooth'})}
 function deleteMedicine(i){if(!isAdmin())return adminOnly();
 if(confirm('Delete this medicine from '+scopeName()+'?')){D().medicines.splice(i,1);save();renderAll()}}
-
 function followMsg(a){return DB.admin.followTemplate.replace('{name}',a.patient).replace('{time}',a.time).replace('{clinic}',DB.admin.clinic)}
 function thankMsg(name){return DB.admin.thankTemplate.replace('{name}',name).replace('{clinic}',DB.admin.clinic)}
 function renderFollowup(){let f=window.followFilter||'tomorrow';
@@ -621,19 +666,16 @@ if(!phone)return alert('Enter recipient phone number.');
 D().appointments[i].followPhone=phone;D().appointments[i].followName=name;save();
 let msg=(name?'Hello '+name+', ':'')+followMsg(D().appointments[i]);
 type==='wa'?wa(phone,msg):sendSMS(phone,msg)}
-
 const LAB=[['Blood Sugar Test','mmol/L',4,6],['Malaria Test (BS)','parasites',0,0],
 ['Haemoglobin (Hb)','g/dL',12,17],['Typhoid Test','titre',0,80],['Urine Pus Cells','/HPF',0,5],
 ['BP Systolic','mmHg',90,120],['Pregnancy Test','mIU/mL',0,5]].map(x=>({n:x[0],unit:x[1],low:x[2],high:x[3]}));
 function renderServices(){
 $('p-services').innerHTML=`
 ${isAdmin()?`<div class="card"><h3>Add / Edit Service</h3>
-<label>Service Name</label><input id="svName">
-<label>Service Fee</label><input id="svPrice" type="number">
+<label>Service Name</label><input id="svName"><label>Service Fee</label><input id="svPrice" type="number">
 <label>Cost Price</label><input id="svCost" type="number">
 <label>Category</label><select id="svCat"><option>Consultation</option><option>Lab Test</option><option>Scan / Ultrasound</option><option>Dental</option><option>Eye Care</option><option>Antenatal</option><option>Vaccination</option><option>Family Planning</option><option>Physiotherapy</option><option>Minor Surgery</option></select>
-<label>Test Administrator</label><input id="svAdmin">
-<label>Symptoms</label><input id="svSymptoms">
+<label>Test Administrator</label><input id="svAdmin"><label>Symptoms</label><input id="svSymptoms">
 <label>Remarks</label><textarea id="svRemarks"></textarea>
 <button class="btn" onclick="saveService()">SAVE SERVICE</button></div>`:''}
 <div class="card"><h3>Services and Lab - ${esc(scopeName())}</h3>
@@ -683,7 +725,6 @@ D().labResults.push({...interpretLab(),patient:p.name,date:today()});save();rend
 function saveSHA(m,c,a){if(!$(m).value||!$(a).value)return alert('SHA member and amount are required.');
 D().shaClaims.push({patient:'SHA Entry',member:$(m).value,claimNo:$(c).value||'SHA',
 amount:+$(a).value,status:'Pending',date:today()});save();renderAll();alert('SHA saved in '+scopeName()+'.')}
-
 function renderPayments(){let d=D(),sum=m=>d.payments.filter(p=>p.method===m).reduce((s,p)=>s+p.amount,0);
 $('p-payments').innerHTML=`<div class="card"><h3>PAYMENTS - ${esc(scopeName())}</h3><div class="grid3">
 <div class="stat" style="background:var(--main)"><small>Today</small><h2>${money(d.payments.filter(p=>p.date===today()).reduce((s,p)=>s+p.amount,0))}</h2></div>
@@ -731,20 +772,17 @@ D().payments.push(payment);DB.lastReceiptData=buildReceiptData(payment);DB.lastR
 save();renderAll();alert('Payment saved in '+scopeName()+'.')}
 function showReceipt(i){let p=D().payments[i],pt=D().patients.find(x=>x.name===p.patient);
 DB.lastReceiptData=buildReceiptData(p);DB.lastReceiptPhone=pt?.phone||'';save();renderAll()}
-
 function debtMsg(d){return DB.admin.debtTemplate.replace('{name}',d.patient)
 .replace('{remaining}',money(d.remaining)).replace('{clinic}',DB.admin.clinic).replace('{paybill}',DB.admin.paybill)}
 function creditorMsg(c){return DB.admin.creditorTemplate.replace('{name}',c.name)
 .replace('{remaining}',money(c.remaining)).replace('{clinic}',DB.admin.clinic)}
-function renderDebt(){
-if(!canViewDebtorsCreditors()){$('p-debt').innerHTML='';return}
+function renderDebt(){if(!canViewDebtorsCreditors()){$('p-debt').innerHTML='';return}
 let allowed=canEditDebtorsCreditors(),d=D();
 $('p-debt').innerHTML=`<div class="card"><h3>Debtors and Creditors - ${esc(scopeName())}</h3>
 <div class="grid3">
 <div class="stat" style="background:#ef4444"><small>Debtors Remaining</small><h2>${money(d.debts.reduce((s,x)=>s+x.remaining,0))}</h2></div>
 <div class="stat" style="background:#7c3aed"><small>Creditors Remaining</small><h2>${money(d.creditors.reduce((s,x)=>s+x.remaining,0))}</h2></div>
 <div class="stat" style="background:#2563eb"><small>Net Position</small><h2>${money(d.debts.reduce((s,x)=>s+x.remaining,0)-d.creditors.reduce((s,x)=>s+x.remaining,0))}</h2></div></div></div>
-
 ${isAdmin()?`<div class="card"><h3>Follow-up Settings</h3><label>Follow-up Days</label>
 <div class="grid3"><input id="debtDay1" type="number" value="${DB.admin.debtDays[0]}">
 <input id="debtDay2" type="number" value="${DB.admin.debtDays[1]}">
@@ -753,7 +791,6 @@ ${isAdmin()?`<div class="card"><h3>Follow-up Settings</h3><label>Follow-up Days<
 <label>Creditor Message Template</label><textarea id="creditorTemplate">${esc(DB.admin.creditorTemplate)}</textarea>
 <button class="btn" onclick="saveDebtSettings()">Save Settings</button></div>`:''}
 <div class="card"><button class="btn btnW" onclick="runDebtAuto()">Run Debtor Follow-up</button></div>
-
 ${allowed?`<div class="card"><h3>Add / Edit Debtor</h3>
 <label>Select Patient</label><select id="debtPatient" onchange="$('debtPhone').value=D().patients[this.value]?.phone||''">${patOpts()}</select>
 <label>Phone Number</label><input id="debtPhone">
@@ -763,22 +800,18 @@ ${allowed?`<div class="card"><h3>Add / Edit Debtor</h3>
 <div><label>Date</label><input id="debtDate" type="date" value="${today()}"></div></div>
 <label>Description</label><input id="debtFor">
 <button class="btn btnRed" onclick="saveDebtor()">SAVE DEBTOR</button></div>`:''}
-
 <div class="card"><h3>All Debtors - ${esc(scopeName())}</h3>
 <label>Search Debtor</label><input oninput="renderDebtorList(this.value)"><div id="debtorList"></div>
 <div class="row"><button class="btn btnG" onclick="downloadDebtors()">Download Debtors CSV</button>
 ${allowed?`<button class="btn btn2" onclick="markAllPaid('debts')">Mark All Debtors Paid</button>`:''}</div></div>
-
 ${allowed?`<div class="card"><h3>Add / Edit Creditor</h3>
-<label>Creditor Name</label><input id="credName">
-<label>Phone Number</label><input id="credPhone">
+<label>Creditor Name</label><input id="credName"><label>Phone Number</label><input id="credPhone">
 <div class="row"><div><label>Total Amount Owed</label><input id="credTotal" type="number" oninput="calcBalance('cred')"></div>
 <div><label>Amount Paid</label><input id="credPaid" type="number" oninput="calcBalance('cred')"></div></div>
 <div class="row"><div><label>Remaining</label><input id="credRemaining" readonly></div>
 <div><label>Date</label><input id="credDate" type="date" value="${today()}"></div></div>
 <label>Description</label><input id="credFor">
 <button class="btn" style="background:#7c3aed" onclick="saveCreditor()">SAVE CREDITOR</button></div>`:''}
-
 <div class="card"><h3>All Creditors - ${esc(scopeName())}</h3>
 <label>Search Creditor</label><input oninput="renderCreditorList(this.value)"><div id="creditorList"></div>
 <div class="row"><button class="btn btnG" onclick="downloadCreditors()">Download Creditors CSV</button>
@@ -788,8 +821,7 @@ function saveDebtSettings(){if(!isAdmin())return adminOnly();
 DB.admin.debtDays=[+$('debtDay1').value,+$('debtDay2').value,+$('debtDay3').value];
 DB.admin.debtTemplate=$('debtTemplate').value;DB.admin.creditorTemplate=$('creditorTemplate').value;
 save();alert('Settings saved.')}
-function calcBalance(prefix){let total=+$(prefix+'Total').value||0,paid=+$(prefix+'Paid').value||0;
-$(prefix+'Remaining').value=Math.max(0,total-paid)}
+function calcBalance(p){$(p+'Remaining').value=Math.max(0,(+$(p+'Total').value||0)-(+$(p+'Paid').value||0))}
 function renderDebtorList(q){if(!$('debtorList'))return;let allowed=canEditDebtorsCreditors();
 $('debtorList').innerHTML=D().debts.map((d,i)=>({d,i}))
 .filter(x=>x.d.patient.toLowerCase().includes(q.toLowerCase())||(x.d.phone||'').includes(q))
@@ -815,25 +847,22 @@ ${allowed?`<div class="row"><button class="btn btnG" onclick="payBalance('credit
 function saveDebtor(){if(!canEditDebtorsCreditors())return adminOnly();
 let p=D().patients[$('debtPatient').value],total=+$('debtTotal').value,paid=+$('debtPaid').value||0;
 if(!p||!total)return alert('Patient and total debt are required.');
-let o={patient:p.name,phone:$('debtPhone').value,total,paid,remaining:Math.max(0,total-paid),
-for:$('debtFor').value,date:$('debtDate').value};
+let o={patient:p.name,phone:$('debtPhone').value,total,paid,remaining:Math.max(0,total-paid),for:$('debtFor').value,date:$('debtDate').value};
 if(edit.debtor>=0){D().debts[edit.debtor]=o;edit.debtor=-1}else D().debts.push(o);
 save();renderAll();alert('Debtor saved in '+scopeName()+'.')}
 function saveCreditor(){if(!canEditDebtorsCreditors())return adminOnly();
 let total=+$('credTotal').value,paid=+$('credPaid').value||0;
 if(!$('credName').value||!total)return alert('Creditor name and total amount are required.');
-let o={name:$('credName').value,phone:$('credPhone').value,total,paid,
-remaining:Math.max(0,total-paid),for:$('credFor').value,date:$('credDate').value};
+let o={name:$('credName').value,phone:$('credPhone').value,total,paid,remaining:Math.max(0,total-paid),for:$('credFor').value,date:$('credDate').value};
 if(edit.creditor>=0){D().creditors[edit.creditor]=o;edit.creditor=-1}else D().creditors.push(o);
 save();renderAll();alert('Creditor saved in '+scopeName()+'.')}
-function editDebtor(i){if(!canEditDebtorsCreditors())return adminOnly();
-let d=D().debts[i];edit.debtor=i;$('debtPhone').value=d.phone||'';$('debtTotal').value=d.total;
-$('debtPaid').value=d.paid;$('debtFor').value=d.for||'';$('debtDate').value=d.date||today();
-calcBalance('debt');scrollTo({top:0,behavior:'smooth'})}
-function editCreditor(i){if(!canEditDebtorsCreditors())return adminOnly();
-let c=D().creditors[i];edit.creditor=i;$('credName').value=c.name;$('credPhone').value=c.phone||'';
-$('credTotal').value=c.total;$('credPaid').value=c.paid;$('credFor').value=c.for||'';
-$('credDate').value=c.date||today();calcBalance('cred');scrollTo({top:document.body.scrollHeight,behavior:'smooth'})}
+function editDebtor(i){if(!canEditDebtorsCreditors())return adminOnly();let d=D().debts[i];edit.debtor=i;
+$('debtPhone').value=d.phone||'';$('debtTotal').value=d.total;$('debtPaid').value=d.paid;
+$('debtFor').value=d.for||'';$('debtDate').value=d.date||today();calcBalance('debt');scrollTo({top:0,behavior:'smooth'})}
+function editCreditor(i){if(!canEditDebtorsCreditors())return adminOnly();let c=D().creditors[i];edit.creditor=i;
+$('credName').value=c.name;$('credPhone').value=c.phone||'';$('credTotal').value=c.total;
+$('credPaid').value=c.paid;$('credFor').value=c.for||'';$('credDate').value=c.date||today();
+calcBalance('cred');scrollTo({top:document.body.scrollHeight,behavior:'smooth'})}
 function payBalance(type,i){if(!canEditDebtorsCreditors())return adminOnly();
 let amount=+prompt('Amount paid now');if(!amount)return;
 let x=D()[type][i];x.paid+=amount;x.remaining=Math.max(0,x.total-x.paid);save();renderAll()}
@@ -852,7 +881,6 @@ function runDebtAuto(){let n=0;D().debts.forEach(d=>{
 let days=Math.floor((new Date(today())-new Date(d.date))/86400000);
 if(d.remaining>0&&d.phone&&DB.admin.debtDays.includes(days)){wa(d.phone,debtMsg(d));n++}});
 alert(n?n+' message(s) sent or queued.':'No debtor follow-up is due.')}
-
 function renderReferral(){let a=DB.ambulance;
 $('p-referral').innerHTML=`<div class="card" style="border:2px solid #ef4444"><h3>Ambulance</h3>
 <label>Referral Hospital</label><input id="ambHospital" value="${esc(a.hospital)}" ${isAdmin()?'':'disabled'}>
@@ -899,7 +927,6 @@ DB.lastReferral=`${logoHTML('receiptLogo')}<h3 style="text-align:center">${esc(D
 DB.lastReferralPhone=r.phone||'';
 DB.lastReferralText=DB.admin.clinic+'\n'+scopeName()+'\nReferral: '+r.patient+' to '+r.hospital+'\n'+r.reason;
 save();renderAll()}
-
 function renderDoctors(){$('p-doctors').innerHTML=`<div class="card"><h3>Add / Edit Doctor - ${esc(scopeName())}</h3>
 <label>Doctor Name</label><input id="docName"><label>Speciality</label><input id="docSpec">
 <label>Phone Number</label><input id="docPhone"><label>Consultation Fee</label><input id="docFee" type="number">
@@ -920,7 +947,6 @@ save();renderAll();alert('Doctor saved.')}
 function editDoctor(i){let d=D().doctors[i];edit.doctor=i;$('docName').value=d.name;$('docSpec').value=d.spec;
 $('docPhone').value=d.phone||'';$('docFee').value=d.fee;$('docRemarks').value=d.remarks||'';
 scrollTo({top:0,behavior:'smooth'})}
-
 function topCount(arr,key){let c={};arr.forEach(x=>{if(x[key])c[x[key]]=(c[x[key]]||0)+1});
 return Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,5)}
 function profitFor(s){let d=D(s),st=medStats(d.medicines);
@@ -933,13 +959,11 @@ let expensesToday=d.expenses.filter(e=>e.date===today()).reduce((a,e)=>a+e.amoun
 let gross=revenue-medicineCost-serviceCost;
 return{...st,revenue,revenueToday,medicineCost,serviceCost,cost:medicineCost+serviceCost,
 gross,expenses,expensesToday,net:gross-expenses,netToday:revenueToday-expensesToday}}
-function renderReports(){
-if(!isAdmin()){$('p-reports').innerHTML='';return}
+function renderReports(){if(!isAdmin()){$('p-reports').innerHTML='';return}
 let total=allScopes().reduce((a,s)=>{let p=profitFor(s);
 Object.keys(p).forEach(k=>a[k]=(a[k]||0)+p[k]);return a},{});
 $('p-reports').innerHTML=`
-<div class="card"><h3>Reports</h3>
-<div class="grid3">
+<div class="card"><h3>Reports</h3><div class="grid3">
 <div class="stat" style="background:var(--main)"><small>Total Revenue</small><h2>${money(total.revenue)}</h2><small>Today ${money(total.revenueToday)}</small></div>
 <div class="stat" style="background:#f59e0b"><small>Cost of Sales</small><h2>${money(total.cost)}</h2></div>
 <div class="stat" style="background:#059669"><small>Gross Profit</small><h2>${money(total.gross)}</h2></div></div>
@@ -947,7 +971,6 @@ $('p-reports').innerHTML=`
 <div class="stat" style="background:#ef4444"><small>Total Expenses</small><h2>${money(total.expenses)}</h2></div>
 <div class="stat" style="background:${total.net>=0?'#059669':'#ef4444'}"><small>Net Profit</small><h2>${money(total.net)}</h2></div>
 <div class="stat" style="background:#7c3aed"><small>Net Profit Today</small><h2>${money(total.netToday)}</h2></div></div></div>
-
 <div class="card"><h3>Location Report</h3><table>
 <tr><th>Location</th><th>Patients</th><th>Visits</th><th>Revenue</th><th>Expenses</th><th>Net Profit</th><th>Debtors</th><th>Creditors</th></tr>
 ${allScopes().map(s=>{let d=D(s),p=profitFor(s);return `<tr><td><b>${esc(scopeName(s))}</b></td>
@@ -956,28 +979,24 @@ ${allScopes().map(s=>{let d=D(s),p=profitFor(s);return `<tr><td><b>${esc(scopeNa
 <td>${money(d.debts.reduce((a,x)=>a+x.remaining,0))}</td>
 <td>${money(d.creditors.reduce((a,x)=>a+x.remaining,0))}</td></tr>`}).join('')}
 </table></div>
-
 <div class="card"><h3>Stock Report by Location</h3><table>
 <tr><th>Location</th><th>Types</th><th>Items</th><th>Buying Value</th><th>Sale Value</th><th>Expected Profit</th></tr>
 ${allScopes().map(s=>{let p=profitFor(s);return `<tr><td><b>${esc(scopeName(s))}</b></td>
 <td>${p.types}</td><td>${p.units}</td><td>${money(p.buy)}</td><td>${money(p.sell)}</td><td>${money(p.sell-p.buy)}</td></tr>`}).join('')}
 <tr><td><b>TOTAL</b></td><td>${total.types}</td><td>${total.units}</td><td><b>${money(total.buy)}</b></td>
 <td><b>${money(total.sell)}</b></td><td><b>${money(total.sell-total.buy)}</b></td></tr></table></div>
-
 <div class="card"><h3>Debtors Report</h3><table>
 <tr><th>Location</th><th>Debtor</th><th>Phone</th><th>Total</th><th>Paid</th><th>Remaining</th><th>Date</th></tr>
 ${allScopes().flatMap(s=>D(s).debts.map(d=>`<tr><td>${esc(scopeName(s))}</td><td>${esc(d.patient)}</td>
 <td>${esc(d.phone||'')}</td><td>${money(d.total)}</td><td>${money(d.paid)}</td>
 <td>${money(d.remaining)}</td><td>${d.date||''}</td></tr>`)).join('')||'<tr><td colspan="7">None</td></tr>'}
 </table></div>
-
 <div class="card"><h3>Creditors Report</h3><table>
 <tr><th>Location</th><th>Creditor</th><th>Phone</th><th>Total</th><th>Paid</th><th>Remaining</th><th>Date</th></tr>
 ${allScopes().flatMap(s=>D(s).creditors.map(c=>`<tr><td>${esc(scopeName(s))}</td><td>${esc(c.name)}</td>
 <td>${esc(c.phone||'')}</td><td>${money(c.total)}</td><td>${money(c.paid)}</td>
 <td>${money(c.remaining)}</td><td>${c.date||''}</td></tr>`)).join('')||'<tr><td colspan="7">None</td></tr>'}
 </table></div>
-
 <div class="card"><h3>Selected Location Details - ${esc(scopeName())}</h3>
 <p>Patients: ${D().patients.length} | Appointments Today: ${D().appointments.filter(a=>a.date===today()).length} |
 Upcoming: ${D().appointments.filter(isUpcoming).length} | Lab Results: ${D().labResults.length}</p>
@@ -990,7 +1009,6 @@ ${D().medicines.filter(m=>m.stock<=DB.admin.lowStock||daysLeft(m.expiry)<=DB.adm
 <div class="row"><div><label>Expense Name</label><input id="repExpName"></div>
 <div><label>Expense Amount</label><input id="repExpAmount" type="number"></div></div>
 <button class="btn btnRed" onclick="D().expenses.push({name:$('repExpName').value,amount:+$('repExpAmount').value||0,date:today()});save();renderAll()">Add Expense to ${esc(scopeName())}</button></div>`}
-
 function restoreDefaultBranches(){if(!isAdmin())return adminOnly();
 if(!confirm('Restore Nkubu, Maua and Timau branch information? Existing separate branch data will not be deleted.'))return;
 defaultBranches().forEach((def,i)=>{
@@ -999,17 +1017,14 @@ if(ex){ex.name=ex.name||def.name;ex.loc=ex.loc||def.loc;ex.manager=ex.manager||d
 ex.paybill=ex.paybill||def.paybill;ex.till=ex.till||def.till}
 else{DB.branches.splice(i,0,def);if(!DB.data[String(i)])DB.data[String(i)]=emptyData(false)}});
 save();renderAll();alert('Branches restored.')}
-
-function renderAdmin(){
-if(!isAdmin()){$('p-admin').innerHTML='';return}
+function renderAdmin(){if(!isAdmin()){$('p-admin').innerHTML='';return}
 let a=DB.admin;
 $('p-admin').innerHTML=`
-<div class="card"><h3>Welcome back, Admin</h3></div>
+<div class="card"><h3>WELCOME BACK,ADMIN</h3></div>
 <div class="card"><h3>Clinic Logo</h3><div class="center">
 ${a.logo?`<img src="${a.logo}" style="width:140px;height:140px;object-fit:contain;border:1px solid #ddd;border-radius:16px">`:'<p>No logo uploaded.</p>'}</div>
 <label>Upload Clinic Logo</label><input type="file" accept="image/*" onchange="uploadLogo(event)">
 <button class="btn btnRed" onclick="removeLogo()">Remove Logo</button></div>
-
 <div class="card"><h3>Admin Settings</h3>
 <label>Language</label><select id="clinicLanguage"><option value="en" selected>English</option></select>
 <label>Clinic Name</label><input id="clinicName" value="${esc(a.clinic)}">
@@ -1050,7 +1065,6 @@ ${a.logo?`<img src="${a.logo}" style="width:140px;height:140px;object-fit:contai
 <div class="row"><button class="btn btn2" onclick="reloadSample()">Reload Sample Data</button>
 <button class="btn btnRed" onclick="clearAll()">Clear Selected Location Records</button></div>
 <button class="btn btnRed" onclick="resetCustomer()">RESET TO FACTORY SETTINGS</button></div>
-
 <div class="card" style="border:2px solid #f59e0b"><h3>Staff Permissions</h3>
 <label style="display:flex;gap:10px;font-weight:700;margin:14px 0">
 <input type="checkbox" style="width:24px;height:24px" ${DB.staffPermissions.canViewDebtorsCreditors?'checked':''}
@@ -1062,7 +1076,6 @@ onchange="setDebtPermission('edit',this.checked)">
 Allow Clinicians / Pharmacists to Edit Debtors and Creditors</label>
 <button class="btn" onclick="show('reports')">Open Reports</button>
 <button class="btn btn2" onclick="show('debt')">Open Debtors and Creditors</button></div>
-
 <div class="card" style="border:2px solid #059669"><h3>Backup</h3>
 <label class="radioCard"><input type="radio" name="backupDest" value="download" checked> <b>Download</b></label>
 <label class="radioCard"><input type="radio" name="backupDest" value="whatsapp"> <b>WhatsApp</b></label>
@@ -1073,7 +1086,6 @@ Allow Clinicians / Pharmacists to Edit Debtors and Creditors</label>
 <label>Backup WhatsApp Number</label><input id="backupWhatsAppInput" value="${esc(a.backupWhatsApp||'')}">
 <button class="btn btnG" onclick="runBackup()">BACKUP NOW</button>
 <button class="btn btnGray" onclick="copyBackup()">Copy Backup Text</button></div>
-
 <div class="card" style="border:2px solid var(--main)"><h3>Restore</h3>
 <label class="radioCard"><input type="radio" name="restoreSource" value="download" checked> <b>Download / Device Storage</b></label>
 <label class="radioCard"><input type="radio" name="restoreSource" value="whatsapp"> <b>WhatsApp</b></label>
@@ -1083,7 +1095,6 @@ Allow Clinicians / Pharmacists to Edit Debtors and Creditors</label>
 <label class="radioCard"><input type="radio" name="restoreSource" value="paste"> <b>Paste Backup Text</b></label>
 <button class="btn btn2" onclick="runRestore()">RESTORE NOW</button>
 <input type="file" id="importFile" class="hidden" accept=".json,application/json" onchange="importBackup(event)"></div>
-
 <div class="card" style="border:2px solid #f59e0b"><h3>All Locations</h3>
 <button class="btn btn2" onclick="restoreDefaultBranches()">Restore Default Branches - Nkubu, Maua, Timau</button>
 ${allScopes().map(s=>{let d=D(s),st=medStats(d.medicines);
@@ -1107,23 +1118,21 @@ ${s!=='master'?`<button class="btn btnGray" onclick="editBranchFn(${s})">Edit Br
 <div><label>Branch Paybill</label><input id="brPaybill"></div></div>
 <label>Branch Till Number</label><input id="brTill">
 <button class="btn btnG" onclick="saveBranch()">SAVE BRANCH</button></div>
-
 <div class="card"><h3>Medicine Categories</h3>
 ${DB.medCats.map((c,i)=>`<div class="item"><b>${esc(c)}</b>
 <button onclick="DB.medCats.splice(${i},1);save();renderAll()">Remove</button></div>`).join('')}
 <label>New Category Name</label><input id="newMedCat">
 <button class="btn" onclick="addCat()">Add Category</button></div>
-
 <div class="card"><h3>Staff - Clinician / Pharmacy</h3>
 ${DB.ops.map((o,i)=>`<div class="item"><div><b>${esc(o.name)}</b><br>
-<small>Location: ${esc(scopeName(String(o.branch)))} | ID ${esc(o.id)} | ${esc(o.phone)}</small></div>
+<small>Location: ${esc(scopeName(String(o.branch)))} | Username: ${esc(o.id)} | Password: ${esc(o.pass||o.phone)}</small></div>
 <div><button onclick="editStaffFn(${i})">Edit</button>
 <button onclick="if(confirm('Remove staff?')){DB.ops.splice(${i},1);save();renderAll()}">Remove</button></div></div>`).join('')}
 <label>Staff Name</label><input id="opName">
-<label>Staff Phone Number - Password</label>
+<label>Password (Staff Phone Number)</label>
 <div class="eyeWrap"><input id="opPhone" type="password">
 <button class="eyeBtn" onclick="toggleEye('opPhone',this)">👁️</button></div>
-<label>Staff ID Number - Username</label>
+<label>Username (Staff ID Number)</label>
 <div class="eyeWrap"><input id="opID" type="password">
 <button class="eyeBtn" onclick="toggleEye('opID',this)">👁️</button></div>
 <label>Assigned Location</label><select id="opBranch">
@@ -1131,17 +1140,11 @@ ${DB.ops.map((o,i)=>`<div class="item"><div><b>${esc(o.name)}</b><br>
 ${DB.branches.map((b,i)=>`<option value="${i}">${esc(b.name)} - ${esc(b.loc||'')}</option>`).join('')}
 </select>
 <button class="btn btnG" onclick="saveStaff()">Save Staff</button></div>`}
-
-function setDebtPermission(type,checked){
-if(!isAdmin())return adminOnly();
-if(type==='view'){
-DB.staffPermissions.canViewDebtorsCreditors=checked;
-if(!checked)DB.staffPermissions.canEditDebtorsCreditors=false;
-}
-if(type==='edit'){
-DB.staffPermissions.canEditDebtorsCreditors=checked;
-if(checked)DB.staffPermissions.canViewDebtorsCreditors=true;
-}
+function setDebtPermission(type,checked){if(!isAdmin())return adminOnly();
+if(type==='view'){DB.staffPermissions.canViewDebtorsCreditors=checked;
+if(!checked)DB.staffPermissions.canEditDebtorsCreditors=false}
+if(type==='edit'){DB.staffPermissions.canEditDebtorsCreditors=checked;
+if(checked)DB.staffPermissions.canViewDebtorsCreditors=true}
 save();renderAll();
 alert('Debtors and Creditors permission updated. View: '+
 (DB.staffPermissions.canViewDebtorsCreditors?'Allowed':'Not allowed')+
@@ -1159,10 +1162,10 @@ phone:$('clinicPhone').value,paybill:$('clinicPaybill').value,payAcc:$('clinicPa
 till:$('clinicTill').value,shif:$('clinicShif').value,emergency:$('clinicEmergency').value,
 mgrPharm:$('mgrPharm').value,mgrPharmPhone:$('mgrPharmPhone').value,
 mgrClin:$('mgrClin').value,mgrClinPhone:$('mgrClinPhone').value,
-id:$('adminID').value||DB.admin.id,lowStock:+$('lowStockVal').value||10,
+id:$('adminID').value.trim()||DB.admin.id,lowStock:+$('lowStockVal').value||10,
 expiryDays:+$('expiryDaysVal').value||30,defaultOrderQty:+$('defaultOrderQtyVal').value||50,
 debtDays:[+$('adminDebt1').value,+$('adminDebt2').value,+$('adminDebt3').value]});
-if($('adminPass').value)DB.admin.pass=$('adminPass').value;
+if($('adminPass').value)DB.admin.pass=$('adminPass').value.trim();
 save();renderAll();alert('Clinic settings saved successfully.')}
 function saveBranch(){if(!isAdmin())return adminOnly();
 let o={name:$('brName').value,loc:$('brLoc').value,phone:$('brPhone').value,
@@ -1187,13 +1190,15 @@ DB.ops.forEach(o=>{if(String(o.branch)===String(i))o.branch='master';
 else if(+o.branch>i)o.branch=String(+o.branch-1)});
 adminScope='master';save();renderAll()}
 function saveStaff(){if(!isAdmin())return adminOnly();
-let o={name:$('opName').value,phone:$('opPhone').value,id:$('opID').value,
-branch:$('opBranch').value,role:'staff'};
-if(!o.name||!o.phone||!o.id)return alert('Staff name, phone number and ID are required.');
+let o={name:$('opName').value.trim(),phone:$('opPhone').value.trim(),pass:$('opPhone').value.trim(),
+id:$('opID').value.trim(),branch:$('opBranch').value,role:'staff'};
+if(!o.name||!o.phone||!o.id)return alert('Staff name, username and password are required.');
+let duplicate=DB.ops.some((x,index)=>String(x.id).trim()===o.id&&index!==edit.staff);
+if(duplicate)return alert('This Username (Staff ID Number) is already used by another staff member. Please use a different ID number.');
 if(edit.staff>=0){DB.ops[edit.staff]=o;edit.staff=-1}else DB.ops.push(o);
-save();renderAll();alert('Staff saved for '+scopeName(o.branch)+'.')}
+save();renderAll();alert('Staff saved for '+scopeName(o.branch)+'. Username: '+o.id+' | Password: '+o.pass)}
 function editStaffFn(i){if(!isAdmin())return adminOnly();
-let o=DB.ops[i];edit.staff=i;$('opName').value=o.name;$('opPhone').value=o.phone;
+let o=DB.ops[i];edit.staff=i;$('opName').value=o.name;$('opPhone').value=o.pass||o.phone;
 $('opID').value=o.id;$('opBranch').value=o.branch;
 scrollTo({top:document.body.scrollHeight,behavior:'smooth'});alert('Editing staff: '+o.name)}
 function clearAll(){if(!isAdmin())return adminOnly();
@@ -1207,7 +1212,6 @@ if(!confirm('Reset the system to factory settings? A backup will be downloaded f
 exportBackup();let user=DB.currentUser;DB=buildDB();DB.currentUser=user;
 DB.admin.clinic='NEW CLINIC';adminScope='master';save();renderAll();
 alert('System has been reset to factory settings.')}
-
 window.addEventListener('online',()=>{if(DB.currentUser)renderAll()});
 window.addEventListener('offline',()=>{if(DB.currentUser)renderAll()});
 renderNav();applyLogo();
