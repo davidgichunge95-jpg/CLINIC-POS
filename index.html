@@ -1,4 +1,4 @@
- <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CLINIC POS - FULL OFFLINE</title>
 <style>:root{--main:#0E7490}*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#ECFEFF}
 .top{background:var(--main);color:#fff;padding:12px;display:flex;justify-content:space-between;gap:8px;position:sticky;top:0;z-index:10}
@@ -9,6 +9,7 @@
 .stat{border-radius:14px;padding:14px;color:#fff}input,select,textarea{width:100%;padding:12px;border:1.5px solid #ddd;border-radius:12px;margin:6px 0}
 label{font-weight:bold;font-size:14px}.btn{background:var(--main);color:#fff;border:0;padding:13px;border-radius:14px;font-weight:bold;width:100%;margin:4px 0;cursor:pointer}
 .btnG{background:#10B981}.btnW{background:#25D366}.btnRed{background:#EF4444}.btn2{background:#F59E0B}.btnGray{background:#6B7280}
+.btn:disabled,button:disabled{opacity:.45;cursor:not-allowed}
 .row{display:flex;gap:8px}.row>*{flex:1}.item{display:flex;justify-content:space-between;align-items:center;padding:12px;border:1px solid #eee;border-radius:14px;margin:6px 0}
 .hidden{display:none}.center{text-align:center}.loginBox{max-width:480px;margin:30px auto;background:#fff;border-radius:22px;padding:24px}
 .bigLogo{width:92px;height:92px;border:2px solid var(--main);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:auto;font-size:32px;overflow:hidden;background:#fff}
@@ -43,6 +44,15 @@ const $=i=>document.getElementById(i),today=()=>new Date().toISOString().slice(0
 const dStr=o=>{let d=new Date();d.setDate(d.getDate()+o);return d.toISOString().slice(0,10)};
 const cp=p=>{p=(p||'').replace(/[\s+\-()]/g,'');if(p[0]=='0')p='254'+p.slice(1);return p};
 const daysLeft=e=>e?Math.ceil((new Date(e)-new Date(today()))/86400000):999;
+const LANG={
+en:{home:'Home',patients:'Patients',appoint:'Appointments',consult:'Consultation',pharmacy:'Pharmacy',followup:'Follow-up',services:'Services & Lab',payments:'Payments + SHA',debt:'Debt Management',referral:'Referral & Ambulance',doctors:'Doctors',reports:'Reports',admin:'Admin',
+offline:'OFFLINE - System is fully operational. WhatsApp messages will be queued.',
+online:'ONLINE - Offline-first system. Data is saved on this device.'},
+sw:{home:'Nyumbani',patients:'Wagonjwa',appoint:'Miadi',consult:'Ushauri',pharmacy:'Dawa',followup:'Ufuatiliaji',services:'Huduma na Maabara',payments:'Malipo + SHA',debt:'Usimamizi wa Deni',referral:'Rufaa na Ambulensi',doctors:'Madaktari',reports:'Ripoti',admin:'Msimamizi',
+offline:'HAKUNA MTANDAO - Mfumo unafanya kazi kikamilifu. Ujumbe wa WhatsApp utawekwa kwenye foleni.',
+online:'MTANDAO UPO - Mfumo huhifadhi data kwenye kifaa hiki.'}};
+function lang(){return DB&&DB.admin&&DB.admin.language==='sw'?'sw':'en'}
+function t(k){return LANG[lang()][k]||LANG.en[k]||k}
 function save(){localStorage.setItem('clinicDB_OFFLINE_V4',JSON.stringify(DB))}
 function defaultBranches(){return[
 {name:'Branch 1 - Nkubu',loc:'Nkubu',phone:'',manager:'Branch Manager - Nkubu',paybill:'400200',till:'456789',medicines:[]},
@@ -51,23 +61,12 @@ function defaultBranches(){return[
 function restoreDefaultBranches(){
   if(!isAdmin())return alert('Admin only.');
   if(!confirm('Restore Nkubu, Maua and Timau branches? Existing branch medicines and sales will not be deleted.'))return;
-  let defaults=defaultBranches();
-  defaults.forEach((def,i)=>{
+  defaultBranches().forEach((def,i)=>{
     let existing=DB.branches.find(b=>(b.name||'').toLowerCase().includes(def.loc.toLowerCase())||(b.loc||'').toLowerCase()===def.loc.toLowerCase());
-    if(existing){
-      existing.name=existing.name||def.name;
-      existing.loc=existing.loc||def.loc;
-      existing.manager=existing.manager||def.manager;
-      existing.paybill=existing.paybill||def.paybill;
-      existing.till=existing.till||def.till;
-      if(!Array.isArray(existing.medicines))existing.medicines=[];
-    }else{
-      DB.branches.splice(i,0,def);
-    }
+    if(existing){existing.name=existing.name||def.name;existing.loc=existing.loc||def.loc;existing.manager=existing.manager||def.manager;existing.paybill=existing.paybill||def.paybill;existing.till=existing.till||def.till;if(!Array.isArray(existing.medicines))existing.medicines=[]}
+    else DB.branches.splice(i,0,def);
   });
-  save();renderAll();
-  alert('Branches restored: Branch 1 - Nkubu, Branch 2 - Maua, Branch 3 - Timau.');
-  show('admin');
+  save();renderAll();alert('Branches restored: Branch 1 - Nkubu, Branch 2 - Maua, Branch 3 - Timau.');show('admin');
 }
 function meds25(){let c=[['Painkillers',['Paracetamol 500mg',50,30,'fever headache pain'],['Ibuprofen 400mg',70,40,'pain headache'],['Diclofenac 50mg',60,35,'pain joint'],['Aspirin 75mg',40,20,'pain heart'],['Tramadol 50mg',150,80,'severe pain']],
 ['Antibiotics',['Amoxicillin 500mg',250,170,'infection throat cough'],['Azithromycin 500mg',320,200,'infection chest'],['Ciprofloxacin 500mg',200,120,'infection urine'],['Doxycycline 100mg',150,90,'infection chest'],['Metronidazole 400mg',100,60,'stomach diarrhoea']],
@@ -79,7 +78,7 @@ function buildDB(){return{admin:{language:'en',logo:'',id:'CLINIC',pass:'1234',c
 debtTemplate:'Hello {name}, your outstanding balance is {remaining} at {clinic}. Please pay via Paybill {paybill}. Thank you.',
 followTemplate:'Hello {name}, your appointment is tomorrow at {time} at {clinic}. Please arrive 15 minutes early. Thank you.',
 thankTemplate:'Hello {name}, thank you for visiting {clinic}. We appreciate your trust in our care. Get well soon, and please contact us if you need any help.'},
-staffPermissions:{canEditPriceStock:false},selectedBranch:'master',
+staffPermissions:{canEditPriceStock:false,canEditServices:false,canEditDebtors:false},selectedBranch:'master',
 patients:[{name:'Mary Wanjiru',phone:'',age:28,gender:'Female',id:'32456789',area:'Meru Town',kin:'John Wanjiru',blood:'O+',allergy:'Pregnancy 28 weeks. Important: Penicillin allergy.',sha:'SHA-12345678',history:'Antenatal',serviceType:'Appointment',date:dStr(-5)},{name:'Peter Kamau',phone:'',age:35,gender:'Male',id:'28765432',area:'Nkubu',kin:'Jane Kamau',blood:'A+',allergy:'Diabetic Type 2, on medication.',sha:'SHA-87654321',history:'Diabetes',serviceType:'Lab Services',date:dStr(-4)}],
 doctors:[{name:'Dr. James Mwangi',spec:'General Doctor',phone:'',fee:500,remarks:'General Doctor'},{name:'Dr. Sarah Njeri',spec:'Paediatric',phone:'',fee:800,remarks:'Paediatric'}],
 services:[['General Consultation',500,0,'Consultation','fever headache'],['Malaria Test (BS)',300,80,'Lab Test','fever malaria'],['Blood Sugar Test',200,50,'Lab Test','diabetes sugar'],['Typhoid Test',500,150,'Lab Test','fever stomach'],['Urine Test',300,80,'Lab Test','urine pain'],['Pregnancy Test',300,80,'Lab Test','pregnancy'],['Ultrasound',1500,400,'Scan / Ultrasound','pregnancy pain'],['HIV Test',0,0,'Lab Test','hiv'],['Dental Check',800,200,'Dental','tooth pain'],['Eye Check',700,200,'Eye Care','eye vision'],['Antenatal',500,100,'Antenatal','pregnancy'],['Vaccination',500,200,'Vaccination','child'],['Wound Dressing',300,80,'Minor Surgery','wound'],['Family Planning',300,100,'Family Planning','family planning'],['Physiotherapy',1000,300,'Physiotherapy','back pain']].map(s=>({n:s[0],price:s[1],cost:s[2],cat:s[3],symptoms:s[4],admin:'Anne - Lab',remarks:''})),
@@ -98,7 +97,7 @@ ambulance:{hospital:'Meru County Referral Hospital',emergency:'0712345678',numbe
 whatsappQueue:[],currentUser:null,lastBackup:'',lastReceipt:'',lastReceiptData:null,lastNote:'',lastReferral:''}}
 try{DB=JSON.parse(localStorage.getItem('clinicDB_OFFLINE_V4'))}catch(e){}
 if(!DB||!DB.admin)DB=buildDB();
-(function(){let f=buildDB();DB.admin={...f.admin,...DB.admin};DB.admin.language='en';
+(function(){let f=buildDB();DB.admin={...f.admin,...DB.admin};if(!['en','sw'].includes(DB.admin.language))DB.admin.language='en';
 ['patients','doctors','services','medicines','appointments','visits','payments','debts','dispensed','labResults','referrals','shaClaims','expenses','ops','whatsappQueue','medCats'].forEach(k=>{if(!Array.isArray(DB[k])||!DB[k].length)DB[k]=f[k]});
 if(!Array.isArray(DB.branches))DB.branches=[];
 defaultBranches().forEach((def,i)=>{
@@ -106,17 +105,20 @@ defaultBranches().forEach((def,i)=>{
   if(existing){existing.name=existing.name||def.name;existing.loc=existing.loc||def.loc;existing.manager=existing.manager||def.manager;existing.paybill=existing.paybill||def.paybill;existing.till=existing.till||def.till;if(!Array.isArray(existing.medicines))existing.medicines=[]}
   else DB.branches.splice(i,0,def);
 });
-if(!DB.staffPermissions)DB.staffPermissions={canEditPriceStock:false};if(!DB.ambulance)DB.ambulance=f.ambulance;if(!DB.selectedBranch)DB.selectedBranch='master';save()})();
-const PAGES=[['home','Home'],['patients','Patients'],['appoint','Appointments'],['consult','Consultation'],['pharmacy','Pharmacy'],['followup','Follow-up'],['services','Services & Lab'],['payments','Payments + SHA'],['debt','Debt Management'],['referral','Referral & Ambulance'],['doctors','Doctors'],['reports','Reports'],['admin','Admin']];
-function renderNav(){$('nav').innerHTML=PAGES.map(p=>`<button data-nav="${p[0]}" onclick="show('${p[0]}')">${p[1]}</button>`).join('')}
-$('pages').innerHTML=PAGES.map(p=>`<div id="p-${p[0]}" class="hidden"></div>`).join('');
+DB.staffPermissions={canEditPriceStock:false,canEditServices:false,canEditDebtors:false,...(DB.staffPermissions||{})};
+if(!DB.ambulance)DB.ambulance=f.ambulance;if(!DB.selectedBranch)DB.selectedBranch='master';save()})();
+const PAGE_KEYS=['home','patients','appoint','consult','pharmacy','followup','services','payments','debt','referral','doctors','reports','admin'];
+const ADMIN_ONLY_PAGES=['reports','admin'];
+function visiblePages(){return PAGE_KEYS.filter(k=>isAdmin()||!ADMIN_ONLY_PAGES.includes(k))}
+function renderNav(){$('nav').innerHTML=visiblePages().map(k=>`<button data-nav="${k}" onclick="show('${k}')">${t(k)}</button>`).join('')}
+$('pages').innerHTML=PAGE_KEYS.map(k=>`<div id="p-${k}" class="hidden"></div>`).join('');
 function logoHTML(cls){return DB.admin.logo?`<img src="${DB.admin.logo}" class="${cls}" alt="Clinic Logo">`:''}
 function applyLogo(){$('loginLogo').innerHTML=DB.admin.logo?`<img src="${DB.admin.logo}">`:'🏥';$('loginLogo2').innerHTML=DB.admin.logo?`<img src="${DB.admin.logo}">`:'🔐';$('topLogoWrap').innerHTML=logoHTML('topLogo')}
-function uploadLogo(e){let file=e.target.files[0];if(!file)return;let r=new FileReader();
+function uploadLogo(e){if(!isAdmin())return alert('Admin only. Clinicians / Pharmacists cannot access Admin.');let file=e.target.files[0];if(!file)return;let r=new FileReader();
 r.onload=()=>{let img=new Image();img.onload=()=>{let c=document.createElement('canvas'),max=400,scale=Math.min(1,max/Math.max(img.width,img.height));
 c.width=img.width*scale;c.height=img.height*scale;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
 DB.admin.logo=c.toDataURL('image/png');save();renderAll();alert('Clinic logo uploaded successfully.')};img.src=r.result};r.readAsDataURL(file)}
-function removeLogo(){if(confirm('Remove clinic logo?')){DB.admin.logo='';save();renderAll()}}
+function removeLogo(){if(!isAdmin())return alert('Admin only. Clinicians / Pharmacists cannot access Admin.');if(confirm('Remove clinic logo?')){DB.admin.logo='';save();renderAll()}}
 function toggleEye(id,btn){let i=$(id);i.type=i.type==='password'?'text':'password';btn.innerText=i.type==='password'?'👁️':'🙈';i.focus()}
 function openLogin(m){loginMode=m;$('loginSelect').classList.add('hidden');$('loginForm').classList.remove('hidden');$('loginTitle').innerText=m==='admin'?'ADMIN PANEL':'CLINICIAN / PHARMACY';$('loginUser').value='';$('loginPass').value=''}
 function backToSelect(){$('loginForm').classList.add('hidden');$('loginSelect').classList.remove('hidden')}
@@ -126,13 +128,18 @@ function doLogin(){let u=$('loginUser').value.trim(),p=$('loginPass').value.trim
 if(loginMode==='admin'){if(u!==DB.admin.id||p!==DB.admin.pass)return alert('Invalid username or password');DB.currentUser={name:'Admin',role:'admin'};adminSession=true}
 else{let s=DB.ops.find(o=>o.id===u&&o.phone===p);if(!s)return alert('Invalid username or password');DB.currentUser={name:s.name,role:'staff',branch:s.branch};adminSession=false;if(s.branch!=='master')DB.selectedBranch=s.branch}
 save();$('loginForm').classList.add('hidden');$('app').classList.remove('hidden');$('todayLabel').innerText='Date: '+today()+' • '+DB.admin.loc;show('home')}
-function isAdmin(){return DB.currentUser&&DB.currentUser.role==='admin'}function canEdit(){return isAdmin()||DB.staffPermissions.canEditPriceStock}
+function isAdmin(){return DB.currentUser&&DB.currentUser.role==='admin'}
+function canEdit(){return isAdmin()||DB.staffPermissions.canEditPriceStock}
+function canEditServices(){return isAdmin()||DB.staffPermissions.canEditServices}
+function canEditDebtors(){return isAdmin()||DB.staffPermissions.canEditDebtors}
 function toggleViewAs(){if(!adminSession)return alert('Only Admin can switch view.');
 DB.currentUser=DB.currentUser.role==='admin'?{name:'Admin - Viewing as Clinician / Pharmacist',role:'staff',branch:DB.selectedBranch}:{name:'Admin',role:'admin'};save();show('home')}
 function updateViewButton(){let b=$('viewToggleBtn');if(!b)return;b.style.display=adminSession?'block':'none';
 b.innerText=DB.currentUser&&DB.currentUser.role==='admin'?'View as Clinician / Pharmacist':'Back to Admin Panel';
 if(DB.currentUser)$('userLabel').innerText=DB.currentUser.name}
-function show(id){PAGES.forEach(p=>$('p-'+p[0]).classList.toggle('hidden',p[0]!==id));renderAll();
+function show(id){
+if(ADMIN_ONLY_PAGES.includes(id)&&!isAdmin()){alert((id==='admin'?'Admin':'Reports')+' is available on Admin Panel only. Clinicians / Pharmacists are blocked.');id='home'}
+PAGE_KEYS.forEach(k=>$('p-'+k).classList.toggle('hidden',k!==id));renderAll();
 document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===id))}
 function wa(phone,text){if(!phone)return alert('Enter recipient phone number.');if(!confirm('Send WhatsApp to '+phone+'?\n\n'+text))return;
 if(!navigator.onLine){DB.whatsappQueue.push({phone:cp(phone),text,date:today()});save();renderAll();return alert('Offline. WhatsApp message queued.')}
@@ -140,11 +147,11 @@ window.open('https://wa.me/'+cp(phone)+'?text='+encodeURIComponent(text),'_blank
 function sendSMS(phone,text){if(!phone)return alert('Enter recipient phone number.');if(!confirm('Send SMS to '+phone+'?\n\n'+text))return;window.location.href='sms:+'+cp(phone)+'?&body='+encodeURIComponent(text)}
 function sendQueued(){if(!navigator.onLine)return alert('Still offline.');let q=DB.whatsappQueue.shift();if(!q)return alert('Queue empty.');save();wa(q.phone,q.text)}
 function backupText(){return JSON.stringify(DB,null,2)}
-function exportBackup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([backupText()],{type:'application/json'}));a.download='CLINIC_BACKUP_'+today()+'.json';a.click();DB.lastBackup=today();save()}
-function importBackup(e){let file=e.target.files[0];if(!file)return;let r=new FileReader();
+function exportBackup(){if(!isAdmin())return alert('Admin only. Clinicians / Pharmacists cannot access Admin.');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([backupText()],{type:'application/json'}));a.download='CLINIC_BACKUP_'+today()+'.json';a.click();DB.lastBackup=today();save()}
+function importBackup(e){if(!isAdmin())return alert('Admin only. Clinicians / Pharmacists cannot access Admin.');let file=e.target.files[0];if(!file)return;let r=new FileReader();
 r.onload=()=>{try{DB=JSON.parse(r.result);save();alert('Backup restored successfully.');location.reload()}catch(err){alert('Invalid backup file.')}};r.readAsText(file)}
 function selectedRadio(name){let el=document.querySelector('input[name="'+name+'"]:checked');return el?el.value:'download'}
-async function runBackup(){let dest=selectedRadio('backupDest');
+async function runBackup(){if(!isAdmin())return alert('Admin only. Clinicians / Pharmacists cannot access Admin.');let dest=selectedRadio('backupDest');
 DB.admin.backupEmail=$('backupEmailInput')?.value||DB.admin.backupEmail||'';
 DB.admin.backupWhatsApp=$('backupWhatsAppInput')?.value||DB.admin.backupWhatsApp||'';save();
 if(dest==='download')exportBackup();
@@ -153,7 +160,7 @@ if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share(
 else{exportBackup();alert('Backup downloaded. WhatsApp will open. Please attach the backup file.');
 window.open(DB.admin.backupWhatsApp?'https://wa.me/'+cp(DB.admin.backupWhatsApp)+'?text='+encodeURIComponent('Clinic backup '+today()):'https://web.whatsapp.com','_blank')}}
 if(dest==='email')emailBackup();if(dest==='drive')driveBackup();if(dest==='sheets')sheetsBackup()}
-function runRestore(){let source=selectedRadio('restoreSource');
+function runRestore(){if(!isAdmin())return alert('Admin only. Clinicians / Pharmacists cannot access Admin.');let source=selectedRadio('restoreSource');
 if(source==='download'){alert('Select the backup file from Downloads or Device Storage.');$('importFile').click()}
 if(source==='whatsapp'){alert('Open WhatsApp and download the backup file attachment, then select it here.');
 setTimeout(()=>{if(confirm('Have you downloaded the WhatsApp backup file? Select it now.'))$('importFile').click()},500)}
@@ -165,19 +172,19 @@ setTimeout(()=>{if(confirm('Have you downloaded the Google Drive backup file? Se
 if(source==='sheets'){alert('Google Sheets contains exported records for viewing and reporting. Full system restore requires the JSON backup file.');
 window.open('https://docs.google.com/spreadsheets','_blank')}
 if(source==='paste')importPaste()}
-function importPaste(){let text=prompt('Paste backup text here:');if(!text)return;
+function importPaste(){if(!isAdmin())return alert('Admin only. Clinicians / Pharmacists cannot access Admin.');let text=prompt('Paste backup text here:');if(!text)return;
 try{DB=JSON.parse(text);save();alert('Backup restored successfully.');location.reload()}catch(e){alert('Invalid backup text.')}}
-function emailBackup(){exportBackup();let email=DB.admin.backupEmail||prompt('Enter backup email address')||'';
+function emailBackup(){if(!isAdmin())return alert('Admin only.');exportBackup();let email=DB.admin.backupEmail||prompt('Enter backup email address')||'';
 window.location.href='mailto:'+encodeURIComponent(email)+'?subject='+encodeURIComponent('Clinic Backup '+today())+'&body='+encodeURIComponent('Please attach CLINIC_BACKUP_'+today()+'.json before sending.')}
-function driveBackup(){exportBackup();alert('Backup downloaded. Upload it to Google Drive.');window.open('https://drive.google.com/drive/my-drive','_blank')}
-function sheetsBackup(){let rows=[['Type','Name','Details','Amount / Stock','Date'],
+function driveBackup(){if(!isAdmin())return alert('Admin only.');exportBackup();alert('Backup downloaded. Upload it to Google Drive.');window.open('https://drive.google.com/drive/my-drive','_blank')}
+function sheetsBackup(){if(!isAdmin())return alert('Admin only.');let rows=[['Type','Name','Details','Amount / Stock','Date'],
 ...DB.patients.map(p=>['Patient',p.name,p.phone||'',p.serviceType||'',p.date||'']),
 ...DB.payments.map(p=>['Payment',p.patient,p.method,p.amount,p.date]),
 ...DB.expenses.map(e=>['Expense',e.name,'',e.amount,e.date]),
 ...DB.medicines.map(m=>['Medicine',m.n,m.cat,m.stock,m.expiry||'']),
 ...DB.shaClaims.map(s=>['SHA',s.patient,s.member,s.amount,s.date])];
 downloadCSV('CLINIC_GOOGLE_SHEETS_'+today()+'.csv',rows);window.open('https://docs.google.com/spreadsheets','_blank')}
-async function copyBackup(){try{await navigator.clipboard.writeText(backupText());alert('Backup copied.')}catch(e){prompt('Copy backup:',backupText())}}
+async function copyBackup(){if(!isAdmin())return alert('Admin only. Clinicians / Pharmacists cannot access Admin.');try{await navigator.clipboard.writeText(backupText());alert('Backup copied.')}catch(e){prompt('Copy backup:',backupText())}}
 function downloadCSV(name,rows){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\n')],{type:'text/csv'}));a.download=name;a.click()}
 const patOpts=()=>DB.patients.map((p,i)=>`<option value="${i}">${p.name} - ${p.phone||'No phone'}</option>`).join('');
 const docOpts=()=>DB.doctors.map(d=>`<option>${d.name}</option>`).join('');
@@ -223,13 +230,14 @@ w.document.write(`<html><head><title>${title}</title></head><body onload="window
 <h2 style="text-align:center">${DB.admin.clinic}</h2><p style="text-align:center">${DB.admin.loc} | ${DB.admin.phone}</p>
 <p><b>Date:</b> ${today()}</p><hr><pre style="white-space:pre-wrap;font-family:Arial">${bodyText}</pre>
 <hr><p style="text-align:center"><b>${DB.admin.clinic} thanks you for trusting our services.</b></p></div></body></html>`);w.document.close()}
-function renderAll(){document.documentElement.lang='en';document.documentElement.style.setProperty('--main',DB.admin.theme||'#0E7490');
+function renderAll(){document.documentElement.lang=lang();document.documentElement.style.setProperty('--main',DB.admin.theme||'#0E7490');
 $('topClinicName').innerText=DB.admin.clinic;$('loginClinicName').innerText=DB.admin.clinic;renderNav();applyLogo();
-$('offlineBar').innerText=navigator.onLine?'ONLINE - Offline-first system. Data is saved on this device.':'OFFLINE - System is fully operational. WhatsApp messages will be queued.';
+$('offlineBar').innerText=navigator.onLine?t('online'):t('offline');
 [renderHome,renderPatients,renderAppoint,renderConsult,renderPharmacy,renderFollowup,renderServices,renderPayments,renderDebt,renderReferral,renderDoctors,renderReports,renderAdmin].forEach(fn=>{try{fn()}catch(e){console.error(fn.name,e)}});updateViewButton()}
 function renderHome(){$('p-home').innerHTML=`<div class="card"><h3>Home</h3><div class="row"><button class="btn" onclick="show('patients')">New Patient</button><button class="btn btnG" onclick="show('appoint')">Book Appointment</button></div>
 <div class="row"><button class="btn btn2" onclick="show('consult')">Start Consultation</button><button class="btn" onclick="show('pharmacy')">Dispense Medicine</button></div>
-<div class="row"><button class="btn btnG" onclick="show('followup')">Thank You Message</button><button class="btn" onclick="show('services')">Lab Result</button></div></div>
+<div class="row"><button class="btn btnG" onclick="show('followup')">Thank You Message</button><button class="btn" onclick="show('services')">Lab Result</button></div>
+${isAdmin()?`<div class="row"><button class="btn" onclick="show('reports')">Reports - Admin Only</button><button class="btn btnGray" onclick="show('admin')">Admin Panel</button></div>`:''}</div>
 <div class="card"><h3>Today Appointments</h3>${DB.appointments.filter(a=>a.date===today()).map(a=>`<div class="item"><b>${a.patient}</b><span>${a.time} ${a.doctor}</span></div>`).join('')||'<p>None</p>'}</div>
 <div class="card"><h3>Upcoming Appointments</h3>${DB.appointments.filter(a=>a.date>today()||(a.upcomingDate&&a.upcomingDate>=today())).map(a=>`<div class="item"><b>${a.patient}</b><span>${a.upcomingDate||a.date} ${a.upcomingTime||a.time}</span></div>`).join('')||'<p>None</p>'}</div>
 <div class="card"><h3>Recent Visits</h3>${DB.visits.slice(-5).reverse().map(v=>`<div class="item"><b>${v.patient}</b><span>${v.diagnosis||''} ${money(v.total)}</span></div>`).join('')||'<p>No visits</p>'}</div>
@@ -394,7 +402,7 @@ $('phList').innerHTML=getMeds().map((m,i)=>({m,i})).filter(x=>(x.m.n.toLowerCase
 function saveMedInline(i){if(!canEdit())return alert('Only Admin can edit price and stock.');let m=getMeds()[i];
 m.cost=+$('buy-'+i).value||0;m.price=+$('sell-'+i).value||0;m.stock=+$('stock-'+i).value||0;save();renderAll();alert(m.n+' updated.')}
 function changeBranch(v){if(!isAdmin())return;DB.selectedBranch=v;save();renderAll()}
-function transferMedicine(){if(DB.selectedBranch!=='master')return alert('Select Master Pharmacy first.');
+function transferMedicine(){if(!isAdmin())return alert('Admin only.');if(DB.selectedBranch!=='master')return alert('Select Master Pharmacy first.');
 let name=prompt('Medicine name'),m=DB.medicines.find(x=>x.n.toLowerCase()===(name||'').toLowerCase());if(!m)return alert('Medicine not found.');
 let qty=+prompt('Quantity to transfer');if(!qty||qty>m.stock)return alert('Invalid quantity.');
 let bi=+prompt('Branch number: 1=Nkubu, 2=Maua, 3=Timau')-1;if(!DB.branches[bi])return;
@@ -450,15 +458,17 @@ function saveFollowRecipient(i){let r=getFollowRecipient(i);if(r)alert('Recipien
 function sendFollowWhatsApp(i){let r=getFollowRecipient(i);if(r)wa(r.phone,(r.name?'Hello '+r.name+', ':'')+followMsg(DB.appointments[i]))}
 function sendFollowSMS(i){let r=getFollowRecipient(i);if(r)sendSMS(r.phone,(r.name?'Hello '+r.name+', ':'')+followMsg(DB.appointments[i]))}
 const LAB=[['Blood Sugar Test','mmol/L',4,6],['Malaria Test (BS)','parasites',0,0],['Haemoglobin (Hb)','g/dL',12,17],['Typhoid Test','titre',0,80],['Urine Pus Cells','/HPF',0,5],['BP Systolic','mmHg',90,120],['Pregnancy Test','mIU/mL',0,5]].map(x=>({n:x[0],unit:x[1],low:x[2],high:x[3]}));
-function renderServices(){$('p-services').innerHTML=`<div class="card"><h3>Add / Edit Service / Lab</h3>
-<label>Service Name</label><input id="svName" placeholder="Service Name">
-<label>Service Fee</label><input id="svPrice" type="number" placeholder="Fee">
-<label>Cost Price</label><input id="svCost" type="number" placeholder="Cost Price">
-<label>Category</label><select id="svCat"><option>Consultation</option><option>Lab Test</option><option>Scan / Ultrasound</option><option>Dental</option><option>Eye Care</option><option>Antenatal</option><option>Vaccination</option><option>Family Planning</option><option>Physiotherapy</option><option>Minor Surgery</option></select>
-<label>Test Administrator</label><input id="svAdmin" placeholder="Test Administrator">
-<label>Symptoms</label><input id="svSymptoms" placeholder="Symptoms">
-<label>Remarks</label><textarea id="svRemarks" placeholder="Remarks"></textarea>
-<button class="btn" onclick="saveService()">SAVE SERVICE</button></div>
+function renderServices(){let allowed=canEditServices();
+$('p-services').innerHTML=`<div class="card"><h3>Add / Edit Service / Lab</h3>
+<p style="font-weight:bold;color:${allowed?'#059669':'#EF4444'}">${isAdmin()?'Admin: You can add, edit and delete services.':allowed?'Admin has allowed Clinician / Pharmacist to add, edit and delete services.':'Admin has disallowed Clinician / Pharmacist from adding, editing or deleting services. You can view services and save lab results only.'}</p>
+<label>Service Name</label><input id="svName" placeholder="Service Name" ${allowed?'':'disabled'}>
+<label>Service Fee</label><input id="svPrice" type="number" placeholder="Fee" ${allowed?'':'disabled'}>
+<label>Cost Price</label><input id="svCost" type="number" placeholder="Cost Price" ${allowed?'':'disabled'}>
+<label>Category</label><select id="svCat" ${allowed?'':'disabled'}><option>Consultation</option><option>Lab Test</option><option>Scan / Ultrasound</option><option>Dental</option><option>Eye Care</option><option>Antenatal</option><option>Vaccination</option><option>Family Planning</option><option>Physiotherapy</option><option>Minor Surgery</option></select>
+<label>Test Administrator</label><input id="svAdmin" placeholder="Test Administrator" ${allowed?'':'disabled'}>
+<label>Symptoms</label><input id="svSymptoms" placeholder="Symptoms" ${allowed?'':'disabled'}>
+<label>Remarks</label><textarea id="svRemarks" placeholder="Remarks" ${allowed?'':'disabled'}></textarea>
+<button class="btn" onclick="saveService()" ${allowed?'':'disabled'}>SAVE SERVICE</button></div>
 <div class="card"><h3>All Services and Lab</h3><label>Search Service</label><input placeholder="Search by name or symptoms" oninput="renderServiceList(this.value)"><div id="svList"></div></div>
 <div class="card" style="border:2px solid #2563EB"><h3>Lab Auto Interpretation</h3>
 <label>Select Patient</label><select id="labPatient">${patOpts()}</select>
@@ -473,13 +483,18 @@ ${DB.labResults.slice().reverse().map(l=>`<div class="item"><b>${l.patient} - ${
 <label>SHA Claim Number</label><input id="svShaClaim" placeholder="SHA Claim No">
 <label>SHA Amount</label><input id="svShaAmount" type="number" placeholder="Amount">
 <button class="btn btnG" onclick="saveSHA('svShaMember','svShaClaim','svShaAmount')">SAVE SHA</button></div>`;renderServiceList('');onLabChange()}
-function renderServiceList(q){$('svList').innerHTML=DB.services.map((s,i)=>({s,i})).filter(x=>x.s.n.toLowerCase().includes(q.toLowerCase())||(x.s.symptoms||'').toLowerCase().includes(q.toLowerCase()))
+function renderServiceList(q){let allowed=canEditServices();
+$('svList').innerHTML=DB.services.map((s,i)=>({s,i})).filter(x=>x.s.n.toLowerCase().includes(q.toLowerCase())||(x.s.symptoms||'').toLowerCase().includes(q.toLowerCase()))
 .map(x=>`<div class="item"><div><b>${x.s.n}</b><br><small>${x.s.cat} | ${x.s.admin||''} | ${x.s.remarks||''}</small></div>
-<div><b>${money(x.s.price)}</b> <button onclick="editService(${x.i})">Edit</button> <button onclick="if(confirm('Delete?')){DB.services.splice(${x.i},1);save();renderAll()}">Delete</button></div></div>`).join('')}
-function saveService(){let o={n:$('svName').value,price:+$('svPrice').value,cost:+$('svCost').value||0,cat:$('svCat').value,admin:$('svAdmin').value,symptoms:$('svSymptoms').value,remarks:$('svRemarks').value};
+<div><b>${money(x.s.price)}</b> <button onclick="editService(${x.i})" ${allowed?'':'disabled'}>Edit</button> <button onclick="deleteService(${x.i})" ${allowed?'':'disabled'}>Delete</button></div></div>`).join('')}
+function deleteService(i){if(!canEditServices())return alert('Admin has disallowed Clinician / Pharmacist from editing services.');
+if(confirm('Delete this service?')){DB.services.splice(i,1);save();renderAll()}}
+function saveService(){if(!canEditServices())return alert('Admin has disallowed Clinician / Pharmacist from editing services.');
+let o={n:$('svName').value,price:+$('svPrice').value,cost:+$('svCost').value||0,cat:$('svCat').value,admin:$('svAdmin').value,symptoms:$('svSymptoms').value,remarks:$('svRemarks').value};
 if(!o.n)return alert('Service name required.');
 if(editSvc>=0){DB.services[editSvc]=o;editSvc=-1}else DB.services.push(o);save();renderAll();alert('Service saved.')}
-function editService(i){let s=DB.services[i];editSvc=i;
+function editService(i){if(!canEditServices())return alert('Admin has disallowed Clinician / Pharmacist from editing services.');
+let s=DB.services[i];editSvc=i;
 $('svName').value=s.n;$('svPrice').value=s.price;$('svCost').value=s.cost||0;$('svCat').value=s.cat;
 $('svAdmin').value=s.admin||'';$('svSymptoms').value=s.symptoms||'';$('svRemarks').value=s.remarks||'';
 window.scrollTo({top:0,behavior:'smooth'});$('svName').focus();
@@ -536,38 +551,53 @@ let payment={patient:p.name,amount:+$('payAmount').value,for:$('payFor').value,m
 DB.payments.push(payment);DB.lastReceiptData=buildReceiptData(payment);DB.lastReceiptPhone=p.phone||'';save();renderAll();alert('Payment saved.')}
 function showReceipt(i){let p=DB.payments[i],pt=DB.patients.find(x=>x.name===p.patient);
 DB.lastReceiptData=buildReceiptData(p);DB.lastReceipt=receiptHTML(DB.lastReceiptData);DB.lastReceiptPhone=pt?.phone||'';save();renderAll()}
-function renderDebt(){$('p-debt').innerHTML=`<div class="card"><h3>Debt Management</h3><div class="grid3">
+function renderDebt(){let allowed=canEditDebtors();
+$('p-debt').innerHTML=`<div class="card"><h3>Debt Management - Debtors</h3>
+<p style="font-weight:bold;color:${allowed?'#059669':'#EF4444'}">${isAdmin()?'Admin: You can add, edit, collect and clear debtors.':allowed?'Admin has allowed Clinician / Pharmacist to add, edit and collect debtors.':'Admin has disallowed Clinician / Pharmacist from adding, editing or collecting debtors. You can view debtors and send reminders only.'}</p>
+<div class="grid3">
 <div class="stat" style="background:#EF4444"><small>Total Debt</small><h2>${money(DB.debts.reduce((s,d)=>s+d.total,0))}</h2></div>
 <div class="stat" style="background:#10B981"><small>Paid</small><h2>${money(DB.debts.reduce((s,d)=>s+d.paid,0))}</h2></div>
 <div class="stat" style="background:#F59E0B"><small>Remaining</small><h2>${money(DB.debts.reduce((s,d)=>s+d.remaining,0))}</h2></div></div></div>
 <div class="card"><h3>Debt Follow-up Settings</h3><label>Follow-up Days</label>
-<div class="grid3"><input id="debtDay1" type="number" value="${DB.admin.debtDays[0]}"><input id="debtDay2" type="number" value="${DB.admin.debtDays[1]}"><input id="debtDay3" type="number" value="${DB.admin.debtDays[2]}"></div>
-<label>Debt Message Template</label><textarea id="debtTemplate">${DB.admin.debtTemplate}</textarea>
-<button class="btn" onclick="DB.admin.debtDays=[+document.getElementById('debtDay1').value,+document.getElementById('debtDay2').value,+document.getElementById('debtDay3').value];DB.admin.debtTemplate=document.getElementById('debtTemplate').value;save();alert('Settings saved.')">Save Settings</button>
+<div class="grid3"><input id="debtDay1" type="number" value="${DB.admin.debtDays[0]}" ${allowed?'':'disabled'}><input id="debtDay2" type="number" value="${DB.admin.debtDays[1]}" ${allowed?'':'disabled'}><input id="debtDay3" type="number" value="${DB.admin.debtDays[2]}" ${allowed?'':'disabled'}></div>
+<label>Debt Message Template</label><textarea id="debtTemplate" ${allowed?'':'disabled'}>${DB.admin.debtTemplate}</textarea>
+<button class="btn" ${allowed?'':'disabled'} onclick="DB.admin.debtDays=[+document.getElementById('debtDay1').value,+document.getElementById('debtDay2').value,+document.getElementById('debtDay3').value];DB.admin.debtTemplate=document.getElementById('debtTemplate').value;save();alert('Settings saved.')">Save Settings</button>
 <button class="btn btnW" onclick="runDebtAuto()">Run Auto Follow-up Now</button></div>
-<div class="card"><h3>Add / Edit Debt</h3><label>Select Patient</label><select id="debtPatient" onchange="document.getElementById('debtPhone').value=DB.patients[this.value].phone||''">${patOpts()}</select>
-<label>Recipient Phone Number</label><input id="debtPhone" placeholder="Recipient Phone">
-<div class="row"><div><label>Total Debt</label><input id="debtTotalAmt" type="number" placeholder="Total" oninput="calcDebt()"></div><div><label>Amount Paid</label><input id="debtPaidAmt" type="number" placeholder="Paid" oninput="calcDebt()"></div></div>
-<div class="row"><div><label>Remaining Balance</label><input id="debtRemAmt" readonly placeholder="Remaining"></div><div><label>Debt Date</label><input id="debtDate" type="date" value="${today()}"></div></div>
-<label>Description</label><input id="debtFor" placeholder="Description"><button class="btn btnRed" onclick="saveDebt()">SAVE DEBT</button></div>
-<div class="card"><h3>All Debts</h3><label>Search Debt</label><input placeholder="Search" oninput="renderDebtList(this.value)"><div id="debtList"></div>
-<div class="row"><button class="btn btnG" onclick="downloadCSV('DEBTS.csv',[['Patient','Phone','Total','Paid','Remaining'],...DB.debts.map(d=>[d.patient,d.phone,d.total,d.paid,d.remaining])])">Download Debts CSV</button>
-<button class="btn btn2" onclick="DB.debts.forEach(d=>{d.paid=d.total;d.remaining=0});save();renderAll()">Mark All Paid</button></div></div>`;renderDebtList('')}
+<div class="card"><h3>Add / Edit Debtor</h3><label>Select Patient</label><select id="debtPatient" ${allowed?'':'disabled'} onchange="document.getElementById('debtPhone').value=DB.patients[this.value].phone||''">${patOpts()}</select>
+<label>Recipient Phone Number</label><input id="debtPhone" placeholder="Recipient Phone" ${allowed?'':'disabled'}>
+<div class="row"><div><label>Total Debt</label><input id="debtTotalAmt" type="number" placeholder="Total" oninput="calcDebt()" ${allowed?'':'disabled'}></div><div><label>Amount Paid</label><input id="debtPaidAmt" type="number" placeholder="Paid" oninput="calcDebt()" ${allowed?'':'disabled'}></div></div>
+<div class="row"><div><label>Remaining Balance</label><input id="debtRemAmt" readonly placeholder="Remaining"></div><div><label>Debt Date</label><input id="debtDate" type="date" value="${today()}" ${allowed?'':'disabled'}></div></div>
+<label>Description</label><input id="debtFor" placeholder="Description" ${allowed?'':'disabled'}>
+<button class="btn btnRed" onclick="saveDebt()" ${allowed?'':'disabled'}>SAVE DEBTOR</button></div>
+<div class="card"><h3>All Debtors</h3><label>Search Debtor</label><input placeholder="Search" oninput="renderDebtList(this.value)"><div id="debtList"></div>
+<div class="row"><button class="btn btnG" onclick="downloadCSV('DEBTORS.csv',[['Patient','Phone','Total','Paid','Remaining'],...DB.debts.map(d=>[d.patient,d.phone,d.total,d.paid,d.remaining])])">Download Debtors CSV</button>
+<button class="btn btn2" ${allowed?'':'disabled'} onclick="markAllDebtPaid()">Mark All Paid</button></div></div>`;renderDebtList('')}
+function markAllDebtPaid(){if(!canEditDebtors())return alert('Admin has disallowed Clinician / Pharmacist from editing debtors.');
+if(confirm('Mark all debtors as paid?')){DB.debts.forEach(d=>{d.paid=d.total;d.remaining=0});save();renderAll()}}
 function calcDebt(){if($('debtRemAmt'))$('debtRemAmt').value=Math.max(0,(+$('debtTotalAmt').value||0)-(+$('debtPaidAmt').value||0))}
 function debtMsg(d){return DB.admin.debtTemplate.replace('{name}',d.patient).replace('{remaining}',money(d.remaining)).replace('{clinic}',DB.admin.clinic).replace('{paybill}',DB.admin.paybill)}
-function renderDebtList(q){$('debtList').innerHTML=DB.debts.map((d,i)=>({d,i})).filter(x=>x.d.patient.toLowerCase().includes(q.toLowerCase())||(x.d.phone||'').includes(q))
+function renderDebtList(q){let allowed=canEditDebtors();
+$('debtList').innerHTML=DB.debts.map((d,i)=>({d,i})).filter(x=>x.d.patient.toLowerCase().includes(q.toLowerCase())||(x.d.phone||'').includes(q))
 .map(x=>`<div class="item" style="display:block"><b>${x.d.patient}</b> Remaining ${money(x.d.remaining)}<br><small>Total ${money(x.d.total)} | Paid ${money(x.d.paid)} | ${x.d.for||''}</small>
 <label>Recipient Phone Number</label><input id="debtPhone-${x.i}" placeholder="Recipient WhatsApp / SMS Number" value="${x.d.phone||''}">
-<div class="row"><button class="btn btnG" onclick="payDebt(${x.i})">Add Payment</button><button class="btn btnGray" onclick="editDebtFn(${x.i})">Edit</button></div>
+<div class="row"><button class="btn btnG" onclick="payDebt(${x.i})" ${allowed?'':'disabled'}>Add Payment</button>
+<button class="btn btnGray" onclick="editDebtFn(${x.i})" ${allowed?'':'disabled'}>Edit Debtor</button>
+<button class="btn btnRed" onclick="deleteDebt(${x.i})" ${allowed?'':'disabled'}>Delete</button></div>
 <div class="row"><button class="btn btnW" onclick="DB.debts[${x.i}].phone=document.getElementById('debtPhone-${x.i}').value;save();wa(DB.debts[${x.i}].phone,debtMsg(DB.debts[${x.i}]))">WhatsApp</button>
 <button class="btn" onclick="DB.debts[${x.i}].phone=document.getElementById('debtPhone-${x.i}').value;save();sendSMS(DB.debts[${x.i}].phone,debtMsg(DB.debts[${x.i}]))">SMS</button></div></div>`).join('')}
+function deleteDebt(i){if(!canEditDebtors())return alert('Admin has disallowed Clinician / Pharmacist from editing debtors.');
+if(confirm('Delete this debtor?')){DB.debts.splice(i,1);save();renderAll()}}
 function runDebtAuto(){let n=0;DB.debts.forEach(d=>{let days=Math.floor((new Date(today())-new Date(d.date))/86400000);
 if(d.remaining>0&&d.phone&&DB.admin.debtDays.includes(days)){wa(d.phone,debtMsg(d));n++}});alert(n?n+' message(s) sent or queued.':'No debt follow-up due.')}
-function saveDebt(){let p=DB.patients[$('debtPatient').value],total=+$('debtTotalAmt').value,paid=+$('debtPaidAmt').value||0;
+function saveDebt(){if(!canEditDebtors())return alert('Admin has disallowed Clinician / Pharmacist from editing debtors.');
+let p=DB.patients[$('debtPatient').value],total=+$('debtTotalAmt').value,paid=+$('debtPaidAmt').value||0;
+if(!p||!total)return alert('Patient and total debt required.');
 let o={patient:p.name,phone:$('debtPhone').value,total,paid,remaining:total-paid,for:$('debtFor').value,date:$('debtDate').value};
-if(editDebt>=0){DB.debts[editDebt]=o;editDebt=-1}else DB.debts.push(o);save();renderAll();alert('Debt saved.')}
-function editDebtFn(i){let d=DB.debts[i];editDebt=i;$('debtPhone').value=d.phone||'';$('debtTotalAmt').value=d.total;$('debtPaidAmt').value=d.paid;$('debtFor').value=d.for||'';calcDebt();window.scrollTo({top:0,behavior:'smooth'});alert('Editing debt: '+d.patient)}
-function payDebt(i){let a=+prompt('Amount paid now');if(!a)return;DB.debts[i].paid+=a;DB.debts[i].remaining=Math.max(0,DB.debts[i].total-DB.debts[i].paid);save();renderAll()}
+if(editDebt>=0){DB.debts[editDebt]=o;editDebt=-1}else DB.debts.push(o);save();renderAll();alert('Debtor saved.')}
+function editDebtFn(i){if(!canEditDebtors())return alert('Admin has disallowed Clinician / Pharmacist from editing debtors.');
+let d=DB.debts[i];editDebt=i;$('debtPhone').value=d.phone||'';$('debtTotalAmt').value=d.total;$('debtPaidAmt').value=d.paid;$('debtFor').value=d.for||'';$('debtDate').value=d.date||today();calcDebt();window.scrollTo({top:0,behavior:'smooth'});alert('Editing debtor: '+d.patient)}
+function payDebt(i){if(!canEditDebtors())return alert('Admin has disallowed Clinician / Pharmacist from editing debtors.');
+let a=+prompt('Amount paid now');if(!a)return;DB.debts[i].paid+=a;DB.debts[i].remaining=Math.max(0,DB.debts[i].total-DB.debts[i].paid);save();renderAll()}
 function renderReferral(){let a=DB.ambulance;$('p-referral').innerHTML=`
 <div class="card" style="border:2px solid #EF4444"><h3>Ambulance - Admin Only Edit</h3>
 <label>Referral Hospital</label><input id="ambHospital" value="${a.hospital}" ${isAdmin()?'':'disabled'}>
@@ -620,10 +650,12 @@ let svcCost=DB.labResults.reduce((s,l)=>{let x=DB.services.find(v=>v.n===l.test)
 let cost=medCost+svcCost,gross=revenue-cost;
 let exp=DB.expenses.reduce((s,e)=>s+e.amount,0),expToday=DB.expenses.filter(e=>e.date===today()).reduce((s,e)=>s+e.amount,0);
 return{stockBuy,stockSell,stockProfit:stockSell-stockBuy,revenue,revToday,medCost,svcCost,cost,gross,exp,expToday,net:gross-exp,netToday:revToday-expToday}}
-function renderReports(){let pr=profitReport();
+function renderReports(){
+if(!isAdmin()){$('p-reports').innerHTML=`<div class="card"><h3>Reports - Admin Panel Only</h3><p style="font-weight:bold;color:#EF4444">Reports are not available to Clinician / Pharmacist. Please log in through Admin Panel.</p></div>`;return}
+let pr=profitReport();
 let rows=[{name:'MASTER - '+DB.admin.clinic,meds:DB.medicines,sales:branchSales('master')},...DB.branches.map((b,i)=>({name:b.name+' - '+(b.loc||''),meds:b.medicines,sales:branchSales(i)}))];
 $('p-reports').innerHTML=`
-<div class="card"><h3>Reports - ${today()}</h3><div class="grid3">
+<div class="card"><h3>Reports - Admin Panel Only - ${today()}</h3><div class="grid3">
 <div class="stat" style="background:var(--main)"><small>Today Patients</small><h2>${DB.visits.filter(v=>v.date===today()).length}</h2></div>
 <div class="stat" style="background:#2563EB"><small>Today Revenue</small><h2>${money(pr.revToday)}</h2></div>
 <div class="stat" style="background:#10B981"><small>Total Revenue</small><h2>${money(pr.revenue)}</h2></div></div>
@@ -660,13 +692,20 @@ ${DB.expenses.slice().reverse().map(e=>`<div class="item"><div><b>${e.name}</b><
 ${DB.medicines.filter(m=>m.stock<=DB.admin.lowStock||daysLeft(m.expiry)<=DB.admin.expiryDays).map(m=>`<div class="item"><b>${m.n}</b><span>Stock ${m.stock} | Expiry ${m.expiry||''}</span></div>`).join('')||'<p>None</p>'}</div>
 <div class="card"><h3>Dispensed Medicines</h3>
 ${DB.dispensed.slice().reverse().map(d=>`<div class="item"><div><b>${d.name}</b><br><small>${d.patient} | ${d.date} | Served by ${d.servedBy||''}</small></div><b>${money(d.total)}</b></div>`).join('')||'<p>None</p>'}</div>`}
-function renderAdmin(){let a=DB.admin;$('p-admin').innerHTML=`
+function renderAdmin(){
+if(!isAdmin()){$('p-admin').innerHTML=`<div class="card"><h3>Admin - Admin Panel Only</h3><p style="font-weight:bold;color:#EF4444">Admin is blocked for Clinicians / Pharmacists. Please log in through Admin Panel.</p></div>`;return}
+let a=DB.admin;$('p-admin').innerHTML=`
 <div class="card"><h3>Clinic Logo</h3><div class="center">${a.logo?`<img src="${a.logo}" style="width:140px;height:140px;object-fit:contain;border:1px solid #ddd;border-radius:16px">`:'<p>No logo uploaded.</p>'}</div>
-<label>Upload Clinic Logo</label><input type="file" accept="image/*" onchange="uploadLogo(event)" ${isAdmin()?'':'disabled'}>
+<label>Upload Clinic Logo</label><input type="file" accept="image/*" onchange="uploadLogo(event)">
 <button class="btn btnRed" onclick="removeLogo()">Remove Logo</button>
 <p>The logo will appear on the login screen, system header, receipts, appointment notes, referral letters and all printed PDF documents.</p></div>
 <div class="card"><h3>Admin Settings - Clinic Details</h3>
-<label>Language</label><select id="clinicLanguage"><option value="en" selected>English</option></select>
+<label>Language</label>
+<select id="clinicLanguage">
+  <option value="en" ${a.language!=='sw'?'selected':''}>English (Default)</option>
+  <option value="sw" ${a.language==='sw'?'selected':''}>Kiswahili (Optional)</option>
+</select>
+<p><small>English is the default language. Kiswahili is optional and only applies when Admin selects it and saves settings.</small></p>
 <label>Clinic Name</label><input id="clinicName" value="${a.clinic}">
 <label>Clinic Location</label><input id="clinicLoc" value="${a.loc}">
 <label>Clinic Phone Number</label><input id="clinicPhone" value="${a.phone}">
@@ -720,8 +759,15 @@ function renderAdmin(){let a=DB.admin;$('p-admin').innerHTML=`
 <label class="radioCard"><input type="radio" name="restoreSource" value="paste"> <b>Paste Backup Text</b></label>
 <button class="btn btn2" onclick="runRestore()">RESTORE NOW</button>
 <input type="file" id="importFile" class="hidden" accept=".json,application/json" onchange="importBackup(event)"></div>
-<div class="card"><h3>Staff Permission - Price and Stock</h3>
-<label style="display:flex;gap:10px;font-weight:bold"><input type="checkbox" style="width:24px;height:24px" ${DB.staffPermissions.canEditPriceStock?'checked':''} ${isAdmin()?'':'disabled'} onchange="DB.staffPermissions.canEditPriceStock=this.checked;save();renderAll()"> Allow Clinician to Edit Price and Stock</label></div>
+<div class="card" style="border:2px solid #F59E0B"><h3>Staff Permissions - Admin Panel Only</h3>
+<p>Admin can allow or disallow Clinician / Pharmacist. Admin and Reports are Admin Panel only and cannot be allowed to staff.</p>
+<label style="display:flex;gap:10px;font-weight:bold;margin:12px 0"><input type="checkbox" style="width:24px;height:24px" ${DB.staffPermissions.canEditPriceStock?'checked':''} onchange="DB.staffPermissions.canEditPriceStock=this.checked;save();renderAll()"> Allow Clinician / Pharmacist to Edit Medicine Price and Stock</label>
+<label style="display:flex;gap:10px;font-weight:bold;margin:12px 0"><input type="checkbox" style="width:24px;height:24px" ${DB.staffPermissions.canEditServices?'checked':''} onchange="DB.staffPermissions.canEditServices=this.checked;save();renderAll();alert(this.checked?'Clinician / Pharmacist can now edit Services.':'Clinician / Pharmacist can no longer edit Services.')"> Allow Clinician / Pharmacist to Edit Services</label>
+<label style="display:flex;gap:10px;font-weight:bold;margin:12px 0"><input type="checkbox" style="width:24px;height:24px" ${DB.staffPermissions.canEditDebtors?'checked':''} onchange="DB.staffPermissions.canEditDebtors=this.checked;save();renderAll();alert(this.checked?'Clinician / Pharmacist can now edit Debtors.':'Clinician / Pharmacist can no longer edit Debtors.')"> Allow Clinician / Pharmacist to Edit Debtors</label>
+<p style="font-weight:bold;color:#EF4444">Admin: Admin Panel Only - Blocked for all Clinicians / Pharmacists</p>
+<p style="font-weight:bold;color:#EF4444">Reports: Admin Panel Only</p>
+<button class="btn" onclick="show('reports')">Open Reports - Admin Only</button>
+</div>
 <div class="card" style="border:2px solid #F59E0B"><h3>Clinic Branches - Nkubu, Maua and Timau</h3>
 <p>Master: ${a.clinic} - ${a.loc} - ${DB.medicines.length} medicine types</p>
 <button class="btn btn2" onclick="restoreDefaultBranches()">Restore Default Branches - Nkubu, Maua, Timau</button>
@@ -754,27 +800,27 @@ ${DB.ops.map((o,i)=>`<div class="item"><div><b>${o.name}</b><br><small>Branch: $
 <label>Staff ID Number - Username</label><div class="eyeWrap"><input id="opID" type="password" placeholder="Staff ID - Username"><button class="eyeBtn" onclick="toggleEye('opID',this)">👁️</button></div>
 <label>Staff Branch</label><select id="opBranch"><option value="master">Master - ${a.loc}</option>${DB.branches.map((b,i)=>`<option value="${i}">${b.name} - ${b.loc||''}</option>`).join('')}</select>
 <button class="btn btnG" onclick="saveStaff()">Save Staff</button></div>`}
-function setTheme(c){DB.admin.theme=c;save();renderAll()}
-function addCat(){let v=$('newMedCat').value.trim();if(v){DB.medCats.push(v);save();renderAll()}}
-function reloadSample(){if(!confirm('Reload sample data?'))return;let u=DB.currentUser,logo=DB.admin.logo;DB=buildDB();DB.currentUser=u;DB.admin.logo=logo;save();renderAll()}
-function saveClinic(){if(!isAdmin())return alert('Admin only.');
-Object.assign(DB.admin,{language:'en',clinic:$('clinicName').value,loc:$('clinicLoc').value,phone:$('clinicPhone').value,paybill:$('clinicPaybill').value,payAcc:$('clinicPayAcc').value,till:$('clinicTill').value,shif:$('clinicShif').value,emergency:$('clinicEmergency').value,mgrPharm:$('mgrPharm').value,mgrPharmPhone:$('mgrPharmPhone').value,mgrClin:$('mgrClin').value,mgrClinPhone:$('mgrClinPhone').value,id:$('adminID').value||DB.admin.id,lowStock:+$('lowStockVal').value||10,expiryDays:+$('expiryDaysVal').value||30,defaultOrderQty:+$('defaultOrderQtyVal').value||50,debtDays:[+$('adminDebt1').value,+$('adminDebt2').value,+$('adminDebt3').value]});
+function setTheme(c){if(!isAdmin())return alert('Admin only.');DB.admin.theme=c;save();renderAll()}
+function addCat(){if(!isAdmin())return alert('Admin only.');let v=$('newMedCat').value.trim();if(v){DB.medCats.push(v);save();renderAll()}}
+function reloadSample(){if(!isAdmin())return alert('Admin only.');if(!confirm('Reload sample data?'))return;let u=DB.currentUser,logo=DB.admin.logo;DB=buildDB();DB.currentUser=u;DB.admin.logo=logo;save();renderAll()}
+function saveClinic(){if(!isAdmin())return alert('Admin only. Clinicians / Pharmacists cannot access Admin.');
+Object.assign(DB.admin,{language:$('clinicLanguage').value==='sw'?'sw':'en',clinic:$('clinicName').value,loc:$('clinicLoc').value,phone:$('clinicPhone').value,paybill:$('clinicPaybill').value,payAcc:$('clinicPayAcc').value,till:$('clinicTill').value,shif:$('clinicShif').value,emergency:$('clinicEmergency').value,mgrPharm:$('mgrPharm').value,mgrPharmPhone:$('mgrPharmPhone').value,mgrClin:$('mgrClin').value,mgrClinPhone:$('mgrClinPhone').value,id:$('adminID').value||DB.admin.id,lowStock:+$('lowStockVal').value||10,expiryDays:+$('expiryDaysVal').value||30,defaultOrderQty:+$('defaultOrderQtyVal').value||50,debtDays:[+$('adminDebt1').value,+$('adminDebt2').value,+$('adminDebt3').value]});
 if($('adminPass').value)DB.admin.pass=$('adminPass').value;save();renderAll();alert('Settings saved successfully.')}
-function saveBranch(){let o={name:$('brName').value,loc:$('brLoc').value,phone:$('brPhone').value,manager:$('brManager').value,paybill:$('brPaybill').value,till:$('brTill').value,medicines:editBranch>=0?DB.branches[editBranch].medicines:[]};
+function saveBranch(){if(!isAdmin())return alert('Admin only.');let o={name:$('brName').value,loc:$('brLoc').value,phone:$('brPhone').value,manager:$('brManager').value,paybill:$('brPaybill').value,till:$('brTill').value,medicines:editBranch>=0?DB.branches[editBranch].medicines:[]};
 if(!o.name)return alert('Branch name required.');
 if(editBranch>=0){DB.branches[editBranch]=o;editBranch=-1}else DB.branches.push(o);save();renderAll();alert('Branch saved: '+o.name)}
-function editBranchFn(i){let b=DB.branches[i];editBranch=i;$('brName').value=b.name;$('brLoc').value=b.loc||'';$('brPhone').value=b.phone||'';$('brManager').value=b.manager||'';$('brPaybill').value=b.paybill||'';$('brTill').value=b.till||'';
+function editBranchFn(i){if(!isAdmin())return alert('Admin only.');let b=DB.branches[i];editBranch=i;$('brName').value=b.name;$('brLoc').value=b.loc||'';$('brPhone').value=b.phone||'';$('brManager').value=b.manager||'';$('brPaybill').value=b.paybill||'';$('brTill').value=b.till||'';
 $('brName').scrollIntoView({behavior:'smooth',block:'center'});$('brName').focus();alert('Editing branch: '+b.name+'\nLocation: '+(b.loc||'')+'\nManager: '+(b.manager||''))}
-function saveStaff(){let o={name:$('opName').value,phone:$('opPhone').value,id:$('opID').value,branch:$('opBranch').value,role:'staff'};
+function saveStaff(){if(!isAdmin())return alert('Admin only.');let o={name:$('opName').value,phone:$('opPhone').value,id:$('opID').value,branch:$('opBranch').value,role:'staff'};
 if(!o.name||!o.phone||!o.id)return alert('Staff name, phone and ID required.');
 if(editStaff>=0){DB.ops[editStaff]=o;editStaff=-1}else DB.ops.push(o);save();renderAll();alert('Staff saved.')}
-function editStaffFn(i){let o=DB.ops[i];editStaff=i;$('opName').value=o.name;$('opPhone').value=o.phone;$('opID').value=o.id;$('opBranch').value=o.branch;window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});alert('Editing staff: '+o.name)}
-function clearAll(){if(!confirm('Clear all records? A backup will be downloaded first.'))return;exportBackup();
+function editStaffFn(i){if(!isAdmin())return alert('Admin only.');let o=DB.ops[i];editStaff=i;$('opName').value=o.name;$('opPhone').value=o.phone;$('opID').value=o.id;$('opBranch').value=o.branch;window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});alert('Editing staff: '+o.name)}
+function clearAll(){if(!isAdmin())return alert('Admin only.');if(!confirm('Clear all records? A backup will be downloaded first.'))return;exportBackup();
 ['patients','visits','payments','debts','dispensed','labResults','appointments','shaClaims','expenses','referrals'].forEach(k=>DB[k]=[]);save();renderAll()}
-function resetCustomer(){if(!confirm('Reset for new customer? A backup will be downloaded first.'))return;exportBackup();
+function resetCustomer(){if(!isAdmin())return alert('Admin only.');if(!confirm('Reset for new customer? A backup will be downloaded first.'))return;exportBackup();
 ['patients','visits','payments','debts','dispensed','labResults','appointments','shaClaims','expenses','referrals'].forEach(k=>DB[k]=[]);
 DB.admin.clinic='NEW CLINIC';save();renderAll();alert('System ready for new customer.')}
 window.addEventListener('online',()=>{if(DB.currentUser)renderAll()});
 window.addEventListener('offline',()=>{if(DB.currentUser)renderAll()});
 renderNav();applyLogo();
-</script></body></html> 
+</script></body></html>
