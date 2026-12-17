@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+  <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Clinic POS</title>
 <style>
 :root{--main:#0e7490}*{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:#ecfeff}
@@ -98,6 +98,149 @@ body{
 input,select,textarea{
   background:linear-gradient(180deg,#ffffff,#f8fafc);
   box-shadow:inset 0 2px 5px rgba(15,59,76,.12),0 1px 0 #fff;
+}
+/* Full 3D Login Page */
+#loginSelect,#loginForm{
+  min-height:100vh!important;
+  padding:30px 14px!important;
+  background:radial-gradient(circle at top,#67e8f9 0,#0e7490 38%,#0f3b4c 72%,#052e3b 100%)!important;
+}
+#loginSelect .loginBox,#loginForm .loginBox{
+  background:linear-gradient(180deg,#ffffff,#ecfdf5 55%,#d1fae5)!important;
+  border:1px solid rgba(255,255,255,.8)!important;
+  border-top:10px solid #059669!important;
+  border-radius:28px!important;
+  box-shadow:0 14px 0 rgba(0,0,0,.22),0 30px 55px rgba(0,0,0,.45),inset 0 2px 3px #fff,inset 0 -6px 12px rgba(5,150,105,.18)!important;
+}
+#loginSelect .bigLogo,#loginForm .bigLogo{
+  width:118px!important;height:118px!important;
+  border:5px solid #059669!important;
+  background:radial-gradient(circle at 35% 25%,#ffffff,#a7f3d0 58%,#34d399)!important;
+  box-shadow:0 10px 0 rgba(4,120,87,.45),0 18px 28px rgba(0,0,0,.3),inset 0 3px 5px #fff,inset 0 -7px 12px rgba(4,120,87,.35)!important;
+}
+#loginClinicName,#loginTitle{
+  color:#0f3b4c!important;
+  font-size:32px!important;
+  font-weight:900!important;
+  letter-spacing:.5px!important;
+  text-shadow:0 2px 0 #a7f3d0,0 4px 7px rgba(15,59,76,.35)!important;
+}
+#loginSelect .loginBox p{
+  display:inline-block;
+  background:linear-gradient(180deg,#ffffff,#cffafe)!important;
+  color:#047857!important;
+  font-weight:800!important;
+  padding:8px 16px;
+  border:1px solid #6ee7b7;
+  border-radius:999px;
+  box-shadow:0 4px 0 rgba(4,120,87,.35),0 8px 14px rgba(0,0,0,.18),inset 0 1px 0 #fff;
+}
+#loginSelect .bigBtn,#loginForm .btn{
+  font-size:17px!important;
+  font-weight:900!important;
+  letter-spacing:.7px!important;
+  padding:19px!important;
+  border-radius:18px!important;
+  border:1px solid rgba(255,255,255,.65)!important;
+  box-shadow:0 8px 0 rgba(0,0,0,.32),0 15px 24px rgba(0,0,0,.3),inset 0 2px 3px rgba(255,255,255,.75),inset 0 -5px 8px rgba(0,0,0,.28)!important;
+  text-shadow:0 2px 3px rgba(0,0,0,.45)!important;
+}
+#loginSelect .adminBtn{
+  background:linear-gradient(180deg,#7dd3fc,#0284c7 48%,#0c4a6e)!important;
+  color:#fff!important;
+}
+#loginSelect .opBtn{
+  background:linear-gradient(180deg,#6ee7b7,#059669 48%,#064e3b)!important;
+  color:#fff!important;
+}
+#loginSelect .bigBtn:active,#loginForm .btn:active{
+  transform:translateY(6px)!important;
+  box-shadow:0 2px 0 rgba(0,0,0,.32),0 8px 14px rgba(0,0,0,.28),inset 0 2px 3px rgba(255,255,255,.65)!important;
+}
+#loginForm input{
+  box-shadow:inset 0 4px 8px rgba(15,59,76,.2),0 2px 0 #fff!important;
+  border:2px solid #a7f3d0!important;
+}
+/* Centre Health Label */
+#loginSelect .loginBox p{
+  display:block!important;
+  width:fit-content!important;
+  margin:10px auto 18px!important;
+  text-align:center!important;
+}
+/* Five Blended 3D Box Colours */
+.grid3 .stat:nth-child(1){
+  background:linear-gradient(135deg,#5eead4,#0e7490 52%,#2563eb)!important;
+}
+.grid3 .stat:nth-child(2){
+  background:linear-gradient(135deg,#bef264,#22c55e 52%,#047857)!important;
+}
+.grid3 .stat:nth-child(3){
+  background:linear-gradient(135deg,#fda4af,#ef4444 52%,#f97316)!important;
+}
+.grid3+.grid3 .stat:nth-child(1){
+  background:linear-gradient(135deg,#6ee7b7,#059669 52%,#0e7490)!important;
+}
+.grid3+.grid3 .stat:nth-child(2){
+  background:linear-gradient(135deg,#93c5fd,#2563eb 52%,#7c3aed)!important;
+}
+.grid3+.grid3 .stat:nth-child(3){
+  background:linear-gradient(135deg,#f0abfc,#9333ea 52%,#db2777)!important;
+}
+.stat{
+  background-image:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,.05) 42%,rgba(0,0,0,.22))!important;
+  box-shadow:0 6px 0 rgba(0,0,0,.26),0 12px 20px rgba(0,0,0,.24),inset 0 2px 3px rgba(255,255,255,.7),inset 0 -5px 8px rgba(0,0,0,.24)!important;
+}
+/* Fix Scattered Buttons */
+.row{
+  flex-wrap:wrap!important;
+}
+.row>.btn{
+  flex:1 1 150px!important;
+  min-width:140px!important;
+  pointer-events:auto!important;
+  position:relative!important;
+  z-index:2!important;
+}
+/* Visible Clinic Colour Change */
+body{
+  background:linear-gradient(180deg,
+    color-mix(in srgb,var(--main) 22%,#ffffff),
+    color-mix(in srgb,var(--main) 8%,#ffffff) 55%,
+    #ffffff)!important;
+}
+.top{
+  background:linear-gradient(90deg,
+    color-mix(in srgb,var(--main) 55%,#000000),
+    var(--main) 52%,
+    color-mix(in srgb,var(--main) 65%,#ffffff))!important;
+}
+.nav{
+  background:linear-gradient(180deg,#ffffff,
+    color-mix(in srgb,var(--main) 18%,#ffffff))!important;
+}
+.nav button{
+  background:linear-gradient(180deg,#ffffff,
+    color-mix(in srgb,var(--main) 28%,#ffffff))!important;
+  color:color-mix(in srgb,var(--main) 75%,#000000)!important;
+  border-color:var(--main)!important;
+}
+.card{
+  border:2px solid var(--main)!important;
+  background:linear-gradient(180deg,#ffffff,
+    color-mix(in srgb,var(--main) 7%,#ffffff))!important;
+}
+.card h3,.card h4{
+  color:color-mix(in srgb,var(--main) 78%,#000000)!important;
+}
+.btn:not(.btnG):not(.btnW):not(.btn2):not(.btnRed):not(.btnGray){
+  background:linear-gradient(135deg,
+    color-mix(in srgb,var(--main) 55%,#ffffff),
+    var(--main) 52%,
+    color-mix(in srgb,var(--main) 62%,#000000))!important;
+}
+input,select,textarea{
+  border-color:color-mix(in srgb,var(--main) 55%,#ffffff)!important;
 }
 </style></head><body>
 
@@ -235,7 +378,7 @@ if(p[0]==='debt')return canViewDebtorsCreditors();return true})}
 function renderNav(){$('nav').innerHTML=visiblePages().map(p=>`<button data-nav="${p[0]}" onclick="show('${p[0]}')">${p[1]}</button>`).join('')}
 $('pages').innerHTML=PAGES.map(p=>`<div id="p-${p[0]}" class="hidden"></div>`).join('');
 function logoHTML(c){return DB.admin.logo?`<img src="${DB.admin.logo}" class="${c}" alt="Clinic Logo">`:''}
-function applyLogo(){$('loginLogo').innerHTML=DB.admin.logo?`<img src="${DB.admin.logo}">`:'🏥';
+function applyLogo(){$('loginClinicName').innerText=DB.admin.clinic;$('loginLogo').innerHTML=DB.admin.logo?`<img src="${DB.admin.logo}">`:'🏥';
 $('loginLogo2').innerHTML=DB.admin.logo?`<img src="${DB.admin.logo}">`:'🔐';$('topLogoWrap').innerHTML=logoHTML('topLogo')}
 function uploadLogo(e){if(!isAdmin())return adminOnly();let f=e.target.files[0];if(!f)return;let r=new FileReader();
 r.onload=()=>{let img=new Image();img.onload=()=>{let c=document.createElement('canvas'),s=Math.min(1,400/Math.max(img.width,img.height));
@@ -244,7 +387,7 @@ DB.admin.logo=c.toDataURL('image/png');save();renderAll();alert('Clinic logo upl
 function removeLogo(){if(!isAdmin())return adminOnly();if(confirm('Remove clinic logo?')){DB.admin.logo='';save();renderAll()}}
 function toggleEye(id,btn){let i=$(id);i.type=i.type==='password'?'text':'password';btn.innerText=i.type==='password'?'👁️':'🙈';i.focus()}
 function openLogin(m){loginMode=m;$('loginSelect').classList.add('hidden');$('loginForm').classList.remove('hidden');
-$('loginTitle').innerText=m==='admin'?'ADMIN PANEL':'CLINICIAN / PHARMACY';$('loginUser').value='';$('loginPass').value=''}
+$('loginTitle').innerText=m==='admin'?'ADMIN PANEL':'CLINICIAN / PHARMACIST';$('loginUser').value='';$('loginPass').value=''}
 function backToSelect(){$('loginForm').classList.add('hidden');$('loginSelect').classList.remove('hidden')}
 function servedByInfo(){let u=DB.currentUser||{name:'Admin'},s=DB.ops.find(o=>o.name===u.name);
 return{name:u.name.replace('Admin - Viewing as Clinician / Pharmacist','Admin'),phone:s?s.phone:(u.role==='admin'?DB.admin.phone:'')}}
@@ -335,8 +478,8 @@ let served=p.servedBy?{name:p.servedBy,phone:p.servedPhone||''}:servedByInfo();
 return{patient:p.patient,amount:p.amount,for:p.for||'Clinic Services',method:p.method,ref:p.ref||'',
 date:p.date||today(),items,nextAppointment:p.nextAppointment||'',servedBy:served.name,servedPhone:served.phone,branch:scopeName()}}
 function receiptHTML(r){let total=r.items.reduce((s,i)=>s+i.total,0);
-return `<div style="max-width:420px;margin:auto;font-family:Arial;padding:20px">${logoHTML('receiptLogo')}
-<h2 style="text-align:center">${esc(DB.admin.clinic)}</h2>
+return `<div style="max-width:420px;margin:auto;font-family:Arial;padding:20px;background:linear-gradient(180deg,#ecfdf5,#d1fae5 55%,#a7f3d0);color:#064e3b;border:3px solid #059669;border-radius:18px;box-shadow:0 8px 20px rgba(5,150,105,.3)">${logoHTML('receiptLogo')}
+<div style="background:linear-gradient(180deg,#10b981,#047857);color:#fff;text-align:center;padding:14px;border-radius:14px;box-shadow:0 5px 12px rgba(4,120,87,.35)"><h2 style="margin:0;color:#fff">${esc(DB.admin.clinic)}</h2></div>
 <p style="text-align:center">${esc(r.branch)}<br>${esc(DB.admin.loc)} | ${esc(DB.admin.phone)}<br>
 Paybill: ${esc(DB.admin.paybill)} | Account: ${esc(DB.admin.payAcc||'')} | Till: ${esc(DB.admin.till)}</p><hr>
 <h3 style="text-align:center">OFFICIAL RECEIPT</h3>
@@ -345,7 +488,8 @@ Paybill: ${esc(DB.admin.paybill)} | Account: ${esc(DB.admin.payAcc||'')} | Till:
 ${r.items.length?`<table><tr><th>Drug</th><th>Qty</th><th>Price</th><th>Total</th></tr>
 ${r.items.map(i=>`<tr><td>${esc(i.name)}</td><td>${i.qty}</td><td>${money(i.price)}</td><td>${money(i.total)}</td></tr>`).join('')}
 <tr><td colspan="3"><b>Drugs Total</b></td><td><b>${money(total)}</b></td></tr></table>`:'<p>No drugs dispensed.</p>'}
-<h3 style="text-align:right">TOTAL PAID: ${money(r.amount)}</h3>
+<div style="text-align:center;margin:16px 0 10px"><span style="display:inline-block;transform:rotate(-8deg);border:3px solid ${r.method==='Debt'?'#dc2626':'#059669'};color:${r.method==='Debt'?'#dc2626':'#059669'};font-size:24px;font-weight:900;letter-spacing:3px;padding:4px 18px;border-radius:10px;background:rgba(255,255,255,.65)">${r.method==='Debt'?'DEBT':'PAID'}</span></div>
+<div style="background:linear-gradient(180deg,#10b981,#047857);color:#fff;text-align:center;padding:14px;border-radius:14px;box-shadow:0 6px 14px rgba(4,120,87,.35)"><small style="font-weight:700;letter-spacing:1px">TOTAL PAID</small><h2 style="margin:4px 0 0;color:#fff">${money(r.amount)}</h2></div>
 <p><b>Served by:</b> ${esc(r.servedBy)}${r.servedPhone?'<br><b>Phone:</b> '+esc(r.servedPhone):''}</p>
 ${r.nextAppointment?`<p><b>Next Appointment:</b> ${esc(r.nextAppointment)}</p>`:''}<hr>
 <p style="text-align:center"><b>${esc(DB.admin.clinic)} thanks you for trusting our services.</b></p></div>`}
@@ -1045,11 +1189,11 @@ ${a.logo?`<img src="${a.logo}" style="width:140px;height:140px;object-fit:contai
 <label>Admin Password</label><div class="eyeWrap"><input id="adminPass" type="password" placeholder="Leave blank to keep current password">
 <button class="eyeBtn" onclick="toggleEye('adminPass',this)">👁️</button></div>
 <label>Clinic Colour</label><div class="row">
-<button class="btn" style="background:#0e7490" onclick="setTheme('#0e7490')">Teal</button>
-<button class="btn" style="background:#2563eb" onclick="setTheme('#2563eb')">Blue</button>
-<button class="btn" style="background:#059669" onclick="setTheme('#059669')">Green</button>
-<button class="btn" style="background:#7c3aed" onclick="setTheme('#7c3aed')">Purple</button>
-<button class="btn" style="background:#dc2626" onclick="setTheme('#dc2626')">Red</button></div>
+<button class="btn" style="background:linear-gradient(135deg,#5eead4,#0e7490 48%,#2563eb)!important" onclick="setTheme('#0e7490')">Teal Blend</button>
+<button class="btn" style="background:linear-gradient(135deg,#93c5fd,#2563eb 48%,#7c3aed)!important" onclick="setTheme('#2563eb')">Blue Blend</button>
+<button class="btn" style="background:linear-gradient(135deg,#bef264,#22c55e 48%,#0e7490)!important" onclick="setTheme('#059669')">Green Blend</button>
+<button class="btn" style="background:linear-gradient(135deg,#f0abfc,#9333ea 48%,#2563eb)!important" onclick="setTheme('#7c3aed')">Purple Blend</button>
+<button class="btn" style="background:linear-gradient(135deg,#fda4af,#ef4444 48%,#f97316)!important" onclick="setTheme('#dc2626')">Red Blend</button></div>
 <h4>Bluetooth Printer</h4>
 <button class="btn btn2" onclick="connectBluetoothPrinter()">Connect Bluetooth Printer</button>
 <button class="btn btnG" onclick="printBluetooth(DB.admin.clinic+'\\nBluetooth printer test successful.')">Test Bluetooth Print</button>
