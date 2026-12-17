@@ -1,485 +1,780 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CLINIC POS - FULL</title>
+ <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CLINIC POS - FULL OFFLINE</title>
 <style>:root{--main:#0E7490}*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#ECFEFF}
-.top{background:var(--main);color:#fff;padding:12px;display:flex;justify-content:space-between;position:sticky;top:0;z-index:10}
-.nav{display:flex;gap:8px;padding:10px;overflow-x:auto;background:#fff;position:sticky;top:54px;z-index:9}
+.top{background:var(--main);color:#fff;padding:12px;display:flex;justify-content:space-between;gap:8px;position:sticky;top:0;z-index:10}
+.nav{display:flex;gap:8px;padding:10px;overflow-x:auto;background:#fff;position:sticky;top:64px;z-index:9}
 .nav button{border:0;padding:10px 14px;border-radius:20px;background:#CFFAFE;font-weight:bold;white-space:nowrap}
 .nav button.active{background:var(--main);color:#fff}.wrap{padding:12px;max-width:1050px;margin:auto}
 .card{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 .stat{border-radius:14px;padding:14px;color:#fff}input,select,textarea{width:100%;padding:12px;border:1.5px solid #ddd;border-radius:12px;margin:6px 0}
-.btn{background:var(--main);color:#fff;border:0;padding:13px;border-radius:14px;font-weight:bold;width:100%;margin:4px 0;cursor:pointer}
+label{font-weight:bold;font-size:14px}.btn{background:var(--main);color:#fff;border:0;padding:13px;border-radius:14px;font-weight:bold;width:100%;margin:4px 0;cursor:pointer}
 .btnG{background:#10B981}.btnW{background:#25D366}.btnRed{background:#EF4444}.btn2{background:#F59E0B}.btnGray{background:#6B7280}
 .row{display:flex;gap:8px}.row>*{flex:1}.item{display:flex;justify-content:space-between;align-items:center;padding:12px;border:1px solid #eee;border-radius:14px;margin:6px 0}
 .hidden{display:none}.center{text-align:center}.loginBox{max-width:480px;margin:30px auto;background:#fff;border-radius:22px;padding:24px}
-.bigLogo{width:92px;height:92px;border:2px solid var(--main);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:auto;font-size:32px}
+.bigLogo{width:92px;height:92px;border:2px solid var(--main);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:auto;font-size:32px;overflow:hidden;background:#fff}
+.bigLogo img{width:100%;height:100%;object-fit:contain}.topLogo{width:48px;height:48px;border-radius:50%;object-fit:contain;background:#fff;vertical-align:middle;margin-right:8px}
+.receiptLogo{width:90px;height:90px;object-fit:contain;display:block;margin:0 auto 8px}
 .bigBtn{padding:18px;border-radius:16px;font-weight:bold;border:2px solid var(--main);width:100%;margin:6px 0;cursor:pointer}
 .adminBtn{background:var(--main);color:#fff}.opBtn{background:#fff;color:var(--main)}
 .totalBox{background:#059669;color:#fff;padding:14px;border-radius:14px;margin:10px 0;font-weight:bold;font-size:18px;text-align:center}
 .alertBox{background:#FEE2E2;border:2px solid #EF4444;border-radius:12px;padding:12px;font-weight:bold}
 table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid #ddd;padding:8px}th{background:var(--main);color:#fff}
-#offlineBar{background:#F59E0B;padding:8px;text-align:center;font-weight:bold;display:none}
-@media(max-width:600px){.grid3{grid-template-columns:1fr 1fr}}</style></head><body>
-<div id="offlineBar">OFFLINE - Working normally. WhatsApp queued.</div>
-<div id="loginSelect"><div class="loginBox"><div class="bigLogo">🏥</div><h2 class="center" id="loginClinicName">CLINIC POS</h2>
-<p class="center">Health • Care • Pharmacy • SHA Manual • Lab</p>
+#offlineBar{background:#059669;color:#fff;padding:8px;text-align:center;font-weight:bold}
+.eyeWrap{position:relative}.eyeWrap input{padding-right:48px}.eyeBtn{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:20px;cursor:pointer}
+.radioCard{display:block;padding:10px;border:1px solid #ddd;border-radius:12px;margin:6px 0}.radioCard input{width:auto}
+@media(max-width:600px){.grid3{grid-template-columns:1fr 1fr}.top{flex-wrap:wrap}}</style></head><body>
+<div id="offlineBar">OFFLINE-FIRST: Data is saved on this device. Internet is only required for WhatsApp, Email and Google Drive.</div>
+<div id="loginSelect"><div class="loginBox"><div class="bigLogo" id="loginLogo">🏥</div><h2 class="center" id="loginClinicName">CLINIC POS</h2>
+<p class="center">Health • Care • Pharmacy • SHA • Lab</p>
 <button class="bigBtn adminBtn" onclick="openLogin('admin')">ADMIN PANEL</button>
 <button class="bigBtn opBtn" onclick="openLogin('staff')">CLINICIAN / PHARMACY</button></div></div>
-<div id="loginForm" class="hidden"><div class="loginBox"><div class="bigLogo">🔐</div><h2 class="center" id="loginTitle"></h2>
-<label>Username</label><input id="loginUser"><label>Password</label><input id="loginPass" type="password">
+<div id="loginForm" class="hidden"><div class="loginBox"><div class="bigLogo" id="loginLogo2">🔐</div><h2 class="center" id="loginTitle"></h2>
+<label>Username</label><div class="eyeWrap"><input id="loginUser" type="password"><button class="eyeBtn" onclick="toggleEye('loginUser',this)">👁️</button></div>
+<label>Password</label><div class="eyeWrap"><input id="loginPass" type="password"><button class="eyeBtn" onclick="toggleEye('loginPass',this)">👁️</button></div>
 <button class="btn" onclick="doLogin()">LOGIN</button><p class="center"><a href="#" onclick="backToSelect();return false">Back</a></p></div></div>
-<div id="app" class="hidden"><div class="top"><div><b id="topClinicName"></b><br><small id="userLabel"></small><br><small id="todayLabel"></small></div>
-<button onclick="location.reload()" style="background:#fff;color:var(--main);border:0;padding:8px 12px;border-radius:20px;font-weight:bold">Logout</button></div>
+<div id="app" class="hidden"><div class="top"><div><span id="topLogoWrap"></span><b id="topClinicName"></b><br><small id="userLabel"></small><br><small id="todayLabel"></small></div>
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+<button id="viewToggleBtn" onclick="toggleViewAs()" style="background:#F59E0B;color:#fff;border:0;padding:10px 14px;border-radius:20px;font-weight:bold">View as Clinician / Pharmacist</button>
+<button onclick="location.reload()" style="background:#fff;color:var(--main);border:0;padding:10px 14px;border-radius:20px;font-weight:bold">Logout</button></div></div>
 <div class="nav" id="nav"></div><div class="wrap" id="pages"></div></div>
 <script>
-let DB,loginMode='admin',consultDispensed=[],filterApp='all',payFilter='all',editPt=-1,editMed=-1,editSvc=-1,editDoc=-1,editDebt=-1,editStaff=-1,editBranch=-1,editApp=-1,selectedFollow=[],btDevice=null,btChar=null;
+let DB,loginMode='admin',adminSession=false,consultDispensed=[],filterApp='all',editPt=-1,editMed=-1,editSvc=-1,editDoc=-1,editDebt=-1,editStaff=-1,editBranch=-1,editApp=-1,btDevice=null,btChar=null;
 const $=i=>document.getElementById(i),today=()=>new Date().toISOString().slice(0,10),money=n=>'KSh '+Number(n||0).toLocaleString();
 const dStr=o=>{let d=new Date();d.setDate(d.getDate()+o);return d.toISOString().slice(0,10)};
 const cp=p=>{p=(p||'').replace(/[\s+\-()]/g,'');if(p[0]=='0')p='254'+p.slice(1);return p};
 const daysLeft=e=>e?Math.ceil((new Date(e)-new Date(today()))/86400000):999;
-function save(){localStorage.setItem('clinicDB_ALL_DATA_V2',JSON.stringify(DB))}
+function save(){localStorage.setItem('clinicDB_OFFLINE_V4',JSON.stringify(DB))}
+function defaultBranches(){return[
+{name:'Branch 1 - Nkubu',loc:'Nkubu',phone:'',manager:'Branch Manager - Nkubu',paybill:'400200',till:'456789',medicines:[]},
+{name:'Branch 2 - Maua',loc:'Maua',phone:'',manager:'Branch Manager - Maua',paybill:'400200',till:'456789',medicines:[]},
+{name:'Branch 3 - Timau',loc:'Timau',phone:'',manager:'Branch Manager - Timau',paybill:'400200',till:'456789',medicines:[]}]}
+function restoreDefaultBranches(){
+  if(!isAdmin())return alert('Admin only.');
+  if(!confirm('Restore Nkubu, Maua and Timau branches? Existing branch medicines and sales will not be deleted.'))return;
+  let defaults=defaultBranches();
+  defaults.forEach((def,i)=>{
+    let existing=DB.branches.find(b=>(b.name||'').toLowerCase().includes(def.loc.toLowerCase())||(b.loc||'').toLowerCase()===def.loc.toLowerCase());
+    if(existing){
+      existing.name=existing.name||def.name;
+      existing.loc=existing.loc||def.loc;
+      existing.manager=existing.manager||def.manager;
+      existing.paybill=existing.paybill||def.paybill;
+      existing.till=existing.till||def.till;
+      if(!Array.isArray(existing.medicines))existing.medicines=[];
+    }else{
+      DB.branches.splice(i,0,def);
+    }
+  });
+  save();renderAll();
+  alert('Branches restored: Branch 1 - Nkubu, Branch 2 - Maua, Branch 3 - Timau.');
+  show('admin');
+}
 function meds25(){let c=[['Painkillers',['Paracetamol 500mg',50,30,'fever headache pain'],['Ibuprofen 400mg',70,40,'pain headache'],['Diclofenac 50mg',60,35,'pain joint'],['Aspirin 75mg',40,20,'pain heart'],['Tramadol 50mg',150,80,'severe pain']],
 ['Antibiotics',['Amoxicillin 500mg',250,170,'infection throat cough'],['Azithromycin 500mg',320,200,'infection chest'],['Ciprofloxacin 500mg',200,120,'infection urine'],['Doxycycline 100mg',150,90,'infection chest'],['Metronidazole 400mg',100,60,'stomach diarrhoea']],
 ['Anti-Malaria',['Coartem 24s',350,240,'malaria fever'],['Quinine 300mg',280,180,'malaria severe'],['Fansidar',250,150,'malaria'],['Malarid',300,200,'malaria fever'],['Artemether Inj',400,250,'severe malaria']],
 ['Cough & Cold',['Cough Syrup',200,120,'cough cold'],['Cetirizine 10mg',50,30,'allergy cold'],['Loratadine 10mg',70,40,'allergy'],['Ambroxol Syrup',220,130,'cough chest'],['Vitamin C',90,50,'cold flu']],
 ['Stomach',['Omeprazole 20mg',110,60,'acidity ulcers'],['Ranitidine 150mg',90,50,'acidity'],['Antacid Syrup',180,100,'acidity gas'],['Buscopan 10mg',120,70,'stomach pain'],['ORS',50,30,'diarrhoea vomiting']]];
 let out=[];c.forEach(x=>x.slice(1).forEach((m,i)=>out.push({n:m[0],price:m[1],cost:m[2],stock:100,cat:x[0],symptoms:m[3],dosage:'',batch:'B-'+i,expiry:'2027-06-30',supplier:'MEDS Ltd',supPhone:''})));return out}
-function buildDB(){return{admin:{language:'en',id:'CLINIC',pass:'1234',clinic:'MERU FAMILY CLINIC',loc:'Meru Town',phone:'0712345678',paybill:'400200',payAcc:'CLINIC',till:'456789',shif:'SHA-MERU-001',emergency:'0712345678',theme:'#0E7490',lowStock:10,expiryDays:30,defaultOrderQty:50,mgrPharm:'Grace Njeri',mgrPharmPhone:'',mgrClin:'Dr. James Mwangi',mgrClinPhone:'',debtDays:[3,5,10],debtTemplate:'Hello {name}, your outstanding balance is {remaining} at {clinic}. Please pay via Paybill {paybill}. Thank you.',followTemplate:'Hello {name}, your appointment is tomorrow at {time} at {clinic}. Please arrive 15 minutes early. Thank you.'},
+function buildDB(){return{admin:{language:'en',logo:'',id:'CLINIC',pass:'1234',clinic:'MERU FAMILY CLINIC',loc:'Meru Town',phone:'0712345678',paybill:'400200',payAcc:'CLINIC',till:'456789',shif:'SHA-MERU-001',emergency:'0712345678',theme:'#0E7490',lowStock:10,expiryDays:30,defaultOrderQty:50,mgrPharm:'Grace Njeri',mgrPharmPhone:'',mgrClin:'Dr. James Mwangi',mgrClinPhone:'',backupEmail:'',backupWhatsApp:'',debtDays:[3,5,10],
+debtTemplate:'Hello {name}, your outstanding balance is {remaining} at {clinic}. Please pay via Paybill {paybill}. Thank you.',
+followTemplate:'Hello {name}, your appointment is tomorrow at {time} at {clinic}. Please arrive 15 minutes early. Thank you.',
+thankTemplate:'Hello {name}, thank you for visiting {clinic}. We appreciate your trust in our care. Get well soon, and please contact us if you need any help.'},
 staffPermissions:{canEditPriceStock:false},selectedBranch:'master',
-patients:[{name:'Mary Wanjiru',phone:'',age:28,gender:'Female',id:'32456789',area:'Meru Town',kin:'John Wanjiru',blood:'O+',allergy:'Penicillin',sha:'SHA-12345678',history:'Antenatal - 28 weeks',date:dStr(-5)},{name:'Peter Kamau',phone:'',age:35,gender:'Male',id:'28765432',area:'Nkubu',kin:'Jane Kamau',blood:'A+',allergy:'',sha:'SHA-87654321',history:'Diabetic Type 2',date:dStr(-4)}],
+patients:[{name:'Mary Wanjiru',phone:'',age:28,gender:'Female',id:'32456789',area:'Meru Town',kin:'John Wanjiru',blood:'O+',allergy:'Pregnancy 28 weeks. Important: Penicillin allergy.',sha:'SHA-12345678',history:'Antenatal',serviceType:'Appointment',date:dStr(-5)},{name:'Peter Kamau',phone:'',age:35,gender:'Male',id:'28765432',area:'Nkubu',kin:'Jane Kamau',blood:'A+',allergy:'Diabetic Type 2, on medication.',sha:'SHA-87654321',history:'Diabetes',serviceType:'Lab Services',date:dStr(-4)}],
 doctors:[{name:'Dr. James Mwangi',spec:'General Doctor',phone:'',fee:500,remarks:'General Doctor'},{name:'Dr. Sarah Njeri',spec:'Paediatric',phone:'',fee:800,remarks:'Paediatric'}],
 services:[['General Consultation',500,0,'Consultation','fever headache'],['Malaria Test (BS)',300,80,'Lab Test','fever malaria'],['Blood Sugar Test',200,50,'Lab Test','diabetes sugar'],['Typhoid Test',500,150,'Lab Test','fever stomach'],['Urine Test',300,80,'Lab Test','urine pain'],['Pregnancy Test',300,80,'Lab Test','pregnancy'],['Ultrasound',1500,400,'Scan / Ultrasound','pregnancy pain'],['HIV Test',0,0,'Lab Test','hiv'],['Dental Check',800,200,'Dental','tooth pain'],['Eye Check',700,200,'Eye Care','eye vision'],['Antenatal',500,100,'Antenatal','pregnancy'],['Vaccination',500,200,'Vaccination','child'],['Wound Dressing',300,80,'Minor Surgery','wound'],['Family Planning',300,100,'Family Planning','family planning'],['Physiotherapy',1000,300,'Physiotherapy','back pain']].map(s=>({n:s[0],price:s[1],cost:s[2],cat:s[3],symptoms:s[4],admin:'Anne - Lab',remarks:''})),
-medCats:['Painkillers','Antibiotics','Anti-Malaria','Cough & Cold','Stomach'],medicines:meds25(),
-branches:[{name:'Branch 1 - Nkubu',loc:'Nkubu',phone:'',manager:'Branch Manager - Nkubu',paybill:'400200',till:'456789',medicines:[]},{name:'Branch 2 - Maua',loc:'Maua',phone:'',manager:'Branch Manager - Maua',paybill:'400200',till:'456789',medicines:[]},{name:'Branch 3 - Timau',loc:'Timau',phone:'',manager:'Branch Manager - Timau',paybill:'400200',till:'456789',medicines:[]}],
-appointments:[{patient:'Mary Wanjiru',phone:'',followPhone:'',followName:'',doctor:'Dr. Sarah Njeri',service:'General Consultation',date:dStr(1),time:'09:00',notes:'',status:'Waiting',upcomingDate:dStr(14),upcomingTime:'09:00'}],
-visits:[{patient:'Mary Wanjiru',doctor:'Dr. Sarah Njeri',diagnosis:'Pregnancy - Normal',rx:'Folic Acid + Iron',vitals:'Temp 36.6 BP 110/70',total:800,date:dStr(-2)}],
-payments:[{patient:'Mary Wanjiru',amount:800,for:'Consultation',method:'Cash',ref:'',date:dStr(-1),branch:'master'},{patient:'Peter Kamau',amount:700,for:'Consultation',method:'M-Pesa',ref:'QK123456',date:dStr(-1),branch:'master'},{patient:'Mary Wanjiru',amount:500,for:'Lab',method:'Till',ref:'TILL123',date:today(),branch:'master'}],
-debts:[{patient:'Peter Kamau',phone:'',total:1500,paid:500,remaining:1000,for:'Consultation + Medicine',date:dStr(-3),sentStages:[]},{patient:'Mary Wanjiru',phone:'',total:800,paid:800,remaining:0,for:'Consultation',date:dStr(-5),sentStages:[]}],
-dispensed:[{name:'Paracetamol 500mg',patient:'Mary Wanjiru',price:50,qty:2,total:100,date:today(),branch:'master'}],
+medCats:['Painkillers','Antibiotics','Anti-Malaria','Cough & Cold','Stomach'],medicines:meds25(),branches:defaultBranches(),
+appointments:[{patient:'Mary Wanjiru',phone:'',followPhone:'',followName:'',doctor:'Dr. Sarah Njeri',service:'General Consultation',serviceType:'Appointment',date:dStr(1),time:'09:00',notes:'',status:'Waiting',upcomingDate:dStr(14),upcomingTime:'09:00'}],
+visits:[{patient:'Mary Wanjiru',phone:'',doctor:'Dr. Sarah Njeri',diagnosis:'Pregnancy - Normal',rx:'Folic Acid + Iron',vitals:'Temp 36.6 BP 110/70',total:800,date:today()}],
+payments:[{patient:'Mary Wanjiru',amount:800,for:'Consultation',method:'Cash',ref:'',date:today(),branch:'master',items:[{name:'Paracetamol 500mg',price:50,qty:2,total:100}],servedBy:'Grace Njeri',servedPhone:'',nextAppointment:dStr(14)}],
+debts:[{patient:'Peter Kamau',phone:'',total:1500,paid:500,remaining:1000,for:'Consultation + Medicine',date:dStr(-3)}],
+dispensed:[{name:'Paracetamol 500mg',patient:'Mary Wanjiru',price:50,qty:2,total:100,date:today(),branch:'master',servedBy:'Grace Njeri',servedPhone:''}],
 labResults:[{patient:'Peter Kamau',test:'Blood Sugar Test',result:12.4,unit:'mmol/L',status:'HIGH',date:dStr(-1)}],
 referrals:[{patient:'Peter Kamau',phone:'',hospital:'Meru County Referral Hospital',doctor:'Dr. James Mwangi',urgency:'Normal',reason:'Diabetes review',date:today()}],
-shaClaims:[{patient:'Mary Wanjiru',member:'SHA-12345678',claimNo:'SHA-CLAIM-001',amount:800,status:'Pending - Manual',date:today()}],
+shaClaims:[{patient:'Mary Wanjiru',member:'SHA-12345678',claimNo:'SHA-CLAIM-001',amount:800,status:'Pending',date:today()}],
 expenses:[{name:'Shop Rent',amount:12000,date:dStr(-1)},{name:'Electricity',amount:2500,date:today()}],
 ops:[{name:'Grace Njeri',phone:'0722222222',id:'22222222',branch:'0',role:'staff'},{name:'James Mwangi',phone:'0710000001',id:'11111111',branch:'master',role:'staff'}],
 ambulance:{hospital:'Meru County Referral Hospital',emergency:'0712345678',number:'KDL 123A',driver:'John Mwenda',location:'Meru Town',status:'Available'},
-whatsappQueue:[],currentUser:null,lastBackup:'',lastReceipt:'',lastNote:'',lastReferral:''}}
-try{DB=JSON.parse(localStorage.getItem('clinicDB_ALL_DATA_V2'))}catch(e){}
+whatsappQueue:[],currentUser:null,lastBackup:'',lastReceipt:'',lastReceiptData:null,lastNote:'',lastReferral:''}}
+try{DB=JSON.parse(localStorage.getItem('clinicDB_OFFLINE_V4'))}catch(e){}
 if(!DB||!DB.admin)DB=buildDB();
-(function(){let f=buildDB();DB.admin={...f.admin,...DB.admin};if(!DB.admin.language)DB.admin.language='en';
-['patients','doctors','services','medicines','branches','appointments','visits','payments','debts','dispensed','labResults','referrals','shaClaims','expenses','ops','whatsappQueue','medCats'].forEach(k=>{if(!Array.isArray(DB[k])||!DB[k].length)DB[k]=f[k]});
-DB.branches.forEach(b=>{if(!Array.isArray(b.medicines))b.medicines=[]});
-if(!DB.staffPermissions)DB.staffPermissions={canEditPriceStock:false};
-if(!DB.ambulance)DB.ambulance=f.ambulance;if(!DB.selectedBranch)DB.selectedBranch='master';save()})();
-const PAGES=[['home','Home'],['patients','Patients'],['appoint','Appointments'],['consult','Consultation'],['pharmacy','Pharmacy'],['followup','Follow-up'],['services','Services & Lab'],['payments','Payments + SHA Manual'],['debt','Debt Management'],['referral','Referral & Ambulance'],['doctors','Doctors'],['reports','Reports'],['admin','Admin']];
-$('nav').innerHTML=PAGES.map(p=>`<button data-nav="${p[0]}" onclick="show('${p[0]}')">${p[1]}</button>`).join('');
+(function(){let f=buildDB();DB.admin={...f.admin,...DB.admin};DB.admin.language='en';
+['patients','doctors','services','medicines','appointments','visits','payments','debts','dispensed','labResults','referrals','shaClaims','expenses','ops','whatsappQueue','medCats'].forEach(k=>{if(!Array.isArray(DB[k])||!DB[k].length)DB[k]=f[k]});
+if(!Array.isArray(DB.branches))DB.branches=[];
+defaultBranches().forEach((def,i)=>{
+  let existing=DB.branches.find(b=>(b.name||'').toLowerCase().includes(def.loc.toLowerCase())||(b.loc||'').toLowerCase()===def.loc.toLowerCase());
+  if(existing){existing.name=existing.name||def.name;existing.loc=existing.loc||def.loc;existing.manager=existing.manager||def.manager;existing.paybill=existing.paybill||def.paybill;existing.till=existing.till||def.till;if(!Array.isArray(existing.medicines))existing.medicines=[]}
+  else DB.branches.splice(i,0,def);
+});
+if(!DB.staffPermissions)DB.staffPermissions={canEditPriceStock:false};if(!DB.ambulance)DB.ambulance=f.ambulance;if(!DB.selectedBranch)DB.selectedBranch='master';save()})();
+const PAGES=[['home','Home'],['patients','Patients'],['appoint','Appointments'],['consult','Consultation'],['pharmacy','Pharmacy'],['followup','Follow-up'],['services','Services & Lab'],['payments','Payments + SHA'],['debt','Debt Management'],['referral','Referral & Ambulance'],['doctors','Doctors'],['reports','Reports'],['admin','Admin']];
+function renderNav(){$('nav').innerHTML=PAGES.map(p=>`<button data-nav="${p[0]}" onclick="show('${p[0]}')">${p[1]}</button>`).join('')}
 $('pages').innerHTML=PAGES.map(p=>`<div id="p-${p[0]}" class="hidden"></div>`).join('');
+function logoHTML(cls){return DB.admin.logo?`<img src="${DB.admin.logo}" class="${cls}" alt="Clinic Logo">`:''}
+function applyLogo(){$('loginLogo').innerHTML=DB.admin.logo?`<img src="${DB.admin.logo}">`:'🏥';$('loginLogo2').innerHTML=DB.admin.logo?`<img src="${DB.admin.logo}">`:'🔐';$('topLogoWrap').innerHTML=logoHTML('topLogo')}
+function uploadLogo(e){let file=e.target.files[0];if(!file)return;let r=new FileReader();
+r.onload=()=>{let img=new Image();img.onload=()=>{let c=document.createElement('canvas'),max=400,scale=Math.min(1,max/Math.max(img.width,img.height));
+c.width=img.width*scale;c.height=img.height*scale;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+DB.admin.logo=c.toDataURL('image/png');save();renderAll();alert('Clinic logo uploaded successfully.')};img.src=r.result};r.readAsDataURL(file)}
+function removeLogo(){if(confirm('Remove clinic logo?')){DB.admin.logo='';save();renderAll()}}
+function toggleEye(id,btn){let i=$(id);i.type=i.type==='password'?'text':'password';btn.innerText=i.type==='password'?'👁️':'🙈';i.focus()}
 function openLogin(m){loginMode=m;$('loginSelect').classList.add('hidden');$('loginForm').classList.remove('hidden');$('loginTitle').innerText=m==='admin'?'ADMIN PANEL':'CLINICIAN / PHARMACY';$('loginUser').value='';$('loginPass').value=''}
 function backToSelect(){$('loginForm').classList.add('hidden');$('loginSelect').classList.remove('hidden')}
+function servedByInfo(){let u=DB.currentUser||{name:'Admin'},staff=DB.ops.find(o=>o.name===u.name);
+return{name:u.name.replace('Admin - Viewing as Clinician / Pharmacist','Admin'),phone:staff?staff.phone:(u.role==='admin'?DB.admin.phone:'')}}
 function doLogin(){let u=$('loginUser').value.trim(),p=$('loginPass').value.trim();
-if(loginMode==='admin'){if(u!==DB.admin.id||p!==DB.admin.pass)return alert('Invalid username or password');DB.currentUser={name:'Admin',role:'admin'}}
-else{let s=DB.ops.find(o=>o.id===u&&o.phone===p);if(!s)return alert('Invalid username or password');DB.currentUser={name:s.name,role:'staff',branch:s.branch};if(s.branch!=='master')DB.selectedBranch=s.branch}
-save();$('loginForm').classList.add('hidden');$('app').classList.remove('hidden');$('userLabel').innerText=DB.currentUser.name;$('todayLabel').innerText='Today: '+today()+' • '+DB.admin.loc;show('home');autoBackup()}
+if(loginMode==='admin'){if(u!==DB.admin.id||p!==DB.admin.pass)return alert('Invalid username or password');DB.currentUser={name:'Admin',role:'admin'};adminSession=true}
+else{let s=DB.ops.find(o=>o.id===u&&o.phone===p);if(!s)return alert('Invalid username or password');DB.currentUser={name:s.name,role:'staff',branch:s.branch};adminSession=false;if(s.branch!=='master')DB.selectedBranch=s.branch}
+save();$('loginForm').classList.add('hidden');$('app').classList.remove('hidden');$('todayLabel').innerText='Date: '+today()+' • '+DB.admin.loc;show('home')}
 function isAdmin(){return DB.currentUser&&DB.currentUser.role==='admin'}function canEdit(){return isAdmin()||DB.staffPermissions.canEditPriceStock}
-function show(id){PAGES.forEach(p=>$('p-'+p[0]).classList.toggle('hidden',p[0]!==id));document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===id));renderAll()}
-function wa(phone,text){if(!phone)return alert('Enter recipient phone number');if(!confirm('Send WhatsApp to '+phone+'?\n\n'+text))return;let c=cp(phone);
-if(!navigator.onLine){DB.whatsappQueue.push({phone:c,text,date:today()});save();renderAll();return alert('Offline - message queued')}
-window.open('https://wa.me/'+c+'?text='+encodeURIComponent(text),'_blank')}
-function sendSMS(phone,text){if(!phone)return alert('Enter recipient phone number');if(!confirm('Send SMS to '+phone+'?\n\n'+text))return;window.location.href='sms:+'+cp(phone)+'?&body='+encodeURIComponent(text)}
-function sendQueued(){if(!navigator.onLine)return alert('Still offline');let q=DB.whatsappQueue.shift();if(!q)return alert('Queue empty');save();wa(q.phone,q.text)}
-function autoBackup(){if(DB.lastBackup!==today()){DB.lastBackup=today();save();setTimeout(exportBackup,1500)}}
-function exportBackup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(DB,null,2)],{type:'application/json'}));a.download='CLINIC_BACKUP_'+today()+'.json';a.click()}
-function importBackup(e){let r=new FileReader();r.onload=()=>{DB=JSON.parse(r.result);save();location.reload()};r.readAsText(e.target.files[0])}
-function downloadCSV(name,rows){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(r=>r.join(',')).join('\n')],{type:'text/csv'}));a.download=name;a.click()}
+function toggleViewAs(){if(!adminSession)return alert('Only Admin can switch view.');
+DB.currentUser=DB.currentUser.role==='admin'?{name:'Admin - Viewing as Clinician / Pharmacist',role:'staff',branch:DB.selectedBranch}:{name:'Admin',role:'admin'};save();show('home')}
+function updateViewButton(){let b=$('viewToggleBtn');if(!b)return;b.style.display=adminSession?'block':'none';
+b.innerText=DB.currentUser&&DB.currentUser.role==='admin'?'View as Clinician / Pharmacist':'Back to Admin Panel';
+if(DB.currentUser)$('userLabel').innerText=DB.currentUser.name}
+function show(id){PAGES.forEach(p=>$('p-'+p[0]).classList.toggle('hidden',p[0]!==id));renderAll();
+document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===id))}
+function wa(phone,text){if(!phone)return alert('Enter recipient phone number.');if(!confirm('Send WhatsApp to '+phone+'?\n\n'+text))return;
+if(!navigator.onLine){DB.whatsappQueue.push({phone:cp(phone),text,date:today()});save();renderAll();return alert('Offline. WhatsApp message queued.')}
+window.open('https://wa.me/'+cp(phone)+'?text='+encodeURIComponent(text),'_blank')}
+function sendSMS(phone,text){if(!phone)return alert('Enter recipient phone number.');if(!confirm('Send SMS to '+phone+'?\n\n'+text))return;window.location.href='sms:+'+cp(phone)+'?&body='+encodeURIComponent(text)}
+function sendQueued(){if(!navigator.onLine)return alert('Still offline.');let q=DB.whatsappQueue.shift();if(!q)return alert('Queue empty.');save();wa(q.phone,q.text)}
+function backupText(){return JSON.stringify(DB,null,2)}
+function exportBackup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([backupText()],{type:'application/json'}));a.download='CLINIC_BACKUP_'+today()+'.json';a.click();DB.lastBackup=today();save()}
+function importBackup(e){let file=e.target.files[0];if(!file)return;let r=new FileReader();
+r.onload=()=>{try{DB=JSON.parse(r.result);save();alert('Backup restored successfully.');location.reload()}catch(err){alert('Invalid backup file.')}};r.readAsText(file)}
+function selectedRadio(name){let el=document.querySelector('input[name="'+name+'"]:checked');return el?el.value:'download'}
+async function runBackup(){let dest=selectedRadio('backupDest');
+DB.admin.backupEmail=$('backupEmailInput')?.value||DB.admin.backupEmail||'';
+DB.admin.backupWhatsApp=$('backupWhatsAppInput')?.value||DB.admin.backupWhatsApp||'';save();
+if(dest==='download')exportBackup();
+if(dest==='whatsapp'){let file=new File([backupText()],'CLINIC_BACKUP_'+today()+'.json',{type:'application/json'});
+if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({title:'Clinic Backup',text:'Clinic backup '+today(),files:[file]});
+else{exportBackup();alert('Backup downloaded. WhatsApp will open. Please attach the backup file.');
+window.open(DB.admin.backupWhatsApp?'https://wa.me/'+cp(DB.admin.backupWhatsApp)+'?text='+encodeURIComponent('Clinic backup '+today()):'https://web.whatsapp.com','_blank')}}
+if(dest==='email')emailBackup();if(dest==='drive')driveBackup();if(dest==='sheets')sheetsBackup()}
+function runRestore(){let source=selectedRadio('restoreSource');
+if(source==='download'){alert('Select the backup file from Downloads or Device Storage.');$('importFile').click()}
+if(source==='whatsapp'){alert('Open WhatsApp and download the backup file attachment, then select it here.');
+setTimeout(()=>{if(confirm('Have you downloaded the WhatsApp backup file? Select it now.'))$('importFile').click()},500)}
+if(source==='email'){alert('Open your email and download the backup attachment, then select it here.');
+setTimeout(()=>{if(confirm('Have you downloaded the email attachment? Select it now.'))$('importFile').click()},500)}
+if(source==='drive'){alert('Google Drive will open. Download the backup file, then select it here.');
+window.open('https://drive.google.com/drive/my-drive','_blank');
+setTimeout(()=>{if(confirm('Have you downloaded the Google Drive backup file? Select it now.'))$('importFile').click()},800)}
+if(source==='sheets'){alert('Google Sheets contains exported records for viewing and reporting. Full system restore requires the JSON backup file.');
+window.open('https://docs.google.com/spreadsheets','_blank')}
+if(source==='paste')importPaste()}
+function importPaste(){let text=prompt('Paste backup text here:');if(!text)return;
+try{DB=JSON.parse(text);save();alert('Backup restored successfully.');location.reload()}catch(e){alert('Invalid backup text.')}}
+function emailBackup(){exportBackup();let email=DB.admin.backupEmail||prompt('Enter backup email address')||'';
+window.location.href='mailto:'+encodeURIComponent(email)+'?subject='+encodeURIComponent('Clinic Backup '+today())+'&body='+encodeURIComponent('Please attach CLINIC_BACKUP_'+today()+'.json before sending.')}
+function driveBackup(){exportBackup();alert('Backup downloaded. Upload it to Google Drive.');window.open('https://drive.google.com/drive/my-drive','_blank')}
+function sheetsBackup(){let rows=[['Type','Name','Details','Amount / Stock','Date'],
+...DB.patients.map(p=>['Patient',p.name,p.phone||'',p.serviceType||'',p.date||'']),
+...DB.payments.map(p=>['Payment',p.patient,p.method,p.amount,p.date]),
+...DB.expenses.map(e=>['Expense',e.name,'',e.amount,e.date]),
+...DB.medicines.map(m=>['Medicine',m.n,m.cat,m.stock,m.expiry||'']),
+...DB.shaClaims.map(s=>['SHA',s.patient,s.member,s.amount,s.date])];
+downloadCSV('CLINIC_GOOGLE_SHEETS_'+today()+'.csv',rows);window.open('https://docs.google.com/spreadsheets','_blank')}
+async function copyBackup(){try{await navigator.clipboard.writeText(backupText());alert('Backup copied.')}catch(e){prompt('Copy backup:',backupText())}}
+function downloadCSV(name,rows){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\n')],{type:'text/csv'}));a.download=name;a.click()}
 const patOpts=()=>DB.patients.map((p,i)=>`<option value="${i}">${p.name} - ${p.phone||'No phone'}</option>`).join('');
 const docOpts=()=>DB.doctors.map(d=>`<option>${d.name}</option>`).join('');
 function getMeds(){return DB.selectedBranch==='master'?DB.medicines:(DB.branches[+DB.selectedBranch]?.medicines||[])}
 function branchSales(k){return DB.payments.filter(p=>(p.branch||'master')===String(k)).reduce((s,p)=>s+p.amount,0)}
-function medStats(meds){return{types:meds.length,units:meds.reduce((s,m)=>s+m.stock,0),buy:meds.reduce((s,m)=>s+(m.cost||0)*m.stock,0),sell:meds.reduce((s,m)=>s+m.price*m.stock,0)}}
-async function connectBluetoothPrinter(){try{if(!navigator.bluetooth)return alert('Bluetooth not supported. Use Chrome on Android or Windows.');
+function medStats(meds){meds=meds||[];return{types:meds.length,units:meds.reduce((s,m)=>s+m.stock,0),buy:meds.reduce((s,m)=>s+(m.cost||0)*m.stock,0),sell:meds.reduce((s,m)=>s+m.price*m.stock,0)}}
+async function connectBluetoothPrinter(){try{if(!navigator.bluetooth)return alert('Bluetooth is not supported. Please use Chrome.');
 btDevice=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:['000018f0-0000-1000-8000-00805f9b34fb','0000ffe0-0000-1000-8000-00805f9b34fb']});
 let server=await btDevice.gatt.connect(),services=await server.getPrimaryServices();
 for(let s of services){let chars=await s.getCharacteristics();for(let c of chars)if(c.properties.write||c.properties.writeWithoutResponse)btChar=c}
-if(!btChar)return alert('Printer connected but no writable characteristic found');
-alert('Bluetooth printer connected: '+(btDevice.name||'Printer'))}catch(e){alert('Bluetooth failed: '+e.message)}}
+alert('Bluetooth printer connected.')}catch(e){alert('Bluetooth failed: '+e.message)}}
 async function printBluetooth(text){if(!btChar){await connectBluetoothPrinter();if(!btChar)return}
-let data=new TextEncoder().encode(text+'\n\n\n');for(let i=0;i<data.length;i+=100)await btChar.writeValue(data.slice(i,i+100));alert('Sent to Bluetooth printer')}
-function receiptText(){return DB.admin.clinic+'\n'+DB.admin.loc+' '+DB.admin.phone+'\n----------------\n'+(DB.lastReceiptText||'Receipt')+'\n----------------\nThank you'}
-function renderAll(){document.documentElement.lang=DB.admin.language||'en';document.documentElement.style.setProperty('--main',DB.admin.theme||'#0E7490');$('topClinicName').innerText=DB.admin.clinic;$('loginClinicName').innerText=DB.admin.clinic;
-[renderHome,renderPatients,renderAppoint,renderConsult,renderPharmacy,renderFollowup,renderServices,renderPayments,renderDebt,renderReferral,renderDoctors,renderReports,renderAdmin].forEach(fn=>{try{fn()}catch(e){console.error(fn.name,e)}})}
-function renderHome(){$('p-home').innerHTML=`<div class="card"><h3>Quick Actions</h3><div class="row"><button class="btn" onclick="show('patients')">New Patient</button><button class="btn btnG" onclick="show('appoint')">Book Appointment</button></div>
+let data=new TextEncoder().encode(text+'\n\n\n');for(let i=0;i<data.length;i+=100)await btChar.writeValue(data.slice(i,i+100));alert('Sent to printer.')}
+function buildReceiptData(p){let items=p.items&&p.items.length?p.items:DB.dispensed.filter(d=>d.patient===p.patient&&d.date===p.date);
+let next=p.nextAppointment||'';if(!next){let a=DB.appointments.filter(x=>x.patient===p.patient&&(x.upcomingDate>=today()||x.date>=today()))[0];if(a)next=(a.upcomingDate||a.date)+' '+(a.upcomingTime||a.time||'')}
+let served=p.servedBy?{name:p.servedBy,phone:p.servedPhone||''}:servedByInfo();
+return{patient:p.patient,amount:p.amount,for:p.for||'Clinic Services',method:p.method,ref:p.ref||'',date:p.date||today(),items,nextAppointment:next,servedBy:served.name,servedPhone:served.phone}}
+function receiptHTML(r){let drugsTotal=r.items.reduce((s,i)=>s+i.total,0);
+return `<div style="max-width:420px;margin:auto;font-family:Arial;padding:20px">${logoHTML('receiptLogo')}
+<h2 style="text-align:center;margin:4px">${DB.admin.clinic}</h2>
+<p style="text-align:center">${DB.admin.loc} | ${DB.admin.phone}<br>Paybill: ${DB.admin.paybill} | Account: ${DB.admin.payAcc||''} | Till: ${DB.admin.till}</p>
+<hr><h3 style="text-align:center">OFFICIAL RECEIPT</h3>
+<p><b>Date:</b> ${r.date}<br><b>Patient:</b> ${r.patient}<br><b>Service:</b> ${r.for}<br><b>Payment Method:</b> ${r.method}${r.ref?'<br><b>Reference:</b> '+r.ref:''}</p>
+<h4>Drugs Bought</h4>
+${r.items.length?`<table style="width:100%"><tr><th>Drug</th><th>Qty</th><th>Price</th><th>Total</th></tr>
+${r.items.map(i=>`<tr><td>${i.name}</td><td>${i.qty}</td><td>${money(i.price)}</td><td>${money(i.total)}</td></tr>`).join('')}
+<tr><td colspan="3"><b>Drugs Total</b></td><td><b>${money(drugsTotal)}</b></td></tr></table>`:'<p>No drugs dispensed.</p>'}
+<h3 style="text-align:right">TOTAL PAID: ${money(r.amount)}</h3>
+<p><b>Served by:</b> ${r.servedBy}${r.servedPhone?'<br><b>Phone:</b> '+r.servedPhone:''}</p>
+${r.nextAppointment?`<p><b>Next Appointment:</b> ${r.nextAppointment}</p>`:''}
+<hr><p style="text-align:center"><b>${DB.admin.clinic} thanks you for trusting our services.</b></p></div>`}
+function receiptText(){let r=DB.lastReceiptData;if(!r)return DB.admin.clinic+'\nReceipt';
+let lines=[DB.admin.clinic,DB.admin.loc+' | '+DB.admin.phone,'OFFICIAL RECEIPT','Date: '+r.date,'Patient: '+r.patient,'Service: '+r.for,'Payment: '+r.method,'','Drugs Bought:'];
+r.items.length?r.items.forEach(i=>lines.push(i.name+' x'+i.qty+' @ '+money(i.price)+' = '+money(i.total))):lines.push('No drugs dispensed.');
+lines.push('Drugs Total: '+money(r.items.reduce((s,i)=>s+i.total,0)),'TOTAL PAID: '+money(r.amount),'','Served by: '+r.servedBy);
+if(r.servedPhone)lines.push('Phone: '+r.servedPhone);
+if(r.nextAppointment)lines.push('Next Appointment: '+r.nextAppointment);
+lines.push('',DB.admin.clinic+' thanks you for trusting our services.');return lines.join('\n')}
+function printReceiptPDF(){if(!DB.lastReceiptData)return alert('Please select a receipt first.');
+let w=window.open('','_blank');w.document.write(`<html><head><title>Receipt</title></head><body onload="window.print()">${receiptHTML(DB.lastReceiptData)}</body></html>`);w.document.close()}
+function printDocumentPDF(title,bodyText){let w=window.open('','_blank');
+w.document.write(`<html><head><title>${title}</title></head><body onload="window.print()"><div style="max-width:650px;margin:auto;font-family:Arial;padding:24px">${logoHTML('receiptLogo')}
+<h2 style="text-align:center">${DB.admin.clinic}</h2><p style="text-align:center">${DB.admin.loc} | ${DB.admin.phone}</p>
+<p><b>Date:</b> ${today()}</p><hr><pre style="white-space:pre-wrap;font-family:Arial">${bodyText}</pre>
+<hr><p style="text-align:center"><b>${DB.admin.clinic} thanks you for trusting our services.</b></p></div></body></html>`);w.document.close()}
+function renderAll(){document.documentElement.lang='en';document.documentElement.style.setProperty('--main',DB.admin.theme||'#0E7490');
+$('topClinicName').innerText=DB.admin.clinic;$('loginClinicName').innerText=DB.admin.clinic;renderNav();applyLogo();
+$('offlineBar').innerText=navigator.onLine?'ONLINE - Offline-first system. Data is saved on this device.':'OFFLINE - System is fully operational. WhatsApp messages will be queued.';
+[renderHome,renderPatients,renderAppoint,renderConsult,renderPharmacy,renderFollowup,renderServices,renderPayments,renderDebt,renderReferral,renderDoctors,renderReports,renderAdmin].forEach(fn=>{try{fn()}catch(e){console.error(fn.name,e)}});updateViewButton()}
+function renderHome(){$('p-home').innerHTML=`<div class="card"><h3>Home</h3><div class="row"><button class="btn" onclick="show('patients')">New Patient</button><button class="btn btnG" onclick="show('appoint')">Book Appointment</button></div>
 <div class="row"><button class="btn btn2" onclick="show('consult')">Start Consultation</button><button class="btn" onclick="show('pharmacy')">Dispense Medicine</button></div>
-<div class="row"><button class="btn btnG" onclick="show('debt')">Debt Management</button><button class="btn" onclick="show('services')">Lab Result</button></div></div>
+<div class="row"><button class="btn btnG" onclick="show('followup')">Thank You Message</button><button class="btn" onclick="show('services')">Lab Result</button></div></div>
 <div class="card"><h3>Today Appointments</h3>${DB.appointments.filter(a=>a.date===today()).map(a=>`<div class="item"><b>${a.patient}</b><span>${a.time} ${a.doctor}</span></div>`).join('')||'<p>None</p>'}</div>
+<div class="card"><h3>Upcoming Appointments</h3>${DB.appointments.filter(a=>a.date>today()||(a.upcomingDate&&a.upcomingDate>=today())).map(a=>`<div class="item"><b>${a.patient}</b><span>${a.upcomingDate||a.date} ${a.upcomingTime||a.time}</span></div>`).join('')||'<p>None</p>'}</div>
 <div class="card"><h3>Recent Visits</h3>${DB.visits.slice(-5).reverse().map(v=>`<div class="item"><b>${v.patient}</b><span>${v.diagnosis||''} ${money(v.total)}</span></div>`).join('')||'<p>No visits</p>'}</div>
-${isAdmin()?`<div class="card"><h3>Branches Overview - Admin Only</h3><div class="item"><b>Master</b><span>Stock ${money(medStats(DB.medicines).buy)} Sales ${money(branchSales('master'))}</span></div>${DB.branches.map((b,i)=>`<div class="item"><b>${b.name}</b><span>Stock ${money(medStats(b.medicines).buy)} Sales ${money(branchSales(i))}</span></div>`).join('')}</div>`:''}
+${isAdmin()?`<div class="card"><h3>Branches Overview - Admin Only</h3>
+<button class="btn btn2" onclick="restoreDefaultBranches()">Restore Default Branches - Nkubu, Maua, Timau</button>
+<div class="item" style="display:block"><b>MASTER - ${DB.admin.clinic}</b><br><small>
+Location: ${DB.admin.loc} | Phone: ${DB.admin.phone}<br>
+Paybill: ${DB.admin.paybill} | Account: ${DB.admin.payAcc||''} | Till: ${DB.admin.till}<br>
+Medicine Types: ${DB.medicines.length} | Total Items: ${medStats(DB.medicines).units} |
+Stock Buying Value: ${money(medStats(DB.medicines).buy)} |
+Stock Sale Value: ${money(medStats(DB.medicines).sell)} |
+Sales: ${money(branchSales('master'))}</small></div>
+${DB.branches.map((b,i)=>`<div class="item" style="display:block"><b>${b.name}</b><br><small>
+Location: ${b.loc||'-'} | Phone: ${b.phone||'Not set'}<br>
+Manager: ${b.manager||'Not set'}<br>
+Paybill: ${b.paybill||'Not set'} | Till: ${b.till||'Not set'}<br>
+Medicine Types: ${(b.medicines||[]).length} | Total Items: ${medStats(b.medicines).units} |
+Stock Buying Value: ${money(medStats(b.medicines).buy)} |
+Stock Sale Value: ${money(medStats(b.medicines).sell)} |
+Sales: ${money(branchSales(i))}</small>
+<div class="row"><button class="btn" onclick="DB.selectedBranch='${i}';save();show('pharmacy')">View Branch Pharmacy</button>
+<button class="btn btnGray" onclick="show('admin')">Edit Branch Info</button></div></div>`).join('')}</div>`:''}
 <div class="card"><h3>Low Stock Alerts</h3>${DB.medicines.filter(m=>m.stock<=DB.admin.lowStock).map(m=>`<div class="item"><b>${m.n}</b><span>Stock ${m.stock}</span></div>`).join('')||'<p>No low stock</p>'}</div>
-<div class="card"><h3>Debts Due Today</h3>${DB.debts.filter(d=>d.remaining>0&&DB.admin.debtDays.includes(Math.floor((new Date(today())-new Date(d.date))/86400000))).map(d=>`<div class="item"><b>${d.patient}</b><span>${money(d.remaining)}</span></div>`).join('')||'<p>None</p>'}</div>
-<div class="card"><h3>SHA Claims Today - Manual</h3>${DB.shaClaims.filter(s=>s.date===today()).map(s=>`<div class="item"><b>${s.patient}</b><span>${money(s.amount)}</span></div>`).join('')||'<p>None</p>'}</div>`}
+<div class="card"><h3>Debts Due</h3>${DB.debts.filter(d=>d.remaining>0).map(d=>`<div class="item"><b>${d.patient}</b><span>${money(d.remaining)}</span></div>`).join('')||'<p>None</p>'}</div>
+<div class="card"><h3>SHA Claims Today</h3>${DB.shaClaims.filter(s=>s.date===today()).map(s=>`<div class="item"><b>${s.patient}</b><span>${money(s.amount)}</span></div>`).join('')||'<p>None</p>'}</div>`}
 function renderPatients(){$('p-patients').innerHTML=`<div class="card"><h3>Register / Edit Patient</h3>
-<input id="ptName" placeholder="Full Name *"><div class="row"><input id="ptPhone" placeholder="Phone"><input id="ptAge" type="number" placeholder="Age"></div>
-<div class="row"><select id="ptGender"><option>Male</option><option>Female</option><option>Other</option></select><input id="ptID" placeholder="ID"></div>
-<input id="ptArea" placeholder="Area / Village"><input id="ptKin" placeholder="Next of Kin + Phone">
-<select id="ptBlood"><option value="">Blood Group</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select>
-<input id="ptAllergy" placeholder="Allergies"><input id="ptSha" placeholder="SHA Member No"><textarea id="ptHistory" placeholder="Medical History"></textarea>
-<input id="ptDate" type="date" value="${today()}"><button class="btn" onclick="savePatient()">SAVE PATIENT</button></div>
-<div class="card"><h3>All Patients</h3><input placeholder="Search..." oninput="renderPatientList(this.value)"><div id="ptList"></div></div>`;renderPatientList('')}
-function renderPatientList(q){$('ptList').innerHTML=DB.patients.map((p,i)=>({p,i})).filter(x=>x.p.name.toLowerCase().includes(q.toLowerCase())).map(x=>`<div class="item"><div><b>${x.p.name}</b><br><small>${x.p.phone||'No phone'} ${x.p.blood||''} Allergy: ${x.p.allergy||'None'} SHA: ${x.p.sha||'-'}</small></div><div><button onclick="editPatient(${x.i})">Edit</button> <button onclick="if(confirm('Delete?')){DB.patients.splice(${x.i},1);save();renderAll()}">Delete</button></div></div>`).join('')}
+<label>Full Name *</label><input id="ptName" placeholder="Full Name">
+<div class="row"><div><label>Phone Number</label><input id="ptPhone" placeholder="Phone"></div><div><label>Age</label><input id="ptAge" type="number" placeholder="Age"></div></div>
+<div class="row"><div><label>Gender</label><select id="ptGender"><option>Male</option><option>Female</option><option>Other</option></select></div><div><label>ID Number</label><input id="ptID" placeholder="ID"></div></div>
+<label>Area / Village</label><input id="ptArea" placeholder="Area / Village">
+<label>Next of Kin</label><input id="ptKin" placeholder="Next of Kin + Phone">
+<label>Blood Group (optional)</label><select id="ptBlood"><option value="">Select Blood Group</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select>
+<label>What service does the patient need? (optional)</label><select id="ptServiceType"><option value="">Select service (optional)</option><option>Appointment</option><option>Consultation</option><option>Lab Services</option></select>
+<label>Important Information (optional)</label><textarea id="ptAllergy" placeholder="Allergies, chronic illness, current medication, pregnancy, disability, special needs, or other important notes."></textarea>
+<label>SHA Member Number (optional)</label><input id="ptSha" placeholder="SHA Member No">
+<label>Medical History (optional)</label><textarea id="ptHistory" placeholder="Medical History"></textarea>
+<label>Registration Date</label><input id="ptDate" type="date" value="${today()}"><button class="btn" onclick="savePatient()">SAVE PATIENT</button></div>
+<div class="card"><h3>All Patients</h3><label>Search Patient</label><input placeholder="Search..." oninput="renderPatientList(this.value)"><div id="ptList"></div></div>`;renderPatientList('')}
+function renderPatientList(q){$('ptList').innerHTML=DB.patients.map((p,i)=>({p,i})).filter(x=>x.p.name.toLowerCase().includes(q.toLowerCase()))
+.map(x=>`<div class="item"><div><b>${x.p.name}</b> ${x.p.serviceType||''}<br><small>${x.p.phone||'No phone'} ${x.p.blood||''} SHA: ${x.p.sha||'-'}<br>Important: ${x.p.allergy||'None'}</small></div>
+<div><button onclick="editPatient(${x.i})">Edit</button> <button onclick="goService(${x.i})">Open Service</button> <button onclick="if(confirm('Delete?')){DB.patients.splice(${x.i},1);save();renderAll()}">Delete</button></div></div>`).join('')}
+function goService(i){let s=DB.patients[i].serviceType;show(s==='Appointment'?'appoint':s==='Lab Services'?'services':'consult')}
 function savePatient(){if(!$('ptName').value)return alert('Name required');
-let o={name:$('ptName').value,phone:$('ptPhone').value,age:$('ptAge').value,gender:$('ptGender').value,id:$('ptID').value,area:$('ptArea').value,kin:$('ptKin').value,blood:$('ptBlood').value,allergy:$('ptAllergy').value,sha:$('ptSha').value,history:$('ptHistory').value,date:$('ptDate').value};
-if(editPt>=0){DB.patients[editPt]=o;editPt=-1}else DB.patients.push(o);save();renderAll();alert('Patient saved')}
-function editPatient(i){let p=DB.patients[i];editPt=i;$('ptName').value=p.name;$('ptPhone').value=p.phone||'';$('ptAge').value=p.age||'';$('ptGender').value=p.gender||'Male';$('ptID').value=p.id||'';$('ptArea').value=p.area||'';$('ptKin').value=p.kin||'';$('ptBlood').value=p.blood||'';$('ptAllergy').value=p.allergy||'';$('ptSha').value=p.sha||'';$('ptHistory').value=p.history||'';window.scrollTo(0,0)}
-function renderAppoint(){let list=DB.appointments.filter(a=>filterApp==='all'||(filterApp==='today'&&a.date===today())||(filterApp==='upcoming'&&a.date>=today()));
+let o={name:$('ptName').value,phone:$('ptPhone').value,age:$('ptAge').value,gender:$('ptGender').value,id:$('ptID').value,area:$('ptArea').value,kin:$('ptKin').value,blood:$('ptBlood').value,serviceType:$('ptServiceType').value,allergy:$('ptAllergy').value,sha:$('ptSha').value,history:$('ptHistory').value,date:$('ptDate').value};
+if(editPt>=0){DB.patients[editPt]=o;editPt=-1}else DB.patients.push(o);save();renderAll();alert('Patient saved.')}
+function editPatient(i){let p=DB.patients[i];editPt=i;$('ptName').value=p.name;$('ptPhone').value=p.phone||'';$('ptAge').value=p.age||'';$('ptGender').value=p.gender||'Male';$('ptID').value=p.id||'';$('ptArea').value=p.area||'';$('ptKin').value=p.kin||'';$('ptBlood').value=p.blood||'';$('ptServiceType').value=p.serviceType||'';$('ptAllergy').value=p.allergy||'';$('ptSha').value=p.sha||'';$('ptHistory').value=p.history||'';window.scrollTo({top:0,behavior:'smooth'});alert('Editing patient: '+p.name)}
+function isUpcoming(a){return a.date>today()||(a.upcomingDate&&a.upcomingDate>=today())}
+function renderAppoint(){let list=DB.appointments.filter(a=>filterApp==='all'||(filterApp==='today'&&a.date===today())||(filterApp==='upcoming'&&isUpcoming(a)));
 $('p-appoint').innerHTML=`<div class="card"><h3>${editApp>=0?'Edit Appointment':'Book Appointment'}</h3>
-<select id="apPatient" onchange="apPatientChange()">${patOpts()}</select>
-<input id="apName" placeholder="Patient Name - editable"><input id="apPhone" placeholder="Patient Phone - editable">
-<select id="apDoctor">${docOpts()}</select><select id="apService">${DB.services.map(s=>`<option>${s.n}</option>`).join('')}</select>
-<div class="row"><input id="apDate" type="date" value="${today()}"><input id="apTime" type="time" value="09:00"></div><textarea id="apNotes" placeholder="Notes"></textarea>
-<label>Upcoming Appointment</label><div class="row"><input id="apUpDate" type="date"><input id="apUpTime" type="time" value="09:00"></div>
+<label>Select Patient</label><select id="apPatient" onchange="apPatientChange()">${patOpts()}</select>
+<label>Patient Name</label><input id="apName" placeholder="Patient Name">
+<label>Patient Phone Number</label><input id="apPhone" placeholder="Patient Phone">
+<label>Service Type (optional)</label><select id="apServiceType"><option value="">Select (optional)</option><option>Appointment</option><option>Consultation</option><option>Lab Services</option></select>
+<label>Doctor / Clinician</label><select id="apDoctor">${docOpts()}</select>
+<label>Service</label><select id="apService">${DB.services.map(s=>`<option>${s.n}</option>`).join('')}</select>
+<div class="row"><div><label>Appointment Date</label><input id="apDate" type="date" value="${today()}"></div><div><label>Appointment Time</label><input id="apTime" type="time" value="09:00"></div></div>
+<label>Notes</label><textarea id="apNotes" placeholder="Notes"></textarea>
+<label>Upcoming Appointment Date</label><div class="row"><input id="apUpDate" type="date"><input id="apUpTime" type="time" value="09:00"></div>
 <button class="btn btnG" onclick="saveAppointment()">${editApp>=0?'UPDATE APPOINTMENT':'BOOK APPOINTMENT'}</button>
 ${editApp>=0?`<button class="btn btnGray" onclick="editApp=-1;renderAll()">Cancel Edit</button>`:''}</div>
-<div class="card"><h3>All Appointments</h3><div class="row"><button class="btn" onclick="filterApp='all';renderAll()">All</button><button class="btn btn2" onclick="filterApp='today';renderAll()">Today</button><button class="btn" onclick="filterApp='upcoming';renderAll()">Upcoming</button></div>
-${list.map(a=>{let i=DB.appointments.indexOf(a);return `<div class="item"><div><b>${a.patient}</b><br><small>${a.phone||'No phone'} ${a.date} ${a.time} ${a.doctor} ${a.service}</small></div>
-<div><button onclick="editAppointment(${i})">Edit</button> <button onclick="nextNote(${i})">Note</button> <button onclick="if(confirm('Delete?')){DB.appointments.splice(${i},1);save();renderAll()}">Delete</button></div></div>`}).join('')||'<p>None</p>'}</div>
+<div class="card"><h3>Appointments (${list.length})</h3><div class="row">
+<button class="btn ${filterApp==='all'?'btnG':'btnGray'}" onclick="filterApp='all';renderAll()">All</button>
+<button class="btn ${filterApp==='today'?'btnG':'btnGray'}" onclick="filterApp='today';renderAll()">Today</button>
+<button class="btn ${filterApp==='upcoming'?'btnG':'btnGray'}" onclick="filterApp='upcoming';renderAll()">Upcoming</button></div>
+${list.map(a=>{let i=DB.appointments.indexOf(a);return `<div class="item"><div><b>${a.patient}</b> ${a.serviceType||''}<br><small>${a.phone||'No phone'}<br>Appointment: ${a.date} ${a.time}<br>Upcoming: ${a.upcomingDate||'-'} ${a.upcomingTime||''}<br>${a.doctor} - ${a.service}</small></div>
+<div><button onclick="editAppointment(${i})">Edit</button> <button onclick="nextNote(${i})">Note</button> <button onclick="if(confirm('Delete?')){DB.appointments.splice(${i},1);save();renderAll()}">Delete</button></div></div>`}).join('')||'<p>No appointments found.</p>'}</div>
 <div class="card ${DB.lastNote?'':'hidden'}"><h3>Next Appointment Note</h3><div>${DB.lastNote||''}</div>
-<input id="notePhone" placeholder="Recipient WhatsApp / SMS Number" value="${DB.lastNotePhone||''}">
-<div class="row"><button class="btn" onclick="window.print()">Print</button><button class="btn btnW" onclick="wa(document.getElementById('notePhone').value,DB.lastNoteText)">WhatsApp</button><button class="btn" onclick="sendSMS(document.getElementById('notePhone').value,DB.lastNoteText)">SMS</button></div>
+<label>Recipient Phone Number</label><input id="notePhone" placeholder="Recipient Number" value="${DB.lastNotePhone||''}">
+<div class="row"><button class="btn" onclick="printDocumentPDF('Appointment Note',DB.lastNoteText)">Print PDF</button><button class="btn btnW" onclick="wa(document.getElementById('notePhone').value,DB.lastNoteText)">WhatsApp</button><button class="btn" onclick="sendSMS(document.getElementById('notePhone').value,DB.lastNoteText)">SMS</button></div>
 <button class="btn btnG" onclick="printBluetooth(DB.lastNoteText)">Print via Bluetooth</button></div>`;
 if(editApp<0)apPatientChange()}
-function apPatientChange(){let p=DB.patients[$('apPatient')?.value];if(p&&$('apName')){$('apName').value=p.name;$('apPhone').value=p.phone||''}}
-function editAppointment(i){editApp=i;renderAll();let a=DB.appointments[i];
-$('apName').value=a.patient;$('apPhone').value=a.phone||'';$('apDoctor').value=a.doctor;$('apService').value=a.service;
-$('apDate').value=a.date;$('apTime').value=a.time;$('apNotes').value=a.notes||'';$('apUpDate').value=a.upcomingDate||'';$('apUpTime').value=a.upcomingTime||'09:00';window.scrollTo(0,0)}
-function saveAppointment(){let o={patient:$('apName').value.trim(),phone:$('apPhone').value.trim(),followPhone:editApp>=0?DB.appointments[editApp].followPhone||'':'',followName:editApp>=0?DB.appointments[editApp].followName||'':'',doctor:$('apDoctor').value,service:$('apService').value,date:$('apDate').value,time:$('apTime').value,notes:$('apNotes').value,upcomingDate:$('apUpDate').value,upcomingTime:$('apUpTime').value,status:'Waiting'};
+function apPatientChange(){let p=DB.patients[$('apPatient')?.value];if(p&&$('apName')){$('apName').value=p.name;$('apPhone').value=p.phone||'';$('apServiceType').value=p.serviceType||''}}
+function editAppointment(i){editApp=i;renderAll();let a=DB.appointments[i];$('apName').value=a.patient;$('apPhone').value=a.phone||'';$('apServiceType').value=a.serviceType||'';$('apDoctor').value=a.doctor;$('apService').value=a.service;$('apDate').value=a.date;$('apTime').value=a.time;$('apNotes').value=a.notes||'';$('apUpDate').value=a.upcomingDate||'';$('apUpTime').value=a.upcomingTime||'09:00';window.scrollTo({top:0,behavior:'smooth'});alert('Editing appointment: '+a.patient)}
+function saveAppointment(){let o={patient:$('apName').value.trim(),phone:$('apPhone').value.trim(),serviceType:$('apServiceType').value,doctor:$('apDoctor').value,service:$('apService').value,date:$('apDate').value,time:$('apTime').value,notes:$('apNotes').value,upcomingDate:$('apUpDate').value,upcomingTime:$('apUpTime').value,status:'Waiting'};
 if(!o.patient)return alert('Patient name required');
-if(editApp>=0){DB.appointments[editApp]=o;editApp=-1;alert('Appointment updated')}else{DB.appointments.push(o);alert('Appointment booked')}save();renderAll()}
-function nextNote(i){let a=DB.appointments[i];DB.lastNote=`<b>${DB.admin.clinic}</b><br>${a.patient}<br>Next: ${a.upcomingDate||a.date} ${a.upcomingTime||a.time}`;DB.lastNotePhone=a.followPhone||a.phone||'';DB.lastNoteText='Hello '+a.patient+', your next appointment is '+(a.upcomingDate||a.date)+' at '+(a.upcomingTime||a.time)+' at '+DB.admin.clinic;save();renderAll()}
+if(editApp>=0){DB.appointments[editApp]={...DB.appointments[editApp],...o};editApp=-1}else DB.appointments.push(o);save();renderAll();alert('Appointment saved.')}
+function nextNote(i){let a=DB.appointments[i];DB.lastNote=`${logoHTML('receiptLogo')}<b>${DB.admin.clinic}</b><br>Date: ${today()}<br>${a.patient}<br>Next Appointment: ${a.upcomingDate||a.date} ${a.upcomingTime||a.time}<br><b>${DB.admin.clinic} thanks you for trusting our services.</b>`;
+DB.lastNotePhone=a.followPhone||a.phone||'';DB.lastNoteText=DB.admin.clinic+'\nDate: '+today()+'\nHello '+a.patient+', your next appointment is '+(a.upcomingDate||a.date)+' at '+(a.upcomingTime||a.time)+'.\n'+DB.admin.clinic+' thanks you for trusting our services.';save();renderAll()}
 function renderConsult(){$('p-consult').innerHTML=`<div class="card"><h3>New Consultation</h3>
-<select id="csPatient" onchange="onPatientChange()">${patOpts()}</select><div id="csInfo" style="background:#DCFCE7;padding:10px;border-radius:12px"></div>
-<select id="csDoctor">${docOpts()}</select><textarea id="csRemarks" placeholder="Doctor Remarks"></textarea>
-<div class="row"><input id="vTemp" placeholder="Temp °C"><input id="vBP" placeholder="BP 120/80"></div><div class="row"><input id="vWeight" placeholder="Weight Kg"><input id="vSugar" placeholder="Sugar"></div>
-<textarea id="csSymptoms" placeholder="Symptoms"></textarea><textarea id="csDiag" placeholder="Diagnosis"></textarea><textarea id="csRx" placeholder="Prescription"></textarea>
-<div class="card" style="border:2px solid #EF4444"><h3>Smart Clinical Safety</h3><input id="csAllergy"><div id="safetyAlert"></div></div>
-<input id="csMedSearch" placeholder="Search medicine by symptoms" oninput="renderDispenseOpts()"><select id="csDispense" onchange="checkSafety()"></select>
-<div class="row"><input id="csQty" type="number" value="1"><button class="btn btnG" onclick="addDispense()">Add Medicine</button></div><div id="dispenseListBox"></div>
-<div class="row"><input id="csNextDate" type="date"><input id="csNextTime" type="time" value="09:00"></div>
-<div class="card" style="border:2px solid #059669"><h3>SHA Manual</h3><input id="csShaMember" placeholder="SHA Member"><input id="csShaClaim" placeholder="Claim No Manual"><input id="csShaAmount" type="number" placeholder="Amount"></div>
-<input id="csFee" type="number" value="500" oninput="renderDispenseList()">
-<select id="csPay"><option>Cash</option><option>M-Pesa</option><option>Till</option><option>Paybill</option><option>Debt</option><option>SHA / SHIF Manual</option></select>
-<input id="csRef" placeholder="Manual M-Pesa Code"><button class="btn btnG" onclick="saveConsult()">SAVE CONSULTATION</button></div>
-<div class="card"><h3>Visit History</h3>${DB.visits.slice().reverse().map(v=>`<div class="item"><div><b>${v.patient}</b><br><small>${v.diagnosis||''} ${v.vitals||''} ${v.date}</small></div><b>${money(v.total)}</b></div>`).join('')||'<p>None</p>'}</div>`;
+<label>Select Patient</label><select id="csPatient" onchange="onPatientChange()">${patOpts()}</select><div id="csInfo" style="background:#DCFCE7;padding:10px;border-radius:12px"></div>
+<label>Doctor / Clinician</label><select id="csDoctor">${docOpts()}</select>
+<label>Doctor Remarks</label><textarea id="csRemarks" placeholder="Doctor Remarks"></textarea>
+<div class="row"><div><label>Temperature (°C)</label><input id="vTemp" placeholder="e.g. 36.6"></div><div><label>Blood Pressure</label><input id="vBP" placeholder="e.g. 120/80"></div></div>
+<div class="row"><div><label>Weight (Kg)</label><input id="vWeight" placeholder="Weight"></div><div><label>Blood Sugar</label><input id="vSugar" placeholder="Sugar"></div></div>
+<label>Symptoms</label><textarea id="csSymptoms" placeholder="Symptoms"></textarea>
+<label>Diagnosis</label><textarea id="csDiag" placeholder="Diagnosis"></textarea>
+<label>Prescription</label><textarea id="csRx" placeholder="Prescription"></textarea>
+<div class="card" style="border:2px solid #EF4444"><h3>Important Information / Safety</h3><textarea id="csAllergy"></textarea><div id="safetyAlert"></div></div>
+<label>Search Medicine</label><input id="csMedSearch" placeholder="Search medicine by name or symptom" oninput="renderDispenseOpts()">
+<label>Medicine</label><select id="csDispense" onchange="checkSafety()"></select>
+<div class="row"><div><label>Quantity to Dispense</label><input id="csQty" type="number" value="1" min="1" placeholder="Quantity"></div>
+<div><label>&nbsp;</label><button class="btn btnG" onclick="addDispense()">Add Medicine</button></div></div><div id="dispenseListBox"></div>
+<label>Next Appointment Date (if required)</label><div class="row"><input id="csNextDate" type="date"><input id="csNextTime" type="time" value="09:00"></div>
+<div class="card" style="border:2px solid #059669"><h3>SHA</h3>
+<label>SHA Member Number</label><input id="csShaMember" placeholder="SHA Member">
+<label>SHA Claim Number</label><input id="csShaClaim" placeholder="SHA Claim No">
+<label>SHA Amount</label><input id="csShaAmount" type="number" placeholder="Amount"></div>
+<label>Consultation Fee</label><input id="csFee" type="number" value="500" oninput="renderDispenseList()">
+<label>Payment Method</label><select id="csPay"><option>Cash</option><option>M-Pesa</option><option>Till</option><option>Paybill</option><option>Debt</option><option>SHA</option></select>
+<label>Reference Code</label><input id="csRef" placeholder="Reference Code"><button class="btn btnG" onclick="saveConsult()">SAVE CONSULTATION</button></div>
+<div class="card"><h3>Visit History</h3>${DB.visits.slice().reverse().map(v=>`<div class="item"><div><b>${v.patient}</b><br><small>${v.diagnosis||''} ${v.date}</small></div><b>${money(v.total)}</b></div>`).join('')||'<p>None</p>'}</div>`;
 renderDispenseOpts();onPatientChange();renderDispenseList()}
-function onPatientChange(){let p=DB.patients[$('csPatient')?.value];if(!p)return;$('csInfo').innerHTML=`<b>${p.name}</b> ${p.phone||''}<br>Allergy: <b>${p.allergy||'None'}</b>`;$('csAllergy').value=p.allergy||'';$('csShaMember').value=p.sha||'';checkSafety()}
+function onPatientChange(){let p=DB.patients[$('csPatient')?.value];if(!p)return;$('csInfo').innerHTML=`<b>${p.name}</b> ${p.phone||''}<br>Important: <b>${p.allergy||'None'}</b>`;$('csAllergy').value=p.allergy||'';$('csShaMember').value=p.sha||'';checkSafety()}
 function renderDispenseOpts(){if(!$('csDispense'))return;let q=($('csMedSearch').value||'').toLowerCase();$('csDispense').innerHTML=getMeds().map((m,i)=>({m,i})).filter(x=>x.m.n.toLowerCase().includes(q)||(x.m.symptoms||'').includes(q)).map(x=>`<option value="${x.i}">${x.m.n} - ${money(x.m.price)} - Stock ${x.m.stock}</option>`).join('')}
-function checkSafety(){let m=getMeds()[$('csDispense')?.value],al=($('csAllergy')?.value||'').toLowerCase();if(!m||!$('safetyAlert'))return false;
-let danger=al&&m.n.toLowerCase().includes(al.replace('allergic to ','').trim());$('safetyAlert').innerHTML=danger?`<div class="alertBox">ALLERGY WARNING: ${al}</div>`:'';return danger}
-function addDispense(){if(checkSafety()&&!confirm('Allergy warning. Continue?'))return;let m=getMeds()[$('csDispense').value],qty=+$('csQty').value||1;
-if(!m||qty>m.stock)return alert('Not enough stock');consultDispensed.push({name:m.n,price:m.price,qty,total:m.price*qty});renderDispenseList()}
-function renderDispenseList(){if(!$('dispenseListBox'))return;let total=consultDispensed.reduce((s,d)=>s+d.total,0),items=consultDispensed.reduce((s,d)=>s+d.qty,0),fee=+$('csFee').value||0;
-$('dispenseListBox').innerHTML=consultDispensed.map((d,i)=>`<div class="item"><div><b>${d.name}</b><br><small>${money(d.price)} x ${d.qty}</small></div><div><b>${money(d.total)}</b> <button onclick="consultDispensed.splice(${i},1);renderDispenseList()">Remove</button></div></div>`).join('')
-+(consultDispensed.length?`<div class="totalBox">Medicine: ${items} - ${money(total)}<br>Consultation: ${money(fee)}<br>TOTAL TO PAY: ${money(total+fee)}</div>`:'')}
-function saveConsult(){let p=DB.patients[$('csPatient').value],med=consultDispensed.reduce((s,d)=>s+d.total,0),fee=+$('csFee').value||0,total=med+fee;
-consultDispensed.forEach(d=>{let m=getMeds().find(x=>x.n===d.name);if(m)m.stock-=d.qty;DB.dispensed.push({...d,patient:p.name,date:today(),branch:DB.selectedBranch})});
-DB.visits.push({patient:p.name,doctor:$('csDoctor').value,diagnosis:$('csDiag').value,rx:$('csRx').value,vitals:'Temp '+$('vTemp').value+' BP '+$('vBP').value,total,date:today()});
-if($('csNextDate').value)DB.appointments.push({patient:p.name,phone:p.phone||'',doctor:$('csDoctor').value,service:'Follow-up',date:$('csNextDate').value,time:$('csNextTime').value,status:'Waiting'});
-if($('csPay').value==='Debt')DB.debts.push({patient:p.name,phone:p.phone||'',total,paid:0,remaining:total,for:'Consultation + Medicine',date:today(),sentStages:[]});
-else DB.payments.push({patient:p.name,amount:total,for:'Consultation + Medicine',method:$('csPay').value,ref:$('csRef').value,date:today(),branch:DB.selectedBranch});
-if($('csShaMember').value&&$('csShaAmount').value)DB.shaClaims.push({patient:p.name,member:$('csShaMember').value,claimNo:$('csShaClaim').value||'Manual',amount:+$('csShaAmount').value,status:'Pending - Manual',date:today()});
-consultDispensed=[];save();renderAll();alert('Consultation saved '+money(total))}
+function checkSafety(){let m=getMeds()[$('csDispense')?.value],info=($('csAllergy')?.value||'').toLowerCase();if(!m||!$('safetyAlert'))return false;
+let danger=info.includes('allerg')&&info.includes(m.n.toLowerCase().split(' ')[0]);
+$('safetyAlert').innerHTML=danger?`<div class="alertBox">WARNING: Please review important patient information.</div>`:'';return danger}
+function addDispense(){if(checkSafety()&&!confirm('Safety warning. Continue?'))return;let m=getMeds()[$('csDispense').value],qty=+$('csQty').value||1;
+if(!m||qty>m.stock)return alert('Insufficient stock.');consultDispensed.push({name:m.n,price:m.price,qty,total:m.price*qty});renderDispenseList()}
+function renderDispenseList(){if(!$('dispenseListBox'))return;let total=consultDispensed.reduce((s,d)=>s+d.total,0),fee=+$('csFee').value||0;
+$('dispenseListBox').innerHTML=consultDispensed.map((d,i)=>`<div class="item"><b>${d.name} x${d.qty} @ ${money(d.price)}</b><span>${money(d.total)} <button onclick="consultDispensed.splice(${i},1);renderDispenseList()">Remove</button></span></div>`).join('')
++(consultDispensed.length?`<div class="totalBox">Drugs Total: ${money(total)}<br>Consultation Fee: ${money(fee)}<br>TOTAL TO PAY: ${money(total+fee)}</div>`:'')}
+function saveConsult(){let p=DB.patients[$('csPatient').value],items=[...consultDispensed],total=items.reduce((s,d)=>s+d.total,0)+(+$('csFee').value||0),served=servedByInfo(),next=$('csNextDate').value?$('csNextDate').value+' '+$('csNextTime').value:'';
+items.forEach(d=>{let m=getMeds().find(x=>x.n===d.name);if(m)m.stock-=d.qty;DB.dispensed.push({...d,patient:p.name,date:today(),branch:DB.selectedBranch,servedBy:served.name,servedPhone:served.phone})});
+DB.visits.push({patient:p.name,phone:p.phone||'',doctor:$('csDoctor').value,diagnosis:$('csDiag').value,rx:$('csRx').value,vitals:'Temp '+$('vTemp').value+' BP '+$('vBP').value,total,date:today(),servedBy:served.name,servedPhone:served.phone,nextAppointment:next});
+if($('csNextDate').value)DB.appointments.push({patient:p.name,phone:p.phone||'',doctor:$('csDoctor').value,service:'Follow-up',date:$('csNextDate').value,time:$('csNextTime').value,upcomingDate:$('csNextDate').value,upcomingTime:$('csNextTime').value,status:'Waiting'});
+let payment={patient:p.name,amount:total,for:'Consultation + Medicine',method:$('csPay').value,ref:$('csRef').value,date:today(),branch:DB.selectedBranch,items,servedBy:served.name,servedPhone:served.phone,nextAppointment:next};
+if($('csPay').value==='Debt')DB.debts.push({patient:p.name,phone:p.phone||'',total,paid:0,remaining:total,for:'Consultation + Medicine',date:today()});
+DB.payments.push(payment);
+if($('csShaMember').value&&$('csShaAmount').value)DB.shaClaims.push({patient:p.name,member:$('csShaMember').value,claimNo:$('csShaClaim').value||'SHA',amount:+$('csShaAmount').value,status:'Pending',date:today()});
+DB.lastReceiptData=buildReceiptData(payment);DB.lastReceiptPhone=p.phone||'';
+consultDispensed=[];save();renderAll();alert('Consultation saved. Receipt is ready in Payments.')}
 function renderPharmacy(){let meds=getMeds(),st=medStats(meds),allowed=canEdit();
-$('p-pharmacy').innerHTML=`<div class="card"><h3>Pharmacy Branch</h3>
-<select onchange="changeBranch(this.value)" ${isAdmin()?'':'disabled'}><option value="master" ${DB.selectedBranch==='master'?'selected':''}>Master Pharmacy</option>
-${DB.branches.map((b,i)=>`<option value="${i}" ${String(DB.selectedBranch)===String(i)?'selected':''}>${b.name}</option>`).join('')}</select>
-<p>${isAdmin()?'Admin can view all branches':'Locked to your branch'}</p>${isAdmin()?`<button class="btn btnG" onclick="transferMedicine()">Transfer Medicine to Branch</button>`:''}</div>
+$('p-pharmacy').innerHTML=`<div class="card"><h3>Pharmacy Branch</h3><label>Select Branch</label>
+<select onchange="changeBranch(this.value)" ${isAdmin()?'':'disabled'}><option value="master" ${DB.selectedBranch==='master'?'selected':''}>Master Pharmacy - ${DB.admin.loc}</option>
+${DB.branches.map((b,i)=>`<option value="${i}" ${String(DB.selectedBranch)===String(i)?'selected':''}>${b.name} - ${b.loc||''} - Manager: ${b.manager||''}</option>`).join('')}</select>
+<p>${isAdmin()?'Admin can view all branches: Nkubu, Maua and Timau.':'Locked to your branch.'}</p>
+${isAdmin()?`<button class="btn btn2" onclick="restoreDefaultBranches()">Restore Default Branches - Nkubu, Maua, Timau</button>
+<button class="btn btnG" onclick="transferMedicine()">Transfer Medicine to Branch</button>`:''}</div>
 <div class="card"><h3>Pharmacy Summary</h3><div class="grid3">
 <div class="stat" style="background:var(--main)"><small>Total Types</small><h2>${st.types}</h2></div>
 <div class="stat" style="background:#F59E0B"><small>Low Stock</small><h2>${meds.filter(m=>m.stock<=DB.admin.lowStock).length}</h2></div>
 <div class="stat" style="background:#EF4444"><small>Expiring Soon</small><h2>${meds.filter(m=>daysLeft(m.expiry)>=0&&daysLeft(m.expiry)<=DB.admin.expiryDays).length}</h2></div></div>
-<div class="grid3" style="margin-top:10px"><div class="stat" style="background:#059669"><small>Total Items</small><h2>${st.units}</h2></div>
+<div class="grid3" style="margin-top:10px">
+<div class="stat" style="background:#059669"><small>Total Items</small><h2>${st.units}</h2></div>
 <div class="stat" style="background:#2563EB"><small>Stock Buying Value</small><h2>${money(st.buy)}</h2></div>
 <div class="stat" style="background:#7C3AED"><small>Stock Sale Value</small><h2>${money(st.sell)}</h2></div></div>
-<p>Expected Profit: ${money(st.sell-st.buy)}</p><div class="totalBox">Dispensed Today: ${money(DB.dispensed.filter(d=>d.date===today()).reduce((s,d)=>s+d.total,0))}</div></div>
-<div class="card"><h3>Add / Edit Medicine Details</h3><p style="font-weight:bold;color:${allowed?'#059669':'#EF4444'}">${allowed?'Allowed to edit price and stock':'Only Admin can edit price and stock'}</p>
-<input id="mName" placeholder="Medicine Name" ${allowed?'':'disabled'}>
-<div class="row"><input id="mPrice" type="number" placeholder="Selling Price" ${allowed?'':'disabled'}><input id="mCost" type="number" placeholder="Buying Price" ${allowed?'':'disabled'}></div>
-<div class="row"><input id="mStock" type="number" placeholder="Stock" ${allowed?'':'disabled'}><input id="mDosage" placeholder="Dosage" ${allowed?'':'disabled'}></div>
-<div class="row"><input id="mBatch" placeholder="Batch No" ${allowed?'':'disabled'}><input id="mExpiry" type="date" ${allowed?'':'disabled'}></div>
-<input id="mSymptoms" placeholder="Symptoms" ${allowed?'':'disabled'}>
-<div class="row"><input id="mSupplier" placeholder="Supplier" ${allowed?'':'disabled'}><input id="mSupPhone" placeholder="Supplier Phone" ${allowed?'':'disabled'}></div>
-<select id="mCat" ${allowed?'':'disabled'}>${DB.medCats.map(c=>`<option>${c}</option>`).join('')}</select>
-<button class="btn ${allowed?'':'btnGray'}" onclick="saveMedicine()">${allowed?'SAVE MEDICINE':'ADMIN ONLY'}</button></div>
-<div class="card"><h3>Medicine Stock - Edit Buying, Selling & Stock Here</h3><input id="phSearch" placeholder="Search" oninput="renderMedList()">
-<select id="phFilter" onchange="renderMedList()"><option value="">All Categories</option>${DB.medCats.map(c=>`<option>${c}</option>`).join('')}<option value="soon">Expiring Soon</option><option value="expired">Expired</option><option value="low">Low Stock</option></select>
+<p>Expected Profit: ${money(st.sell-st.buy)}</p>
+<div class="totalBox">Dispensed Today: ${money(DB.dispensed.filter(d=>d.date===today()).reduce((s,d)=>s+d.total,0))}</div></div>
+<div class="card"><h3>Add / Edit Medicine Details</h3><p style="font-weight:bold;color:${allowed?'#059669':'#EF4444'}">${allowed?'Allowed to edit price and stock.':'Only Admin can edit price and stock.'}</p>
+<label>Medicine Name</label><input id="mName" placeholder="Medicine Name" ${allowed?'':'disabled'}>
+<div class="row"><div><label>Selling Price</label><input id="mPrice" type="number" placeholder="Selling Price" ${allowed?'':'disabled'}></div><div><label>Buying Price</label><input id="mCost" type="number" placeholder="Buying Price" ${allowed?'':'disabled'}></div></div>
+<div class="row"><div><label>Stock Quantity</label><input id="mStock" type="number" placeholder="Stock" ${allowed?'':'disabled'}></div><div><label>Dosage</label><input id="mDosage" placeholder="Dosage" ${allowed?'':'disabled'}></div></div>
+<div class="row"><div><label>Batch Number</label><input id="mBatch" placeholder="Batch No" ${allowed?'':'disabled'}></div><div><label>Expiry Date</label><input id="mExpiry" type="date" ${allowed?'':'disabled'}></div></div>
+<label>Symptoms</label><input id="mSymptoms" placeholder="Symptoms" ${allowed?'':'disabled'}>
+<div class="row"><div><label>Supplier</label><input id="mSupplier" placeholder="Supplier" ${allowed?'':'disabled'}></div><div><label>Supplier Phone</label><input id="mSupPhone" placeholder="Supplier Phone" ${allowed?'':'disabled'}></div></div>
+<label>Category</label><select id="mCat" ${allowed?'':'disabled'}>${DB.medCats.map(c=>`<option>${c}</option>`).join('')}</select>
+<button class="btn" onclick="saveMedicine()">SAVE MEDICINE</button></div>
+<div class="card"><h3>Medicine Stock - Edit Buying, Selling and Stock</h3><label>Search Medicine</label><input id="phSearch" placeholder="Search" oninput="renderMedList()">
+<label>Filter by Category</label><select id="phFilter" onchange="renderMedList()"><option value="">All Categories</option>${DB.medCats.map(c=>`<option>${c}</option>`).join('')}<option value="soon">Expiring Soon</option><option value="expired">Expired</option><option value="low">Low Stock</option></select>
 <div id="phList"></div></div>
-<div class="card"><h3>Dispense History</h3>${DB.dispensed.slice().reverse().map(d=>`<div class="item"><div><b>${d.name}</b><br><small>${d.patient} ${d.date}</small></div><b>${money(d.total)}</b></div>`).join('')||'<p>None</p>'}</div>`;renderMedList()}
+<div class="card"><h3>Dispense History</h3>${DB.dispensed.slice().reverse().map(d=>`<div class="item"><div><b>${d.name}</b><br><small>${d.patient} | ${d.date} | Served by ${d.servedBy||''}</small></div><b>${money(d.total)}</b></div>`).join('')||'<p>None</p>'}</div>`;renderMedList()}
 function renderMedList(){if(!$('phList'))return;let q=($('phSearch').value||'').toLowerCase(),f=$('phFilter').value,allowed=canEdit();
 $('phList').innerHTML=getMeds().map((m,i)=>({m,i})).filter(x=>(x.m.n.toLowerCase().includes(q)||(x.m.symptoms||'').includes(q))&&(!f||x.m.cat===f||(f==='low'&&x.m.stock<=DB.admin.lowStock)||(f==='expired'&&daysLeft(x.m.expiry)<0)||(f==='soon'&&daysLeft(x.m.expiry)>=0&&daysLeft(x.m.expiry)<=DB.admin.expiryDays)))
-.map(x=>`<div class="item" style="display:block"><b>${x.m.n}</b><br><small>${x.m.cat} Batch ${x.m.batch||''} Expiry ${x.m.expiry||''} ${x.m.supplier||''}</small>
+.map(x=>`<div class="item" style="display:block"><b>${x.m.n}</b><br><small>${x.m.cat} | Batch ${x.m.batch||''} | Expiry ${x.m.expiry||''} | ${x.m.supplier||''}</small>
 <div class="row"><label>Buying Price<input id="buy-${x.i}" type="number" value="${x.m.cost}" ${allowed?'':'disabled'}></label>
 <label>Selling Price<input id="sell-${x.i}" type="number" value="${x.m.price}" ${allowed?'':'disabled'}></label>
-<label>Stock<input id="stock-${x.i}" type="number" value="${x.m.stock}" ${allowed?'':'disabled'}></label></div>
-<div class="row"><button class="btn btnG" onclick="saveMedInline(${x.i})">${allowed?'Save Price & Stock':'Admin Only'}</button>
+<label>Stock Quantity<input id="stock-${x.i}" type="number" value="${x.m.stock}" ${allowed?'':'disabled'}></label></div>
+<div class="row"><button class="btn btnG" onclick="saveMedInline(${x.i})">Save Price and Stock</button>
 <button class="btn btnGray" onclick="editMedicine(${x.i})">Edit Details</button>
 <button class="btn btnRed" onclick="deleteMedicine(${x.i})">Delete</button></div></div>`).join('')}
-function saveMedInline(i){if(!canEdit())return alert('Only Admin can edit price and stock');let m=getMeds()[i];
-m.cost=+$('buy-'+i).value||0;m.price=+$('sell-'+i).value||0;m.stock=+$('stock-'+i).value||0;
-if(!m.price)return alert('Selling price required');save();renderAll();alert(m.n+' updated: Buying '+money(m.cost)+' Selling '+money(m.price)+' Stock '+m.stock)}
-function changeBranch(v){if(!isAdmin())return alert('Admin only');DB.selectedBranch=v;save();renderAll()}
-function transferMedicine(){if(DB.selectedBranch!=='master')return alert('Select Master first');
-let name=prompt('Medicine name');let m=DB.medicines.find(x=>x.n.toLowerCase()===(name||'').toLowerCase());if(!m)return alert('Not found');
-let qty=+prompt('Quantity');if(!qty||qty>m.stock)return alert('Invalid quantity');let bi=+prompt('Branch number 1-'+DB.branches.length)-1;if(!DB.branches[bi])return;
-m.stock-=qty;let bm=DB.branches[bi].medicines.find(x=>x.n===m.n);if(bm)bm.stock+=qty;else DB.branches[bi].medicines.push({...m,stock:qty});save();renderAll();alert('Transferred')}
-function saveMedicine(){if(!canEdit())return alert('Only Admin can edit price and stock');
+function saveMedInline(i){if(!canEdit())return alert('Only Admin can edit price and stock.');let m=getMeds()[i];
+m.cost=+$('buy-'+i).value||0;m.price=+$('sell-'+i).value||0;m.stock=+$('stock-'+i).value||0;save();renderAll();alert(m.n+' updated.')}
+function changeBranch(v){if(!isAdmin())return;DB.selectedBranch=v;save();renderAll()}
+function transferMedicine(){if(DB.selectedBranch!=='master')return alert('Select Master Pharmacy first.');
+let name=prompt('Medicine name'),m=DB.medicines.find(x=>x.n.toLowerCase()===(name||'').toLowerCase());if(!m)return alert('Medicine not found.');
+let qty=+prompt('Quantity to transfer');if(!qty||qty>m.stock)return alert('Invalid quantity.');
+let bi=+prompt('Branch number: 1=Nkubu, 2=Maua, 3=Timau')-1;if(!DB.branches[bi])return;
+m.stock-=qty;let bm=DB.branches[bi].medicines.find(x=>x.n===m.n);bm?bm.stock+=qty:DB.branches[bi].medicines.push({...m,stock:qty});save();renderAll();alert('Medicine transferred to '+DB.branches[bi].name)}
+function saveMedicine(){if(!canEdit())return alert('Only Admin can edit price and stock.');
 let o={n:$('mName').value,price:+$('mPrice').value,cost:+$('mCost').value||0,stock:+$('mStock').value||0,dosage:$('mDosage').value,batch:$('mBatch').value,expiry:$('mExpiry').value,symptoms:$('mSymptoms').value,supplier:$('mSupplier').value,supPhone:$('mSupPhone').value,cat:$('mCat').value};
-if(!o.n||!o.price)return alert('Name and price required');if(editMed>=0){getMeds()[editMed]=o;editMed=-1}else getMeds().push(o);save();renderAll();alert('Medicine saved')}
-function editMedicine(i){if(!canEdit())return alert('Admin only');let m=getMeds()[i];editMed=i;$('mName').value=m.n;$('mPrice').value=m.price;$('mCost').value=m.cost;$('mStock').value=m.stock;$('mDosage').value=m.dosage||'';$('mBatch').value=m.batch||'';$('mExpiry').value=m.expiry||'';$('mSymptoms').value=m.symptoms||'';$('mSupplier').value=m.supplier||'';$('mSupPhone').value=m.supPhone||'';$('mCat').value=m.cat;window.scrollTo(0,600)}
-function deleteMedicine(i){if(!canEdit())return alert('Admin only');if(confirm('Delete?')){getMeds().splice(i,1);save();renderAll()}}
+if(!o.n||!o.price)return alert('Name and selling price required.');
+if(editMed>=0){getMeds()[editMed]=o;editMed=-1}else getMeds().push(o);save();renderAll();alert('Medicine saved.')}
+function editMedicine(i){if(!canEdit())return alert('Admin only.');let m=getMeds()[i];editMed=i;$('mName').value=m.n;$('mPrice').value=m.price;$('mCost').value=m.cost;$('mStock').value=m.stock;$('mDosage').value=m.dosage||'';$('mBatch').value=m.batch||'';$('mExpiry').value=m.expiry||'';$('mSymptoms').value=m.symptoms||'';$('mSupplier').value=m.supplier||'';$('mSupPhone').value=m.supPhone||'';$('mCat').value=m.cat;window.scrollTo({top:0,behavior:'smooth'});alert('Editing medicine: '+m.n)}
+function deleteMedicine(i){if(!canEdit())return alert('Admin only.');if(confirm('Delete this medicine?')){getMeds().splice(i,1);save();renderAll()}}
 function followMsg(a){return DB.admin.followTemplate.replace('{name}',a.patient).replace('{time}',a.time).replace('{clinic}',DB.admin.clinic)}
-function renderFollowup(){let f=window.followFilter||'tomorrow',list=DB.appointments.filter(a=>f==='all'?a.date>=today():f==='today'?a.date===today():a.date===dStr(1));
-$('p-followup').innerHTML=`<div class="card"><h3>Follow-up - WhatsApp / SMS</h3><p>${navigator.onLine?'ONLINE':'OFFLINE'} Queued ${DB.whatsappQueue.length}</p>
+function thankMsg(name){return DB.admin.thankTemplate.replace('{name}',name).replace('{clinic}',DB.admin.clinic)}
+function renderFollowup(){let f=window.followFilter||'tomorrow',list=DB.appointments.filter(a=>f==='all'?isUpcoming(a)||a.date>=today():f==='today'?a.date===today():a.date===dStr(1)||a.upcomingDate===dStr(1));
+let visitsToday=DB.visits.filter(v=>v.date===today());
+$('p-followup').innerHTML=`<div class="card"><h3>Follow-up - WhatsApp / SMS</h3><p>${navigator.onLine?'ONLINE':'OFFLINE - messages will be queued'} | Queued: ${DB.whatsappQueue.length}</p>
 <label>Message Template</label><textarea id="followTemplate">${DB.admin.followTemplate}</textarea>
-<div class="row"><button class="btn" onclick="DB.admin.followTemplate=document.getElementById('followTemplate').value;save();alert('Template saved')">Save Template</button>
-<button class="btn btnGray" onclick="DB.admin.followTemplate='Hello {name}, your appointment is tomorrow at {time} at {clinic}.';save();renderAll()">Reset</button></div>
-<select onchange="window.followFilter=this.value;renderAll()"><option value="tomorrow" ${f==='tomorrow'?'selected':''}>Tomorrow</option><option value="today" ${f==='today'?'selected':''}>Today</option><option value="all" ${f==='all'?'selected':''}>All Upcoming</option></select>
-<div style="background:#ECFEFF;padding:12px;border-radius:12px"><b>Preview:</b><br>${list[0]?followMsg(list[0]):'No appointment'}</div>
+<button class="btn" onclick="DB.admin.followTemplate=document.getElementById('followTemplate').value;save();alert('Template saved.')">Save Template</button>
+<label>Filter Appointments</label><select onchange="window.followFilter=this.value;renderAll()"><option value="tomorrow" ${f==='tomorrow'?'selected':''}>Tomorrow</option><option value="today" ${f==='today'?'selected':''}>Today</option><option value="all" ${f==='all'?'selected':''}>All Upcoming</option></select>
 <button class="btn btn2" onclick="sendQueued()">Send Queued WhatsApp (${DB.whatsappQueue.length})</button>
-${list.map(a=>{let i=DB.appointments.indexOf(a);return `<div class="card" style="border:1px solid #ddd">
-<label style="display:flex;gap:8px"><input type="checkbox" style="width:auto" onchange="toggleFollow(${i},this.checked)"><b>${a.patient}</b></label>
-<small>${a.date} ${a.time} - ${a.doctor} - ${a.service}</small>
+${list.map(a=>{let i=DB.appointments.indexOf(a);return `<div class="card" style="border:1px solid #ddd"><b>${a.patient}</b><br><small>${a.date} ${a.time} - ${a.doctor} - ${a.service}</small>
 <label>Recipient Phone Number</label><input id="followPhone-${i}" placeholder="Enter WhatsApp / SMS number" value="${a.followPhone||a.phone||''}">
 <label>Recipient Name (optional)</label><input id="followName-${i}" placeholder="Mother, Husband, Next of Kin" value="${a.followName||''}">
 <div class="row"><button class="btn btnW" onclick="sendFollowWhatsApp(${i})">Send WhatsApp</button><button class="btn" onclick="sendFollowSMS(${i})">Send SMS</button></div>
-<button class="btn btnGray" onclick="saveFollowRecipient(${i})">Save Recipient Number</button></div>`}).join('')||'<p>No appointments</p>'}
+<button class="btn btnGray" onclick="saveFollowRecipient(${i})">Save Recipient Number</button></div>`}).join('')||'<p>No appointments found.</p>'}</div>
+<div class="card" style="border:2px solid #059669"><h3>Thank You Message - For Visiting the Clinic</h3>
+<label>Thank You Template</label><textarea id="thankTemplate">${DB.admin.thankTemplate}</textarea>
+<button class="btn" onclick="DB.admin.thankTemplate=document.getElementById('thankTemplate').value;save();alert('Thank you template saved.')">Save Thank You Template</button>
+<h4>Patients Who Visited Today (${visitsToday.length})</h4>
+${visitsToday.map((v,i)=>`<div class="card" style="border:1px solid #ddd"><b>${v.patient}</b><br><small>${v.diagnosis||''} | ${v.date}</small>
+<label>Recipient Phone Number</label><input id="thankPhone-${i}" placeholder="Recipient WhatsApp / SMS Number" value="${v.phone||''}">
+<div style="background:#ECFDF5;padding:10px;border-radius:12px">${thankMsg(v.patient)}</div>
+<div class="row"><button class="btn btnW" onclick="wa(document.getElementById('thankPhone-${i}').value,thankMsg('${v.patient.replace(/'/g,"")}'))">WhatsApp Thank You</button>
+<button class="btn" onclick="sendSMS(document.getElementById('thankPhone-${i}').value,thankMsg('${v.patient.replace(/'/g,"")}'))">SMS Thank You</button></div></div>`).join('')||'<p>No visits today.</p>'}
+<h4>Send Thank You to Any Patient</h4>
+<label>Select Patient</label><select id="thankPatient" onchange="thankPatientChange()">${patOpts()}</select>
+<label>Patient Name</label><input id="thankName" placeholder="Patient Name">
+<label>Recipient Phone Number</label><input id="thankPhone" placeholder="Recipient WhatsApp / SMS Number">
+<label>Message</label><textarea id="thankCustom"></textarea>
+<div class="row"><button class="btn btnW" onclick="wa(document.getElementById('thankPhone').value,document.getElementById('thankCustom').value)">WhatsApp</button>
+<button class="btn" onclick="sendSMS(document.getElementById('thankPhone').value,document.getElementById('thankCustom').value)">SMS</button></div></div>
 <div class="card" style="border:2px solid #25D366"><h3>Send to Any Number</h3>
-<input id="customName" placeholder="Recipient Name"><input id="customPhone" placeholder="WhatsApp / SMS Number">
-<textarea id="customMsg">Hello, this is ${DB.admin.clinic}. </textarea>
+<label>Recipient Name</label><input id="customName" placeholder="Recipient Name">
+<label>Recipient Phone Number</label><input id="customPhone" placeholder="WhatsApp / SMS Number">
+<label>Message</label><textarea id="customMsg">Hello, this is ${DB.admin.clinic}. </textarea>
 <div class="row"><button class="btn btnW" onclick="wa(document.getElementById('customPhone').value,document.getElementById('customMsg').value)">WhatsApp</button>
-<button class="btn" onclick="sendSMS(document.getElementById('customPhone').value,document.getElementById('customMsg').value)">SMS</button></div></div></div>`}
+<button class="btn" onclick="sendSMS(document.getElementById('customPhone').value,document.getElementById('customMsg').value)">SMS</button></div></div>`;
+thankPatientChange()}
+function thankPatientChange(){let p=DB.patients[$('thankPatient')?.value];if(!p||!$('thankName'))return;$('thankName').value=p.name;$('thankPhone').value=p.phone||'';$('thankCustom').value=thankMsg(p.name)}
 function getFollowRecipient(i){let phone=$('followPhone-'+i).value.trim(),name=$('followName-'+i).value.trim();
-if(!phone){alert('Enter recipient phone number');return null}DB.appointments[i].followPhone=phone;DB.appointments[i].followName=name;save();return{phone,name}}
-function saveFollowRecipient(i){let r=getFollowRecipient(i);if(r)alert('Recipient saved: '+(r.name||DB.appointments[i].patient)+' '+r.phone)}
-function sendFollowWhatsApp(i){let r=getFollowRecipient(i);if(!r)return;let msg=followMsg(DB.appointments[i]);if(r.name)msg='Hello '+r.name+', '+msg;wa(r.phone,msg)}
-function sendFollowSMS(i){let r=getFollowRecipient(i);if(!r)return;let msg=followMsg(DB.appointments[i]);if(r.name)msg='Hello '+r.name+', '+msg;sendSMS(r.phone,msg)}
-function toggleFollow(i,c){selectedFollow=c?[...selectedFollow,i]:selectedFollow.filter(x=>x!==i)}
+if(!phone){alert('Enter recipient phone number.');return null}
+DB.appointments[i].followPhone=phone;DB.appointments[i].followName=name;save();return{phone,name}}
+function saveFollowRecipient(i){let r=getFollowRecipient(i);if(r)alert('Recipient saved: '+r.phone)}
+function sendFollowWhatsApp(i){let r=getFollowRecipient(i);if(r)wa(r.phone,(r.name?'Hello '+r.name+', ':'')+followMsg(DB.appointments[i]))}
+function sendFollowSMS(i){let r=getFollowRecipient(i);if(r)sendSMS(r.phone,(r.name?'Hello '+r.name+', ':'')+followMsg(DB.appointments[i]))}
 const LAB=[['Blood Sugar Test','mmol/L',4,6],['Malaria Test (BS)','parasites',0,0],['Haemoglobin (Hb)','g/dL',12,17],['Typhoid Test','titre',0,80],['Urine Pus Cells','/HPF',0,5],['BP Systolic','mmHg',90,120],['Pregnancy Test','mIU/mL',0,5]].map(x=>({n:x[0],unit:x[1],low:x[2],high:x[3]}));
 function renderServices(){$('p-services').innerHTML=`<div class="card"><h3>Add / Edit Service / Lab</h3>
-<input id="svName" placeholder="Service Name"><input id="svPrice" type="number" placeholder="Fee"><input id="svCost" type="number" placeholder="Cost Price Admin only">
-<select id="svCat"><option>Consultation</option><option>Lab Test</option><option>Scan / Ultrasound</option><option>Dental</option><option>Eye Care</option><option>Antenatal</option><option>Vaccination</option></select>
-<input id="svAdmin" placeholder="Test Administrator"><input id="svSymptoms" placeholder="Symptoms"><textarea id="svRemarks" placeholder="Remarks"></textarea>
+<label>Service Name</label><input id="svName" placeholder="Service Name">
+<label>Service Fee</label><input id="svPrice" type="number" placeholder="Fee">
+<label>Cost Price</label><input id="svCost" type="number" placeholder="Cost Price">
+<label>Category</label><select id="svCat"><option>Consultation</option><option>Lab Test</option><option>Scan / Ultrasound</option><option>Dental</option><option>Eye Care</option><option>Antenatal</option><option>Vaccination</option><option>Family Planning</option><option>Physiotherapy</option><option>Minor Surgery</option></select>
+<label>Test Administrator</label><input id="svAdmin" placeholder="Test Administrator">
+<label>Symptoms</label><input id="svSymptoms" placeholder="Symptoms">
+<label>Remarks</label><textarea id="svRemarks" placeholder="Remarks"></textarea>
 <button class="btn" onclick="saveService()">SAVE SERVICE</button></div>
-<div class="card"><h3>All Services & Lab</h3><input placeholder="Search by symptoms" oninput="renderServiceList(this.value)"><div id="svList"></div></div>
+<div class="card"><h3>All Services and Lab</h3><label>Search Service</label><input placeholder="Search by name or symptoms" oninput="renderServiceList(this.value)"><div id="svList"></div></div>
 <div class="card" style="border:2px solid #2563EB"><h3>Lab Auto Interpretation</h3>
-<select id="labPatient">${patOpts()}</select><select id="labTest" onchange="onLabChange()">${LAB.map((t,i)=>`<option value="${i}">${t.n}</option>`).join('')}</select>
-<div class="row"><input id="labResult" type="number" step="any" placeholder="Result"><input id="labUnit"></div>
-<div class="row"><input id="labLow" type="number" step="any"><input id="labHigh" type="number" step="any"></div>
+<label>Select Patient</label><select id="labPatient">${patOpts()}</select>
+<label>Select Lab Test</label><select id="labTest" onchange="onLabChange()">${LAB.map((t,i)=>`<option value="${i}">${t.n}</option>`).join('')}</select>
+<div class="row"><div><label>Result</label><input id="labResult" type="number" step="any" placeholder="Result"></div><div><label>Unit</label><input id="labUnit"></div></div>
+<div class="row"><div><label>Normal Low</label><input id="labLow" type="number" step="any"></div><div><label>Normal High</label><input id="labHigh" type="number" step="any"></div></div>
 <div id="labBox" class="hidden" style="background:#EFF6FF;padding:12px;border-radius:12px"></div>
 <div class="row"><button class="btn" onclick="interpretLab()">INTERPRET RESULT</button><button class="btn btnG" onclick="saveLab()">SAVE LAB RESULT</button></div>
-${DB.labResults.slice().reverse().map(l=>`<div class="item"><b>${l.patient} ${l.test}</b><span>${l.result} ${l.status}</span></div>`).join('')}</div>
-<div class="card"><h3>SHA Manual - Service</h3><input id="svShaMember" placeholder="SHA Member"><input id="svShaClaim" placeholder="Claim No Manual"><input id="svShaAmount" type="number" placeholder="Amount">
-<button class="btn btnG" onclick="saveSHA('svShaMember','svShaClaim','svShaAmount')">SAVE SHA MANUALLY</button></div>`;renderServiceList('');onLabChange()}
-function renderServiceList(q){$('svList').innerHTML=DB.services.map((s,i)=>({s,i})).filter(x=>x.s.n.toLowerCase().includes(q.toLowerCase())||(x.s.symptoms||'').includes(q.toLowerCase()))
-.map(x=>`<div class="item"><div><b>${x.s.n}</b><br><small>${x.s.cat} ${x.s.admin||''}</small></div><div><b>${money(x.s.price)}</b> <button onclick="editService(${x.i})">Edit</button> <button onclick="if(confirm('Delete?')){DB.services.splice(${x.i},1);save();renderAll()}">Delete</button></div></div>`).join('')}
+${DB.labResults.slice().reverse().map(l=>`<div class="item"><b>${l.patient} - ${l.test}</b><span>${l.result} ${l.unit||''} ${l.status}</span></div>`).join('')}</div>
+<div class="card"><h3>SHA</h3>
+<label>SHA Member Number</label><input id="svShaMember" placeholder="SHA Member">
+<label>SHA Claim Number</label><input id="svShaClaim" placeholder="SHA Claim No">
+<label>SHA Amount</label><input id="svShaAmount" type="number" placeholder="Amount">
+<button class="btn btnG" onclick="saveSHA('svShaMember','svShaClaim','svShaAmount')">SAVE SHA</button></div>`;renderServiceList('');onLabChange()}
+function renderServiceList(q){$('svList').innerHTML=DB.services.map((s,i)=>({s,i})).filter(x=>x.s.n.toLowerCase().includes(q.toLowerCase())||(x.s.symptoms||'').toLowerCase().includes(q.toLowerCase()))
+.map(x=>`<div class="item"><div><b>${x.s.n}</b><br><small>${x.s.cat} | ${x.s.admin||''} | ${x.s.remarks||''}</small></div>
+<div><b>${money(x.s.price)}</b> <button onclick="editService(${x.i})">Edit</button> <button onclick="if(confirm('Delete?')){DB.services.splice(${x.i},1);save();renderAll()}">Delete</button></div></div>`).join('')}
 function saveService(){let o={n:$('svName').value,price:+$('svPrice').value,cost:+$('svCost').value||0,cat:$('svCat').value,admin:$('svAdmin').value,symptoms:$('svSymptoms').value,remarks:$('svRemarks').value};
-if(!o.n)return alert('Required');if(editSvc>=0){DB.services[editSvc]=o;editSvc=-1}else DB.services.push(o);save();renderAll();alert('Service saved')}
-function editService(i){let s=DB.services[i];editSvc=i;$('svName').value=s.n;$('svPrice').value=s.price;$('svCost').value=s.cost;$('svCat').value=s.cat;$('svAdmin').value=s.admin||'';$('svSymptoms').value=s.symptoms||'';$('svRemarks').value=s.remarks||''}
+if(!o.n)return alert('Service name required.');
+if(editSvc>=0){DB.services[editSvc]=o;editSvc=-1}else DB.services.push(o);save();renderAll();alert('Service saved.')}
+function editService(i){let s=DB.services[i];editSvc=i;
+$('svName').value=s.n;$('svPrice').value=s.price;$('svCost').value=s.cost||0;$('svCat').value=s.cat;
+$('svAdmin').value=s.admin||'';$('svSymptoms').value=s.symptoms||'';$('svRemarks').value=s.remarks||'';
+window.scrollTo({top:0,behavior:'smooth'});$('svName').focus();
+$('svName').style.border='2px solid #F59E0B';setTimeout(()=>$('svName').style.border='',2000);
+alert('Editing: '+s.n+'\nChange the details at the top, then press SAVE SERVICE.')}
 function onLabChange(){let t=LAB[$('labTest')?.value];if(!t)return;$('labUnit').value=t.unit;$('labLow').value=t.low;$('labHigh').value=t.high}
 function interpretLab(){let t=LAB[$('labTest').value],v=+$('labResult').value,status=v>+$('labHigh').value?'HIGH':v<+$('labLow').value?'LOW':'NORMAL';
 let o={test:t.n,result:v,unit:$('labUnit').value,status};$('labBox').classList.remove('hidden');$('labBox').innerHTML='<b>'+status+'</b>';return o}
-function saveLab(){let p=DB.patients[$('labPatient').value];DB.labResults.push({...interpretLab(),patient:p.name,date:today()});save();renderAll();alert('Lab saved')}
-function saveSHA(m,c,a){if(!$(m).value||!$(a).value)return alert('SHA required');DB.shaClaims.push({patient:'Manual Entry',member:$(m).value,claimNo:$(c).value||'Manual',amount:+$(a).value,status:'Pending - Manual',date:today()});save();renderAll();alert('SHA saved manually')}
+function saveLab(){DB.labResults.push({...interpretLab(),patient:DB.patients[$('labPatient').value].name,date:today()});save();renderAll();alert('Lab result saved.')}
+function saveSHA(m,c,a){if(!$(m).value||!$(a).value)return alert('SHA member and amount required.');
+DB.shaClaims.push({patient:'SHA Entry',member:$(m).value,claimNo:$(c).value||'SHA',amount:+$(a).value,status:'Pending',date:today()});save();renderAll();alert('SHA saved.')}
 function renderPayments(){let sum=m=>DB.payments.filter(p=>p.method===m).reduce((s,p)=>s+p.amount,0);
 $('p-payments').innerHTML=`<div class="card"><h3>Payments Summary</h3><div class="grid3">
 <div class="stat" style="background:var(--main)"><small>Today</small><h2>${money(DB.payments.filter(p=>p.date===today()).reduce((s,p)=>s+p.amount,0))}</h2></div>
 <div class="stat" style="background:#10B981"><small>Total</small><h2>${money(DB.payments.reduce((s,p)=>s+p.amount,0))}</h2></div>
 <div class="stat" style="background:#EF4444"><small>Debts</small><h2>${money(DB.debts.reduce((s,d)=>s+d.remaining,0))}</h2></div></div>
-<div class="grid3" style="margin-top:10px"><div class="stat" style="background:#059669"><small>Cash</small><h2>${money(sum('Cash'))}</h2></div>
+<div class="grid3" style="margin-top:10px">
+<div class="stat" style="background:#059669"><small>Cash</small><h2>${money(sum('Cash'))}</h2></div>
 <div class="stat" style="background:#2563EB"><small>M-Pesa</small><h2>${money(sum('M-Pesa'))}</h2></div>
-<div class="stat" style="background:#7C3AED"><small>Till</small><h2>${money(sum('Till'))}</h2></div></div></div>
-<div class="card"><h3>Record Payment - Manual Only</h3><select id="payPatient">${patOpts()}</select>
-<input id="payAmount" type="number" placeholder="Amount"><input id="payFor" placeholder="For what">
-<select id="payMethod"><option>Cash</option><option>M-Pesa</option><option>Till</option><option>Paybill</option><option>Debt</option><option>SHA / SHIF Manual</option></select>
-<input id="payRef" placeholder="Manual M-Pesa Code"><input id="payDate" type="date" value="${today()}">
-<button class="btn btnG" onclick="addPayment()">SAVE PAYMENT</button><p>No automatic STK Push. Manual code only.</p></div>
-<div class="card"><h3>Receipt & Bluetooth Printer</h3><div style="background:#ECFEFF;padding:12px;border-radius:12px">${DB.lastReceipt||'Select payment below'}</div>
-<input id="receiptPhone" placeholder="Recipient WhatsApp / SMS Number" value="${DB.lastReceiptPhone||''}">
-<div class="row"><button class="btn" onclick="window.print()">Print PDF</button>
+<div class="stat" style="background:#7C3AED"><small>Till</small><h2>${money(sum('Till'))}</h2></div></div>
+<p>Paybill: ${money(sum('Paybill'))} | SHA: ${money(sum('SHA'))}</p></div>
+<div class="card"><h3>Record Payment</h3><label>Select Patient</label><select id="payPatient">${patOpts()}</select>
+<label>Amount</label><input id="payAmount" type="number" placeholder="Amount">
+<label>Service / Description</label><input id="payFor" placeholder="Service / Description">
+<label>Payment Method</label><select id="payMethod"><option>Cash</option><option>M-Pesa</option><option>Till</option><option>Paybill</option><option>Debt</option><option>SHA</option></select>
+<label>Reference Code</label><input id="payRef" placeholder="Reference Code">
+<label>Next Appointment Date (if required)</label><input id="payNext" type="date">
+<label>Payment Date</label><input id="payDate" type="date" value="${today()}"><button class="btn btnG" onclick="addPayment()">SAVE PAYMENT</button></div>
+<div class="card"><h3>Receipt</h3><div style="background:#fff;border:1px solid #ddd;border-radius:12px">${DB.lastReceiptData?receiptHTML(DB.lastReceiptData):'<p style="padding:12px">Select a payment below.</p>'}</div>
+<label>Recipient Phone Number</label><input id="receiptPhone" placeholder="Recipient WhatsApp / SMS Number" value="${DB.lastReceiptPhone||''}">
+<div class="row"><button class="btn" onclick="printReceiptPDF()">Print PDF Receipt</button>
 <button class="btn btnW" onclick="wa(document.getElementById('receiptPhone').value,receiptText())">WhatsApp Receipt</button>
 <button class="btn" onclick="sendSMS(document.getElementById('receiptPhone').value,receiptText())">SMS Receipt</button></div>
 <button class="btn btn2" onclick="connectBluetoothPrinter()">Connect Bluetooth Printer</button>
 <button class="btn btnG" onclick="printBluetooth(receiptText())">Print Receipt via Bluetooth</button></div>
-<div class="card"><h3>SHA Manual Record</h3><input id="shaMember" placeholder="SHA Member"><input id="shaClaim" placeholder="Claim No Manual"><input id="shaAmount" type="number" placeholder="Amount">
-<button class="btn btnG" onclick="saveSHA('shaMember','shaClaim','shaAmount')">SAVE SHA MANUALLY</button>
-${DB.shaClaims.map(s=>`<div class="item"><b>${s.patient} ${s.member}</b><span>${money(s.amount)} ${s.status}</span></div>`).join('')}
-<div class="row"><button class="btn btnG" onclick="downloadCSV('SHA_CLAIMS.csv',[['Patient','Member','Claim','Amount','Status'],...DB.shaClaims.map(s=>[s.patient,s.member,s.claimNo,s.amount,s.status])])">Download SHA CSV</button>
-<button class="btn btn2" onclick="DB.shaClaims.forEach(s=>s.status='Paid');save();renderAll()">Mark All Paid</button></div></div>
-<div class="card"><h3>All Payments</h3><div class="row">${['all','Cash','M-Pesa','Paybill','Debt'].map(f=>`<button class="btn btnGray" onclick="payFilter='${f}';renderAll()">${f}</button>`).join('')}</div>
-${DB.payments.map((p,i)=>({p,i})).filter(x=>payFilter==='all'||x.p.method===payFilter).reverse().map(x=>`<div class="item"><div><b>${x.p.patient}</b><br><small>${x.p.method} ${x.p.ref||''} ${x.p.date}</small></div><div><b>${money(x.p.amount)}</b> <button onclick="showReceipt(${x.i})">Receipt</button></div></div>`).join('')}</div>
-<div class="card"><h3>Expenses</h3>${DB.expenses.map(e=>`<div class="item"><b>${e.name}</b><span>${money(e.amount)}</span></div>`).join('')}
-<div class="row"><input id="expName" placeholder="Expense"><input id="expAmount" type="number" placeholder="Amount"></div>
+<div class="card"><h3>SHA</h3>
+<label>SHA Member Number</label><input id="shaMember" placeholder="SHA Member">
+<label>SHA Claim Number</label><input id="shaClaim" placeholder="SHA Claim No">
+<label>SHA Amount</label><input id="shaAmount" type="number" placeholder="Amount">
+<button class="btn btnG" onclick="saveSHA('shaMember','shaClaim','shaAmount')">SAVE SHA</button>
+${DB.shaClaims.map(s=>`<div class="item"><b>${s.patient} - ${s.member}</b><span>${money(s.amount)} ${s.status}</span></div>`).join('')}
+<div class="row"><button class="btn btnG" onclick="downloadCSV('SHA.csv',[['Patient','Member','Claim','Amount','Status','Date'],...DB.shaClaims.map(s=>[s.patient,s.member,s.claimNo,s.amount,s.status,s.date])])">Download SHA CSV</button>
+<button class="btn btn2" onclick="DB.shaClaims.forEach(s=>s.status='Paid');save();renderAll()">Mark All SHA Paid</button></div></div>
+<div class="card"><h3>All Payments</h3>${DB.payments.slice().reverse().map((p,ri)=>{let i=DB.payments.length-1-ri;
+return `<div class="item"><div><b>${p.patient}</b><br><small>${p.method} ${p.ref||''} | ${p.date} | Served by ${p.servedBy||''}</small></div>
+<span><b>${money(p.amount)}</b> <button onclick="showReceipt(${i})">Receipt</button></span></div>`}).join('')}</div>
+<div class="card"><h3>Expenses</h3>${DB.expenses.map(e=>`<div class="item"><b>${e.name}</b><span>${money(e.amount)} ${e.date||''}</span></div>`).join('')}
+<div class="row"><div><label>Expense Name</label><input id="expName" placeholder="Expense"></div><div><label>Expense Amount</label><input id="expAmount" type="number" placeholder="Amount"></div></div>
 <button class="btn btn2" onclick="addExpense()">Add Expense</button></div>`}
 function addExpense(){DB.expenses.push({name:$('expName').value,amount:+$('expAmount').value||0,date:today()});save();renderAll()}
-function addPayment(){let p=DB.patients[$('payPatient').value];if(!p||!$('payAmount').value)return alert('Required');
-DB.payments.push({patient:p.name,amount:+$('payAmount').value,for:$('payFor').value,method:$('payMethod').value,ref:$('payRef').value,date:$('payDate').value,branch:DB.selectedBranch});save();renderAll();alert('Payment saved')}
+function addPayment(){let p=DB.patients[$('payPatient').value],served=servedByInfo();
+if(!p||!$('payAmount').value)return alert('Patient and amount required.');
+let payment={patient:p.name,amount:+$('payAmount').value,for:$('payFor').value,method:$('payMethod').value,ref:$('payRef').value,date:$('payDate').value,branch:DB.selectedBranch,items:DB.dispensed.filter(d=>d.patient===p.name&&d.date===$('payDate').value),servedBy:served.name,servedPhone:served.phone,nextAppointment:$('payNext').value};
+DB.payments.push(payment);DB.lastReceiptData=buildReceiptData(payment);DB.lastReceiptPhone=p.phone||'';save();renderAll();alert('Payment saved.')}
 function showReceipt(i){let p=DB.payments[i],pt=DB.patients.find(x=>x.name===p.patient);
-DB.lastReceipt=`<b>${DB.admin.clinic}</b><br>${p.patient}<br>${p.for} ${money(p.amount)}<br>${p.method} ${p.ref||''} ${p.date}`;DB.lastReceiptPhone=pt?.phone||'';DB.lastReceiptText='Receipt\n'+p.patient+'\n'+p.for+' '+money(p.amount)+'\n'+p.method+' '+(p.ref||'')+' '+p.date;save();renderAll()}
+DB.lastReceiptData=buildReceiptData(p);DB.lastReceipt=receiptHTML(DB.lastReceiptData);DB.lastReceiptPhone=pt?.phone||'';save();renderAll()}
 function renderDebt(){$('p-debt').innerHTML=`<div class="card"><h3>Debt Management</h3><div class="grid3">
 <div class="stat" style="background:#EF4444"><small>Total Debt</small><h2>${money(DB.debts.reduce((s,d)=>s+d.total,0))}</h2></div>
 <div class="stat" style="background:#10B981"><small>Paid</small><h2>${money(DB.debts.reduce((s,d)=>s+d.paid,0))}</h2></div>
 <div class="stat" style="background:#F59E0B"><small>Remaining</small><h2>${money(DB.debts.reduce((s,d)=>s+d.remaining,0))}</h2></div></div></div>
-<div class="card"><h3>Debt Auto Follow-up Settings</h3><div class="grid3"><input id="debtDay1" type="number" value="${DB.admin.debtDays[0]}"><input id="debtDay2" type="number" value="${DB.admin.debtDays[1]}"><input id="debtDay3" type="number" value="${DB.admin.debtDays[2]}"></div>
-<textarea id="debtTemplate">${DB.admin.debtTemplate}</textarea>
-<button class="btn" onclick="DB.admin.debtDays=[+document.getElementById('debtDay1').value,+document.getElementById('debtDay2').value,+document.getElementById('debtDay3').value];DB.admin.debtTemplate=document.getElementById('debtTemplate').value;save();alert('Settings saved')">SAVE SETTINGS</button>
-<button class="btn btnW" onclick="runDebtAuto()">RUN AUTO FOLLOW-UP NOW</button></div>
-<div class="card"><h3>Add / Edit Debt</h3><select id="debtPatient" onchange="document.getElementById('debtPhone').value=DB.patients[this.value].phone||''">${patOpts()}</select>
-<input id="debtPhone" placeholder="Recipient Phone"><div class="row"><input id="debtTotalAmt" type="number" placeholder="Total" oninput="calcDebt()"><input id="debtPaidAmt" type="number" placeholder="Paid" oninput="calcDebt()"></div>
-<div class="row"><input id="debtRemAmt" readonly placeholder="Remaining"><input id="debtDate" type="date" value="${today()}"></div><input id="debtFor" placeholder="For what">
-<button class="btn btnRed" onclick="saveDebt()">SAVE DEBT</button></div>
-<div class="card"><h3>All Debts</h3><input placeholder="Search" oninput="renderDebtList(this.value)"><div id="debtList"></div>
+<div class="card"><h3>Debt Follow-up Settings</h3><label>Follow-up Days</label>
+<div class="grid3"><input id="debtDay1" type="number" value="${DB.admin.debtDays[0]}"><input id="debtDay2" type="number" value="${DB.admin.debtDays[1]}"><input id="debtDay3" type="number" value="${DB.admin.debtDays[2]}"></div>
+<label>Debt Message Template</label><textarea id="debtTemplate">${DB.admin.debtTemplate}</textarea>
+<button class="btn" onclick="DB.admin.debtDays=[+document.getElementById('debtDay1').value,+document.getElementById('debtDay2').value,+document.getElementById('debtDay3').value];DB.admin.debtTemplate=document.getElementById('debtTemplate').value;save();alert('Settings saved.')">Save Settings</button>
+<button class="btn btnW" onclick="runDebtAuto()">Run Auto Follow-up Now</button></div>
+<div class="card"><h3>Add / Edit Debt</h3><label>Select Patient</label><select id="debtPatient" onchange="document.getElementById('debtPhone').value=DB.patients[this.value].phone||''">${patOpts()}</select>
+<label>Recipient Phone Number</label><input id="debtPhone" placeholder="Recipient Phone">
+<div class="row"><div><label>Total Debt</label><input id="debtTotalAmt" type="number" placeholder="Total" oninput="calcDebt()"></div><div><label>Amount Paid</label><input id="debtPaidAmt" type="number" placeholder="Paid" oninput="calcDebt()"></div></div>
+<div class="row"><div><label>Remaining Balance</label><input id="debtRemAmt" readonly placeholder="Remaining"></div><div><label>Debt Date</label><input id="debtDate" type="date" value="${today()}"></div></div>
+<label>Description</label><input id="debtFor" placeholder="Description"><button class="btn btnRed" onclick="saveDebt()">SAVE DEBT</button></div>
+<div class="card"><h3>All Debts</h3><label>Search Debt</label><input placeholder="Search" oninput="renderDebtList(this.value)"><div id="debtList"></div>
 <div class="row"><button class="btn btnG" onclick="downloadCSV('DEBTS.csv',[['Patient','Phone','Total','Paid','Remaining'],...DB.debts.map(d=>[d.patient,d.phone,d.total,d.paid,d.remaining])])">Download Debts CSV</button>
 <button class="btn btn2" onclick="DB.debts.forEach(d=>{d.paid=d.total;d.remaining=0});save();renderAll()">Mark All Paid</button></div></div>`;renderDebtList('')}
 function calcDebt(){if($('debtRemAmt'))$('debtRemAmt').value=Math.max(0,(+$('debtTotalAmt').value||0)-(+$('debtPaidAmt').value||0))}
 function debtMsg(d){return DB.admin.debtTemplate.replace('{name}',d.patient).replace('{remaining}',money(d.remaining)).replace('{clinic}',DB.admin.clinic).replace('{paybill}',DB.admin.paybill)}
 function renderDebtList(q){$('debtList').innerHTML=DB.debts.map((d,i)=>({d,i})).filter(x=>x.d.patient.toLowerCase().includes(q.toLowerCase())||(x.d.phone||'').includes(q))
-.map(x=>`<div class="item" style="display:block"><b>${x.d.patient}</b> Remaining ${money(x.d.remaining)}<br><small>Paid ${money(x.d.paid)}</small>
-<input id="debtPhone-${x.i}" placeholder="Recipient WhatsApp / SMS Number" value="${x.d.phone||''}">
+.map(x=>`<div class="item" style="display:block"><b>${x.d.patient}</b> Remaining ${money(x.d.remaining)}<br><small>Total ${money(x.d.total)} | Paid ${money(x.d.paid)} | ${x.d.for||''}</small>
+<label>Recipient Phone Number</label><input id="debtPhone-${x.i}" placeholder="Recipient WhatsApp / SMS Number" value="${x.d.phone||''}">
 <div class="row"><button class="btn btnG" onclick="payDebt(${x.i})">Add Payment</button><button class="btn btnGray" onclick="editDebtFn(${x.i})">Edit</button></div>
 <div class="row"><button class="btn btnW" onclick="DB.debts[${x.i}].phone=document.getElementById('debtPhone-${x.i}').value;save();wa(DB.debts[${x.i}].phone,debtMsg(DB.debts[${x.i}]))">WhatsApp</button>
 <button class="btn" onclick="DB.debts[${x.i}].phone=document.getElementById('debtPhone-${x.i}').value;save();sendSMS(DB.debts[${x.i}].phone,debtMsg(DB.debts[${x.i}]))">SMS</button></div></div>`).join('')}
-function runDebtAuto(){let n=0;DB.debts.forEach(d=>{let days=Math.floor((new Date(today())-new Date(d.date))/86400000);if(d.remaining>0&&d.phone&&DB.admin.debtDays.includes(days)){wa(d.phone,debtMsg(d));n++}});alert(n?n+' sent or queued':'None due or no phone number')}
+function runDebtAuto(){let n=0;DB.debts.forEach(d=>{let days=Math.floor((new Date(today())-new Date(d.date))/86400000);
+if(d.remaining>0&&d.phone&&DB.admin.debtDays.includes(days)){wa(d.phone,debtMsg(d));n++}});alert(n?n+' message(s) sent or queued.':'No debt follow-up due.')}
 function saveDebt(){let p=DB.patients[$('debtPatient').value],total=+$('debtTotalAmt').value,paid=+$('debtPaidAmt').value||0;
-let o={patient:p.name,phone:$('debtPhone').value,total,paid,remaining:total-paid,for:$('debtFor').value,date:$('debtDate').value,sentStages:[]};
-if(editDebt>=0){DB.debts[editDebt]=o;editDebt=-1}else DB.debts.push(o);save();renderAll();alert('Debt saved')}
-function editDebtFn(i){let d=DB.debts[i];editDebt=i;$('debtPhone').value=d.phone||'';$('debtTotalAmt').value=d.total;$('debtPaidAmt').value=d.paid;$('debtFor').value=d.for||'';calcDebt();window.scrollTo(0,0)}
+let o={patient:p.name,phone:$('debtPhone').value,total,paid,remaining:total-paid,for:$('debtFor').value,date:$('debtDate').value};
+if(editDebt>=0){DB.debts[editDebt]=o;editDebt=-1}else DB.debts.push(o);save();renderAll();alert('Debt saved.')}
+function editDebtFn(i){let d=DB.debts[i];editDebt=i;$('debtPhone').value=d.phone||'';$('debtTotalAmt').value=d.total;$('debtPaidAmt').value=d.paid;$('debtFor').value=d.for||'';calcDebt();window.scrollTo({top:0,behavior:'smooth'});alert('Editing debt: '+d.patient)}
 function payDebt(i){let a=+prompt('Amount paid now');if(!a)return;DB.debts[i].paid+=a;DB.debts[i].remaining=Math.max(0,DB.debts[i].total-DB.debts[i].paid);save();renderAll()}
 function renderReferral(){let a=DB.ambulance;$('p-referral').innerHTML=`
 <div class="card" style="border:2px solid #EF4444"><h3>Ambulance - Admin Only Edit</h3>
-<div class="grid3"><input id="ambHospital" value="${a.hospital}" ${isAdmin()?'':'disabled'}><input id="ambEmergency" value="${a.emergency}" ${isAdmin()?'':'disabled'}><input id="ambNumber" value="${a.number}" ${isAdmin()?'':'disabled'}></div>
-<div class="row"><input id="ambDriver" value="${a.driver}" ${isAdmin()?'':'disabled'}><input id="ambLocation" value="${a.location||''}" ${isAdmin()?'':'disabled'}></div>
-<select id="ambStatus" ${isAdmin()?'':'disabled'}><option ${a.status==='Available'?'selected':''}>Available</option><option ${a.status==='On Trip'?'selected':''}>On Trip</option><option>Under Maintenance</option></select>
+<label>Referral Hospital</label><input id="ambHospital" value="${a.hospital}" ${isAdmin()?'':'disabled'}>
+<label>Emergency Number</label><input id="ambEmergency" value="${a.emergency}" ${isAdmin()?'':'disabled'}>
+<label>Ambulance Number Plate</label><input id="ambNumber" value="${a.number}" ${isAdmin()?'':'disabled'}>
+<label>Driver Name</label><input id="ambDriver" value="${a.driver}" ${isAdmin()?'':'disabled'}>
+<label>Current Location</label><input id="ambLocation" value="${a.location||''}" ${isAdmin()?'':'disabled'}>
+<label>Status</label><select id="ambStatus" ${isAdmin()?'':'disabled'}><option ${a.status==='Available'?'selected':''}>Available</option><option ${a.status==='On Trip'?'selected':''}>On Trip</option><option>Under Maintenance</option></select>
 <button class="btn btnRed" onclick="saveAmbulance()">SAVE AMBULANCE</button>
 <div class="row"><button class="btn btnRed" onclick="location.href='tel:${a.emergency}'">Call Now</button><button class="btn btnW" onclick="wa('${a.emergency}','Ambulance needed at ${DB.admin.clinic}')">WhatsApp Ambulance</button></div></div>
-<div class="card"><h3>Referral</h3><select id="refPatient">${patOpts()}</select><input id="refHospital" placeholder="Hospital to Refer">
-<div class="row"><input id="refDate" type="date" value="${today()}"><select id="refDoctor">${docOpts()}</select></div>
-<select id="refUrgency"><option>Normal</option><option>Urgent</option><option>Emergency - Immediate</option></select>
-<textarea id="refReason" placeholder="Reason"></textarea><textarea id="refRecommend" placeholder="Recommendations"></textarea>
+<div class="card"><h3>Referral</h3><label>Select Patient</label><select id="refPatient">${patOpts()}</select>
+<label>Hospital to Refer</label><input id="refHospital" placeholder="Hospital to Refer">
+<div class="row"><div><label>Referral Date</label><input id="refDate" type="date" value="${today()}"></div><div><label>Referring Doctor</label><select id="refDoctor">${docOpts()}</select></div></div>
+<label>Urgency</label><select id="refUrgency"><option>Normal</option><option>Urgent</option><option>Emergency - Immediate</option></select>
+<label>Reason for Referral</label><textarea id="refReason" placeholder="Reason"></textarea>
+<label>Recommendations</label><textarea id="refRecommend" placeholder="Recommendations"></textarea>
 <button class="btn btnRed" onclick="saveReferral()">SAVE REFERRAL</button></div>
-<div class="card"><h3>All Referrals</h3>${DB.referrals.map((r,i)=>`<div class="item"><b>${r.patient} to ${r.hospital}</b><button onclick="referralLetter(${i})">Letter</button></div>`).join('')||'<p>None</p>'}</div>
+<div class="card"><h3>All Referrals</h3>${DB.referrals.map((r,i)=>`<div class="item"><div><b>${r.patient} to ${r.hospital}</b><br><small>${r.urgency||''} ${r.date||''}</small></div><button onclick="referralLetter(${i})">Letter</button></div>`).join('')||'<p>None</p>'}</div>
 <div class="card ${DB.lastReferral?'':'hidden'}"><h3>Referral Letter</h3><div>${DB.lastReferral||''}</div>
-<input id="refPhone" placeholder="Recipient WhatsApp / SMS Number" value="${DB.lastReferralPhone||''}">
-<div class="row"><button class="btn" onclick="window.print()">Print</button><button class="btn btnW" onclick="wa(document.getElementById('refPhone').value,DB.lastReferralText)">WhatsApp</button><button class="btn" onclick="sendSMS(document.getElementById('refPhone').value,DB.lastReferralText)">SMS</button></div>
+<label>Recipient Phone Number</label><input id="refPhone" placeholder="Recipient Number" value="${DB.lastReferralPhone||''}">
+<div class="row"><button class="btn" onclick="printDocumentPDF('Referral Letter',DB.lastReferralText)">Print PDF</button><button class="btn btnW" onclick="wa(document.getElementById('refPhone').value,DB.lastReferralText)">WhatsApp</button><button class="btn" onclick="sendSMS(document.getElementById('refPhone').value,DB.lastReferralText)">SMS</button></div>
 <button class="btn btnG" onclick="printBluetooth(DB.lastReferralText)">Print via Bluetooth</button></div>`}
-function saveAmbulance(){if(!isAdmin())return alert('Admin only');DB.ambulance={hospital:$('ambHospital').value,emergency:$('ambEmergency').value,number:$('ambNumber').value,driver:$('ambDriver').value,location:$('ambLocation').value,status:$('ambStatus').value};save();renderAll();alert('Ambulance saved')}
-function saveReferral(){let p=DB.patients[$('refPatient').value];DB.referrals.push({patient:p.name,phone:p.phone||'',hospital:$('refHospital').value,doctor:$('refDoctor').value,urgency:$('refUrgency').value,reason:$('refReason').value,recommend:$('refRecommend').value,date:$('refDate').value});save();renderAll();alert('Referral saved')}
-function referralLetter(i){let r=DB.referrals[i];DB.lastReferral=`<b>${DB.admin.clinic}</b><br>${r.patient} to ${r.hospital}<br>${r.reason}`;DB.lastReferralPhone=r.phone||'';DB.lastReferralText='Referral\n'+r.patient+' to '+r.hospital+'\n'+r.reason;save();renderAll()}
+function saveAmbulance(){if(!isAdmin())return alert('Admin only.');
+DB.ambulance={hospital:$('ambHospital').value,emergency:$('ambEmergency').value,number:$('ambNumber').value,driver:$('ambDriver').value,location:$('ambLocation').value,status:$('ambStatus').value};save();renderAll();alert('Ambulance saved.')}
+function saveReferral(){let p=DB.patients[$('refPatient').value];
+DB.referrals.push({patient:p.name,phone:p.phone||'',hospital:$('refHospital').value,doctor:$('refDoctor').value,urgency:$('refUrgency').value,reason:$('refReason').value,recommend:$('refRecommend').value,date:$('refDate').value});save();renderAll();alert('Referral saved.')}
+function referralLetter(i){let r=DB.referrals[i],served=servedByInfo();
+DB.lastReferral=`${logoHTML('receiptLogo')}<h3 style="text-align:center">${DB.admin.clinic}</h3><p>Date: ${today()}</p><p>${r.patient} to ${r.hospital}</p><p>${r.reason}</p><p>Served by: ${served.name} ${served.phone}</p><p><b>${DB.admin.clinic} thanks you for trusting our services.</b></p>`;
+DB.lastReferralPhone=r.phone||'';DB.lastReferralText=DB.admin.clinic+'\nDate: '+today()+'\nReferral: '+r.patient+' to '+r.hospital+'\n'+r.reason+'\nServed by: '+served.name+' '+served.phone+'\n'+DB.admin.clinic+' thanks you for trusting our services.';save();renderAll()}
 function renderDoctors(){$('p-doctors').innerHTML=`<div class="card"><h3>Add / Edit Doctor</h3>
-<input id="docName" placeholder="Doctor Name"><input id="docSpec" placeholder="Speciality"><input id="docPhone" placeholder="Phone">
-<input id="docFee" type="number" placeholder="Consultation Fee"><textarea id="docRemarks" placeholder="Doctor Remarks"></textarea>
+<label>Doctor Name</label><input id="docName" placeholder="Doctor Name">
+<label>Speciality</label><input id="docSpec" placeholder="Speciality">
+<label>Phone Number</label><input id="docPhone" placeholder="Phone">
+<label>Consultation Fee</label><input id="docFee" type="number" placeholder="Consultation Fee">
+<label>Doctor Remarks</label><textarea id="docRemarks" placeholder="Doctor Remarks"></textarea>
 <button class="btn" onclick="addDoctor()">Save Doctor</button></div>
-<div class="card"><h3>Doctors List</h3><input placeholder="Search..." oninput="renderDoctorList(this.value)"><div id="docList"></div></div>`;renderDoctorList('')}
+<div class="card"><h3>Doctors List</h3><label>Search Doctor</label><input placeholder="Search..." oninput="renderDoctorList(this.value)"><div id="docList"></div></div>`;renderDoctorList('')}
 function renderDoctorList(q){$('docList').innerHTML=DB.doctors.map((d,i)=>({d,i})).filter(x=>x.d.name.toLowerCase().includes(q.toLowerCase()))
-.map(x=>`<div class="item"><div><b>${x.d.name}</b><br><small>${x.d.spec} ${x.d.phone||''} ${x.d.remarks||''}</small></div><div><b>${money(x.d.fee)}</b> <button onclick="editDoctor(${x.i})">Edit</button> <button onclick="if(confirm('Delete?')){DB.doctors.splice(${x.i},1);save();renderAll()}">Delete</button></div></div>`).join('')}
+.map(x=>`<div class="item"><div><b>${x.d.name}</b><br><small>${x.d.spec} ${x.d.phone||''} ${x.d.remarks||''}</small></div>
+<div><b>${money(x.d.fee)}</b> <button onclick="editDoctor(${x.i})">Edit</button> <button onclick="if(confirm('Delete?')){DB.doctors.splice(${x.i},1);save();renderAll()}">Delete</button></div></div>`).join('')}
 function addDoctor(){let o={name:$('docName').value,spec:$('docSpec').value,phone:$('docPhone').value,fee:+$('docFee').value||0,remarks:$('docRemarks').value};
-if(editDoc>=0){DB.doctors[editDoc]=o;editDoc=-1}else DB.doctors.push(o);save();renderAll();alert('Doctor saved')}
-function editDoctor(i){let d=DB.doctors[i];editDoc=i;$('docName').value=d.name;$('docSpec').value=d.spec;$('docPhone').value=d.phone||'';$('docFee').value=d.fee;$('docRemarks').value=d.remarks||''}
+if(editDoc>=0){DB.doctors[editDoc]=o;editDoc=-1}else DB.doctors.push(o);save();renderAll();alert('Doctor saved.')}
+function editDoctor(i){let d=DB.doctors[i];editDoc=i;$('docName').value=d.name;$('docSpec').value=d.spec;$('docPhone').value=d.phone||'';$('docFee').value=d.fee;$('docRemarks').value=d.remarks||'';window.scrollTo({top:0,behavior:'smooth'});alert('Editing doctor: '+d.name)}
 function topCount(arr,k){let c={};arr.forEach(x=>{if(x[k])c[x[k]]=(c[x[k]]||0)+1});return Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,5)}
-function profitReport(){let allMeds=[...DB.medicines,...DB.branches.flatMap(b=>b.medicines||[])];
-let stockCostValue=allMeds.reduce((s,m)=>s+(m.cost||0)*m.stock,0),stockSaleValue=allMeds.reduce((s,m)=>s+m.price*m.stock,0);
-let revenue=DB.payments.reduce((s,p)=>s+p.amount,0),revenueToday=DB.payments.filter(p=>p.date===today()).reduce((s,p)=>s+p.amount,0);
-let medicineCost=DB.dispensed.reduce((s,d)=>{let m=allMeds.find(x=>x.n===d.name);return s+((m?m.cost||0:0)*d.qty)},0);
-let serviceCost=DB.labResults.reduce((s,l)=>{let svc=DB.services.find(x=>x.n===l.test);return s+(svc?svc.cost||0:0)},0);
-let costOfSales=medicineCost+serviceCost,grossProfit=revenue-costOfSales;
-let totalExpenses=DB.expenses.reduce((s,e)=>s+e.amount,0),expensesToday=DB.expenses.filter(e=>e.date===today()).reduce((s,e)=>s+e.amount,0);
-return{stockCostValue,stockSaleValue,stockProfit:stockSaleValue-stockCostValue,revenue,revenueToday,medicineCost,serviceCost,costOfSales,grossProfit,totalExpenses,expensesToday,netProfit:grossProfit-totalExpenses,netToday:revenueToday-expensesToday}}
-function addReportExpense(){let name=$('repExpName').value.trim(),amount=+$('repExpAmount').value||0;
-if(!name||!amount)return alert('Enter expense name and amount');DB.expenses.push({name,amount,date:today()});save();renderAll();alert('Expense saved')}
-function renderReports(){let rows=[{name:'MASTER',meds:DB.medicines,sales:branchSales('master')},...DB.branches.map((b,i)=>({name:b.name,meds:b.medicines,sales:branchSales(i)}))],pr=profitReport();
-$('p-reports').innerHTML=`<div class="card"><h3>Reports</h3><div class="grid3">
+function profitReport(){let all=[...DB.medicines,...DB.branches.flatMap(b=>b.medicines||[])];
+let stockBuy=all.reduce((s,m)=>s+(m.cost||0)*m.stock,0),stockSell=all.reduce((s,m)=>s+m.price*m.stock,0);
+let revenue=DB.payments.reduce((s,p)=>s+p.amount,0),revToday=DB.payments.filter(p=>p.date===today()).reduce((s,p)=>s+p.amount,0);
+let medCost=DB.dispensed.reduce((s,d)=>{let m=all.find(x=>x.n===d.name);return s+((m?m.cost||0:0)*d.qty)},0);
+let svcCost=DB.labResults.reduce((s,l)=>{let x=DB.services.find(v=>v.n===l.test);return s+(x?x.cost||0:0)},0);
+let cost=medCost+svcCost,gross=revenue-cost;
+let exp=DB.expenses.reduce((s,e)=>s+e.amount,0),expToday=DB.expenses.filter(e=>e.date===today()).reduce((s,e)=>s+e.amount,0);
+return{stockBuy,stockSell,stockProfit:stockSell-stockBuy,revenue,revToday,medCost,svcCost,cost,gross,exp,expToday,net:gross-exp,netToday:revToday-expToday}}
+function renderReports(){let pr=profitReport();
+let rows=[{name:'MASTER - '+DB.admin.clinic,meds:DB.medicines,sales:branchSales('master')},...DB.branches.map((b,i)=>({name:b.name+' - '+(b.loc||''),meds:b.medicines,sales:branchSales(i)}))];
+$('p-reports').innerHTML=`
+<div class="card"><h3>Reports - ${today()}</h3><div class="grid3">
 <div class="stat" style="background:var(--main)"><small>Today Patients</small><h2>${DB.visits.filter(v=>v.date===today()).length}</h2></div>
-<div class="stat" style="background:#2563EB"><small>Today Revenue</small><h2>${money(pr.revenueToday)}</h2></div>
+<div class="stat" style="background:#2563EB"><small>Today Revenue</small><h2>${money(pr.revToday)}</h2></div>
 <div class="stat" style="background:#10B981"><small>Total Revenue</small><h2>${money(pr.revenue)}</h2></div></div>
-<p>Total Patients ${DB.patients.length} | Appointments Today ${DB.appointments.filter(a=>a.date===today()).length} | Dispensed Today ${DB.dispensed.filter(d=>d.date===today()).length}<br>
-SHA Claims ${DB.shaClaims.length} ${money(DB.shaClaims.reduce((s,x)=>s+x.amount,0))} | Debt ${money(DB.debts.reduce((s,d)=>s+d.remaining,0))}<br>
-Lab Done ${DB.labResults.length} Abnormal ${DB.labResults.filter(l=>l.status!=='NORMAL').length} Normal ${DB.labResults.filter(l=>l.status==='NORMAL').length}</p></div>
-<div class="card" style="border:2px solid #059669"><h3>Profit & Loss Report</h3><div class="grid3">
-<div class="stat" style="background:#2563EB"><small>Total Revenue / Sales</small><h2>${money(pr.revenue)}</h2><small>Today ${money(pr.revenueToday)}</small></div>
-<div class="stat" style="background:#F59E0B"><small>Cost of Sales</small><h2>${money(pr.costOfSales)}</h2><small>Medicine ${money(pr.medicineCost)} + Lab ${money(pr.serviceCost)}</small></div>
-<div class="stat" style="background:#059669"><small>Gross Profit</small><h2>${money(pr.grossProfit)}</h2><small>Revenue - Cost of Sales</small></div></div>
+<p>Total Patients: ${DB.patients.length} | Appointments Today: ${DB.appointments.filter(a=>a.date===today()).length} | Upcoming: ${DB.appointments.filter(a=>isUpcoming(a)).length}<br>
+SHA: ${DB.shaClaims.length} claims - ${money(DB.shaClaims.reduce((s,x)=>s+x.amount,0))} | Debt Remaining: ${money(DB.debts.reduce((s,d)=>s+d.remaining,0))}<br>
+Lab Done: ${DB.labResults.length} | Abnormal: ${DB.labResults.filter(l=>l.status!=='NORMAL').length} | Normal: ${DB.labResults.filter(l=>l.status==='NORMAL').length}</p></div>
+<div class="card" style="border:2px solid #059669"><h3>Profit and Loss Report</h3><div class="grid3">
+<div class="stat" style="background:#2563EB"><small>Total Revenue / Sales</small><h2>${money(pr.revenue)}</h2><small>Today ${money(pr.revToday)}</small></div>
+<div class="stat" style="background:#F59E0B"><small>Cost of Sales</small><h2>${money(pr.cost)}</h2><small>Medicine ${money(pr.medCost)} + Lab ${money(pr.svcCost)}</small></div>
+<div class="stat" style="background:#059669"><small>Gross Profit</small><h2>${money(pr.gross)}</h2><small>Revenue - Cost of Sales</small></div></div>
 <div class="grid3" style="margin-top:10px">
-<div class="stat" style="background:#EF4444"><small>Total Expenses</small><h2>${money(pr.totalExpenses)}</h2><small>Today ${money(pr.expensesToday)}</small></div>
-<div class="stat" style="background:${pr.netProfit>=0?'#059669':'#EF4444'}"><small>Net Profit</small><h2>${money(pr.netProfit)}</h2><small>Gross Profit - Expenses</small></div>
+<div class="stat" style="background:#EF4444"><small>Total Expenses</small><h2>${money(pr.exp)}</h2><small>Today ${money(pr.expToday)}</small></div>
+<div class="stat" style="background:${pr.net>=0?'#059669':'#EF4444'}"><small>Net Profit</small><h2>${money(pr.net)}</h2><small>Gross Profit - Expenses</small></div>
 <div class="stat" style="background:#7C3AED"><small>Net Profit Today</small><h2>${money(pr.netToday)}</h2><small>Today Revenue - Today Expenses</small></div></div></div>
-<div class="card" style="border:2px solid #2563EB"><h3>Stock Value Report - Master + All Branches</h3><div class="grid3">
-<div class="stat" style="background:#2563EB"><small>Total Stock Buying Value</small><h2>${money(pr.stockCostValue)}</h2></div>
-<div class="stat" style="background:#059669"><small>Total Stock Sale Value</small><h2>${money(pr.stockSaleValue)}</h2></div>
+<div class="card" style="border:2px solid #2563EB"><h3>Stock Value Report - Master + Nkubu + Maua + Timau</h3><div class="grid3">
+<div class="stat" style="background:#2563EB"><small>Total Stock Buying Value</small><h2>${money(pr.stockBuy)}</h2></div>
+<div class="stat" style="background:#059669"><small>Total Stock Sale Value</small><h2>${money(pr.stockSell)}</h2></div>
 <div class="stat" style="background:#7C3AED"><small>Expected Stock Profit</small><h2>${money(pr.stockProfit)}</h2></div></div>
-<table style="margin-top:10px"><tr><th>Branch</th><th>Buying Value</th><th>Sale Value</th><th>Expected Profit</th><th>Sales</th></tr>
-${rows.map(r=>{let s=medStats(r.meds);return `<tr><td><b>${r.name}</b></td><td>${money(s.buy)}</td><td>${money(s.sell)}</td><td>${money(s.sell-s.buy)}</td><td>${money(r.sales)}</td></tr>`}).join('')}
-<tr><td><b>TOTAL ALL STOCK</b></td><td><b>${money(pr.stockCostValue)}</b></td><td><b>${money(pr.stockSaleValue)}</b></td><td><b>${money(pr.stockProfit)}</b></td><td></td></tr></table></div>
+<table style="margin-top:10px"><tr><th>Branch</th><th>Medicine Types</th><th>Total Items</th><th>Buying Value</th><th>Sale Value</th><th>Expected Profit</th><th>Sales</th></tr>
+${rows.map(r=>{let s=medStats(r.meds);return `<tr><td><b>${r.name}</b></td><td>${s.types}</td><td>${s.units}</td><td>${money(s.buy)}</td><td>${money(s.sell)}</td><td>${money(s.sell-s.buy)}</td><td>${money(r.sales)}</td></tr>`}).join('')}
+<tr><td><b>TOTAL ALL STOCK</b></td><td></td><td></td><td><b>${money(pr.stockBuy)}</b></td><td><b>${money(pr.stockSell)}</b></td><td><b>${money(pr.stockProfit)}</b></td><td></td></tr></table></div>
+<div class="card"><h3>All Medicines and Categories</h3>
+<p>${DB.medCats.map(c=>c+' ('+DB.medicines.filter(m=>m.cat===c).length+')').join(' • ')}</p>
+<table><tr><th>Medicine</th><th>Category</th><th>Stock</th><th>Buying Price</th><th>Selling Price</th><th>Buying Value</th><th>Sale Value</th><th>Expiry</th></tr>
+${DB.medicines.map(m=>`<tr><td>${m.n}</td><td>${m.cat}</td><td>${m.stock}</td><td>${money(m.cost)}</td><td>${money(m.price)}</td><td>${money((m.cost||0)*m.stock)}</td><td>${money(m.price*m.stock)}</td><td>${m.expiry||''}</td></tr>`).join('')}</table></div>
 <div class="card" style="border:2px solid #EF4444"><h3>Expenses Report</h3>
 ${DB.expenses.slice().reverse().map(e=>`<div class="item"><div><b>${e.name}</b><br><small>${e.date||''}</small></div><b>${money(e.amount)}</b></div>`).join('')||'<p>No expenses</p>'}
-<div class="totalBox" style="background:#EF4444">TOTAL EXPENSES: ${money(pr.totalExpenses)}</div>
-<div class="row"><input id="repExpName" placeholder="Expense name"><input id="repExpAmount" type="number" placeholder="Amount"></div>
-<button class="btn btnRed" onclick="addReportExpense()">Add Expense</button></div>
-<div class="card"><h3>All Medicines & Categories</h3><p>${DB.medCats.map(c=>c+' ('+DB.medicines.filter(m=>m.cat===c).length+')').join(' • ')}</p>
-<table><tr><th>Medicine</th><th>Category</th><th>Stock</th><th>Buying</th><th>Selling</th><th>Sale Value</th></tr>
-${DB.medicines.map(m=>`<tr><td>${m.n}</td><td>${m.cat}</td><td>${m.stock}</td><td>${money(m.cost)}</td><td>${money(m.price)}</td><td>${money(m.price*m.stock)}</td></tr>`).join('')}</table></div>
+<div class="totalBox" style="background:#EF4444">TOTAL EXPENSES: ${money(pr.exp)}</div>
+<div class="row"><div><label>Expense Name</label><input id="repExpName" placeholder="Expense name"></div><div><label>Expense Amount</label><input id="repExpAmount" type="number" placeholder="Amount"></div></div>
+<button class="btn btnRed" onclick="DB.expenses.push({name:document.getElementById('repExpName').value,amount:+document.getElementById('repExpAmount').value||0,date:today()});save();renderAll()">Add Expense</button></div>
 <div class="card"><h3>Top Diagnosis</h3>${topCount(DB.visits,'diagnosis').map(x=>`<div class="item"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')||'<p>None</p>'}</div>
-<div class="card"><h3>Top Medicine</h3>${topCount(DB.dispensed,'name').map(x=>`<div class="item"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')||'<p>None</p>'}</div>
-<div class="card"><h3>Expiry & Low Stock</h3>${DB.medicines.filter(m=>m.stock<=DB.admin.lowStock||daysLeft(m.expiry)<=DB.admin.expiryDays).map(m=>`<div class="item"><b>${m.n}</b><span>Stock ${m.stock} ${m.expiry}</span></div>`).join('')||'<p>None</p>'}</div>`}
+<div class="card"><h3>Top Medicine Dispensed</h3>${topCount(DB.dispensed,'name').map(x=>`<div class="item"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')||'<p>None</p>'}</div>
+<div class="card"><h3>Low Stock and Expiry Alerts</h3>
+${DB.medicines.filter(m=>m.stock<=DB.admin.lowStock||daysLeft(m.expiry)<=DB.admin.expiryDays).map(m=>`<div class="item"><b>${m.n}</b><span>Stock ${m.stock} | Expiry ${m.expiry||''}</span></div>`).join('')||'<p>None</p>'}</div>
+<div class="card"><h3>Dispensed Medicines</h3>
+${DB.dispensed.slice().reverse().map(d=>`<div class="item"><div><b>${d.name}</b><br><small>${d.patient} | ${d.date} | Served by ${d.servedBy||''}</small></div><b>${money(d.total)}</b></div>`).join('')||'<p>None</p>'}</div>`}
 function renderAdmin(){let a=DB.admin;$('p-admin').innerHTML=`
+<div class="card"><h3>Clinic Logo</h3><div class="center">${a.logo?`<img src="${a.logo}" style="width:140px;height:140px;object-fit:contain;border:1px solid #ddd;border-radius:16px">`:'<p>No logo uploaded.</p>'}</div>
+<label>Upload Clinic Logo</label><input type="file" accept="image/*" onchange="uploadLogo(event)" ${isAdmin()?'':'disabled'}>
+<button class="btn btnRed" onclick="removeLogo()">Remove Logo</button>
+<p>The logo will appear on the login screen, system header, receipts, appointment notes, referral letters and all printed PDF documents.</p></div>
 <div class="card"><h3>Admin Settings - Clinic Details</h3>
-<label>Default Language</label><select id="clinicLanguage"><option value="en" selected>English</option></select>
-<label>Clinic Name</label><input id="clinicName" value="${a.clinic}"><label>Location</label><input id="clinicLoc" value="${a.loc}">
-<label>Phone</label><input id="clinicPhone" value="${a.phone}">
-<div class="row"><input id="clinicPaybill" placeholder="Paybill" value="${a.paybill}"><input id="clinicPayAcc" placeholder="Paybill Account" value="${a.payAcc||''}"></div>
-<input id="clinicTill" placeholder="Till" value="${a.till}"><input id="clinicShif" placeholder="SHIF Code" value="${a.shif||''}"><input id="clinicEmergency" placeholder="Emergency" value="${a.emergency||''}">
-<h4>Managing Team</h4><input id="mgrPharm" value="${a.mgrPharm||''}" placeholder="Managing Pharmacist"><input id="mgrPharmPhone" value="${a.mgrPharmPhone||''}" placeholder="Pharmacist Phone">
-<input id="mgrClin" value="${a.mgrClin||''}" placeholder="Managing Clinician"><input id="mgrClinPhone" value="${a.mgrClinPhone||''}" placeholder="Clinician Phone">
-<label>Admin Username</label><input id="adminID" value="${a.id}"><label>Admin Password</label><input id="adminPass" type="password" placeholder="Leave blank to keep">
+<label>Language</label><select id="clinicLanguage"><option value="en" selected>English</option></select>
+<label>Clinic Name</label><input id="clinicName" value="${a.clinic}">
+<label>Clinic Location</label><input id="clinicLoc" value="${a.loc}">
+<label>Clinic Phone Number</label><input id="clinicPhone" value="${a.phone}">
+<div class="row"><div><label>Paybill Number</label><input id="clinicPaybill" placeholder="Paybill" value="${a.paybill}"></div><div><label>Paybill Account</label><input id="clinicPayAcc" placeholder="Paybill Account" value="${a.payAcc||''}"></div></div>
+<label>Till Number</label><input id="clinicTill" placeholder="Till" value="${a.till}">
+<label>SHA Code</label><input id="clinicShif" placeholder="SHA Code" value="${a.shif||''}">
+<label>Emergency Number</label><input id="clinicEmergency" placeholder="Emergency Number" value="${a.emergency||''}">
+<h4>Managing Team</h4>
+<label>Managing Pharmacist</label><input id="mgrPharm" value="${a.mgrPharm||''}" placeholder="Managing Pharmacist">
+<label>Pharmacist Phone Number</label><input id="mgrPharmPhone" value="${a.mgrPharmPhone||''}" placeholder="Pharmacist Phone">
+<label>Managing Clinician</label><input id="mgrClin" value="${a.mgrClin||''}" placeholder="Managing Clinician">
+<label>Clinician Phone Number</label><input id="mgrClinPhone" value="${a.mgrClinPhone||''}" placeholder="Clinician Phone">
+<label>Admin Username</label><div class="eyeWrap"><input id="adminID" type="password" value="${a.id}"><button class="eyeBtn" onclick="toggleEye('adminID',this)">👁️</button></div>
+<label>Admin Password</label><div class="eyeWrap"><input id="adminPass" type="password" placeholder="Leave blank to keep current password"><button class="eyeBtn" onclick="toggleEye('adminPass',this)">👁️</button></div>
 <label>Clinic Colour</label><div class="row">
-<button class="btn" style="background:#0E7490" onclick="setTheme('#0E7490')">Teal</button><button class="btn" style="background:#2563EB" onclick="setTheme('#2563EB')">Blue</button>
-<button class="btn" style="background:#059669" onclick="setTheme('#059669')">Green</button><button class="btn" style="background:#7C3AED" onclick="setTheme('#7C3AED')">Purple</button>
+<button class="btn" style="background:#0E7490" onclick="setTheme('#0E7490')">Teal</button>
+<button class="btn" style="background:#2563EB" onclick="setTheme('#2563EB')">Blue</button>
+<button class="btn" style="background:#059669" onclick="setTheme('#059669')">Green</button>
+<button class="btn" style="background:#7C3AED" onclick="setTheme('#7C3AED')">Purple</button>
 <button class="btn" style="background:#DC2626" onclick="setTheme('#DC2626')">Red</button></div>
-<h4>Bluetooth Printer</h4><button class="btn btn2" onclick="connectBluetoothPrinter()">Connect Bluetooth Printer</button>
-<button class="btn btnG" onclick="printBluetooth(DB.admin.clinic+'\\nBluetooth printer test OK')">Test Bluetooth Print</button>
-<h4>Auto Alerts</h4><label>Low Stock Alert Level</label><input id="lowStockVal" type="number" value="${a.lowStock}">
+<h4>Bluetooth Printer</h4>
+<button class="btn btn2" onclick="connectBluetoothPrinter()">Connect Bluetooth Printer</button>
+<button class="btn btnG" onclick="printBluetooth(DB.admin.clinic+'\\nBluetooth printer test successful.')">Test Bluetooth Print</button>
+<h4>Auto Alerts</h4>
+<label>Low Stock Alert Level</label><input id="lowStockVal" type="number" value="${a.lowStock}">
 <label>Days To Expiry Alert</label><input id="expiryDaysVal" type="number" value="${a.expiryDays}">
-<label>Default Auto Order Qty</label><input id="defaultOrderQtyVal" type="number" value="${a.defaultOrderQty}">
-<h4>Debt Follow-up Days</h4><div class="grid3"><input id="adminDebt1" type="number" value="${a.debtDays[0]}"><input id="adminDebt2" type="number" value="${a.debtDays[1]}"><input id="adminDebt3" type="number" value="${a.debtDays[2]}"></div>
+<label>Default Auto Order Quantity</label><input id="defaultOrderQtyVal" type="number" value="${a.defaultOrderQty}">
+<h4>Debt Follow-up Days</h4>
+<div class="grid3"><input id="adminDebt1" type="number" value="${a.debtDays[0]}"><input id="adminDebt2" type="number" value="${a.debtDays[1]}"><input id="adminDebt3" type="number" value="${a.debtDays[2]}"></div>
 <button class="btn" onclick="saveClinic()">Save Clinic Settings</button>
 <div class="row"><button class="btn btn2" onclick="reloadSample()">Reload Sample Data</button><button class="btn btnRed" onclick="clearAll()">Clear All Data</button></div>
 <button class="btn btnRed" onclick="resetCustomer()">RESET FOR NEW CUSTOMER</button></div>
+<div class="card" style="border:2px solid #059669"><h3>Backup - Select Destination</h3>
+<p>Offline-first system. Backup is created on this device. WhatsApp, Email, Google Drive and Google Sheets require internet when sending.</p>
+<label class="radioCard"><input type="radio" name="backupDest" value="download" checked> <b>Download</b> - Save backup file on this device</label>
+<label class="radioCard"><input type="radio" name="backupDest" value="whatsapp"> <b>WhatsApp</b> - Share backup file through WhatsApp</label>
+<label class="radioCard"><input type="radio" name="backupDest" value="email"> <b>Email</b> - Send backup by email</label>
+<label class="radioCard"><input type="radio" name="backupDest" value="drive"> <b>Google Drive</b> - Upload backup to Google Drive</label>
+<label class="radioCard"><input type="radio" name="backupDest" value="sheets"> <b>Google Sheets</b> - Export records to Google Sheets</label>
+<label>Backup Email Address</label><input id="backupEmailInput" placeholder="Backup Email Address" value="${a.backupEmail||''}">
+<label>Backup WhatsApp Number</label><input id="backupWhatsAppInput" placeholder="Backup WhatsApp Number" value="${a.backupWhatsApp||''}">
+<button class="btn btnG" onclick="runBackup()">BACKUP NOW</button>
+<button class="btn btnGray" onclick="copyBackup()">Copy Backup Text</button></div>
+<div class="card" style="border:2px solid var(--main)"><h3>Restore - Select Storage Source</h3>
+<p>Select where the backup file is stored:</p>
+<label class="radioCard"><input type="radio" name="restoreSource" value="download" checked> <b>Download / Device Storage</b> - File is on this phone or computer</label>
+<label class="radioCard"><input type="radio" name="restoreSource" value="whatsapp"> <b>WhatsApp</b> - Backup file was received through WhatsApp</label>
+<label class="radioCard"><input type="radio" name="restoreSource" value="email"> <b>Email</b> - Backup file is an email attachment</label>
+<label class="radioCard"><input type="radio" name="restoreSource" value="drive"> <b>Google Drive</b> - Backup file is stored in Google Drive</label>
+<label class="radioCard"><input type="radio" name="restoreSource" value="sheets"> <b>Google Sheets</b> - Records are stored in Google Sheets</label>
+<label class="radioCard"><input type="radio" name="restoreSource" value="paste"> <b>Paste Backup Text</b></label>
+<button class="btn btn2" onclick="runRestore()">RESTORE NOW</button>
+<input type="file" id="importFile" class="hidden" accept=".json,application/json" onchange="importBackup(event)"></div>
 <div class="card"><h3>Staff Permission - Price and Stock</h3>
 <label style="display:flex;gap:10px;font-weight:bold"><input type="checkbox" style="width:24px;height:24px" ${DB.staffPermissions.canEditPriceStock?'checked':''} ${isAdmin()?'':'disabled'} onchange="DB.staffPermissions.canEditPriceStock=this.checked;save();renderAll()"> Allow Clinician to Edit Price and Stock</label></div>
-<div class="card"><h3>Branches - Admin Only</h3><p>Master: ${a.clinic} - ${DB.medicines.length} types</p>
-${DB.branches.map((b,i)=>`<div class="item"><div><b>${b.name}</b><br><small>${b.loc} ${b.phone||''} ${b.manager||''}</small></div>
-<div><button onclick="DB.selectedBranch='${i}';save();show('pharmacy')">View</button> <button onclick="editBranchFn(${i})">Edit</button> <button onclick="if(confirm('Delete?')){DB.branches.splice(${i},1);save();renderAll()}">Delete</button></div></div>`).join('')}
-<input id="brName" placeholder="Branch Name"><div class="row"><input id="brLoc" placeholder="Location"><input id="brPhone" placeholder="Phone"></div>
-<div class="row"><input id="brManager" placeholder="Manager"><input id="brPaybill" placeholder="Paybill"></div><input id="brTill" placeholder="Till">
+<div class="card" style="border:2px solid #F59E0B"><h3>Clinic Branches - Nkubu, Maua and Timau</h3>
+<p>Master: ${a.clinic} - ${a.loc} - ${DB.medicines.length} medicine types</p>
+<button class="btn btn2" onclick="restoreDefaultBranches()">Restore Default Branches - Nkubu, Maua, Timau</button>
+<p><small>This restores missing branch information only. It does not delete patients, medicines, sales, payments or any other data.</small></p>
+${DB.branches.map((b,i)=>`<div class="item" style="display:block"><b>${b.name}</b><br><small>
+Location: ${b.loc||'-'} | Phone: ${b.phone||'Not set'}<br>
+Manager: ${b.manager||'Not set'}<br>
+Paybill: ${b.paybill||'Not set'} | Till: ${b.till||'Not set'}<br>
+Medicine Types: ${(b.medicines||[]).length} | Total Items: ${medStats(b.medicines).units} |
+Stock Buying Value: ${money(medStats(b.medicines).buy)} |
+Stock Sale Value: ${money(medStats(b.medicines).sell)} |
+Sales: ${money(branchSales(i))}</small>
+<div class="row"><button class="btn" onclick="DB.selectedBranch='${i}';save();show('pharmacy')">View Branch Pharmacy</button>
+<button class="btn btnGray" onclick="editBranchFn(${i})">Edit Branch</button>
+<button class="btn btnRed" onclick="if(confirm('Delete branch?')){DB.branches.splice(${i},1);save();renderAll()}">Delete</button></div></div>`).join('')}
+<h4>Add / Edit Branch</h4>
+<label>Branch Name</label><input id="brName" placeholder="e.g. Branch 1 - Nkubu">
+<div class="row"><div><label>Branch Location</label><input id="brLoc" placeholder="Location"></div><div><label>Branch Phone Number</label><input id="brPhone" placeholder="Phone"></div></div>
+<div class="row"><div><label>Branch Manager</label><input id="brManager" placeholder="Manager"></div><div><label>Branch Paybill</label><input id="brPaybill" placeholder="Paybill"></div></div>
+<label>Branch Till Number</label><input id="brTill" placeholder="Till">
 <button class="btn btnG" onclick="saveBranch()">SAVE BRANCH</button></div>
-<div class="card"><h3>Medicine Categories</h3>${DB.medCats.map((c,i)=>`<div class="item"><b>${c}</b><button onclick="DB.medCats.splice(${i},1);save();renderAll()">Remove</button></div>`).join('')}
-<input id="newMedCat" placeholder="New Category"><button class="btn" onclick="addCat()">Add Category</button></div>
+<div class="card"><h3>Medicine Categories</h3>
+${DB.medCats.map((c,i)=>`<div class="item"><b>${c}</b><button onclick="DB.medCats.splice(${i},1);save();renderAll()">Remove</button></div>`).join('')}
+<label>New Category Name</label><input id="newMedCat" placeholder="New Category"><button class="btn" onclick="addCat()">Add Category</button></div>
 <div class="card"><h3>Staff - Clinician / Pharmacy</h3>
-${DB.ops.map((o,i)=>`<div class="item"><div><b>${o.name}</b><br><small>Branch ${o.branch} ID ${o.id} ${o.phone}</small></div>
+${DB.ops.map((o,i)=>`<div class="item"><div><b>${o.name}</b><br><small>Branch: ${o.branch==='master'?'Master':(DB.branches[o.branch]?.name||o.branch)} | ID ${o.id} | ${o.phone}</small></div>
 <div><button onclick="editStaffFn(${i})">Edit</button> <button onclick="if(confirm('Remove staff?')){DB.ops.splice(${i},1);save();renderAll()}">Remove</button></div></div>`).join('')}
-<input id="opName" placeholder="Staff Name"><input id="opPhone" placeholder="Staff Phone - Password"><input id="opID" placeholder="Staff ID - Username">
-<select id="opBranch"><option value="master">Master</option>${DB.branches.map((b,i)=>`<option value="${i}">${b.name}</option>`).join('')}</select>
-<button class="btn btnG" onclick="saveStaff()">Save Staff</button></div>
-<div class="card"><h3>Backup</h3><button class="btn btnG" onclick="exportBackup()">Download Backup</button>
-<button class="btn btn2" onclick="document.getElementById('importFile').click()">Import Backup</button>
-<input type="file" id="importFile" class="hidden" onchange="importBackup(event)"></div>`}
+<label>Staff Name</label><input id="opName" placeholder="Staff Name">
+<label>Staff Phone Number - Password</label><div class="eyeWrap"><input id="opPhone" type="password" placeholder="Staff Phone - Password"><button class="eyeBtn" onclick="toggleEye('opPhone',this)">👁️</button></div>
+<label>Staff ID Number - Username</label><div class="eyeWrap"><input id="opID" type="password" placeholder="Staff ID - Username"><button class="eyeBtn" onclick="toggleEye('opID',this)">👁️</button></div>
+<label>Staff Branch</label><select id="opBranch"><option value="master">Master - ${a.loc}</option>${DB.branches.map((b,i)=>`<option value="${i}">${b.name} - ${b.loc||''}</option>`).join('')}</select>
+<button class="btn btnG" onclick="saveStaff()">Save Staff</button></div>`}
 function setTheme(c){DB.admin.theme=c;save();renderAll()}
 function addCat(){let v=$('newMedCat').value.trim();if(v){DB.medCats.push(v);save();renderAll()}}
-function reloadSample(){if(!confirm('Reload sample?'))return;let u=DB.currentUser;DB=buildDB();DB.currentUser=u;save();renderAll()}
-function saveClinic(){if(!isAdmin())return alert('Admin only');
-Object.assign(DB.admin,{language:$('clinicLanguage').value,clinic:$('clinicName').value,loc:$('clinicLoc').value,phone:$('clinicPhone').value,paybill:$('clinicPaybill').value,payAcc:$('clinicPayAcc').value,till:$('clinicTill').value,shif:$('clinicShif').value,emergency:$('clinicEmergency').value,mgrPharm:$('mgrPharm').value,mgrPharmPhone:$('mgrPharmPhone').value,mgrClin:$('mgrClin').value,mgrClinPhone:$('mgrClinPhone').value,id:$('adminID').value||DB.admin.id,lowStock:+$('lowStockVal').value||10,expiryDays:+$('expiryDaysVal').value||30,defaultOrderQty:+$('defaultOrderQtyVal').value||50,debtDays:[+$('adminDebt1').value,+$('adminDebt2').value,+$('adminDebt3').value]});
-if($('adminPass').value)DB.admin.pass=$('adminPass').value;save();renderAll();alert('Settings saved')}
+function reloadSample(){if(!confirm('Reload sample data?'))return;let u=DB.currentUser,logo=DB.admin.logo;DB=buildDB();DB.currentUser=u;DB.admin.logo=logo;save();renderAll()}
+function saveClinic(){if(!isAdmin())return alert('Admin only.');
+Object.assign(DB.admin,{language:'en',clinic:$('clinicName').value,loc:$('clinicLoc').value,phone:$('clinicPhone').value,paybill:$('clinicPaybill').value,payAcc:$('clinicPayAcc').value,till:$('clinicTill').value,shif:$('clinicShif').value,emergency:$('clinicEmergency').value,mgrPharm:$('mgrPharm').value,mgrPharmPhone:$('mgrPharmPhone').value,mgrClin:$('mgrClin').value,mgrClinPhone:$('mgrClinPhone').value,id:$('adminID').value||DB.admin.id,lowStock:+$('lowStockVal').value||10,expiryDays:+$('expiryDaysVal').value||30,defaultOrderQty:+$('defaultOrderQtyVal').value||50,debtDays:[+$('adminDebt1').value,+$('adminDebt2').value,+$('adminDebt3').value]});
+if($('adminPass').value)DB.admin.pass=$('adminPass').value;save();renderAll();alert('Settings saved successfully.')}
 function saveBranch(){let o={name:$('brName').value,loc:$('brLoc').value,phone:$('brPhone').value,manager:$('brManager').value,paybill:$('brPaybill').value,till:$('brTill').value,medicines:editBranch>=0?DB.branches[editBranch].medicines:[]};
-if(!o.name)return alert('Branch name required');if(editBranch>=0){DB.branches[editBranch]=o;editBranch=-1}else DB.branches.push(o);save();renderAll();alert('Branch saved')}
-function editBranchFn(i){let b=DB.branches[i];editBranch=i;$('brName').value=b.name;$('brLoc').value=b.loc;$('brPhone').value=b.phone||'';$('brManager').value=b.manager||'';$('brPaybill').value=b.paybill||'';$('brTill').value=b.till||''}
+if(!o.name)return alert('Branch name required.');
+if(editBranch>=0){DB.branches[editBranch]=o;editBranch=-1}else DB.branches.push(o);save();renderAll();alert('Branch saved: '+o.name)}
+function editBranchFn(i){let b=DB.branches[i];editBranch=i;$('brName').value=b.name;$('brLoc').value=b.loc||'';$('brPhone').value=b.phone||'';$('brManager').value=b.manager||'';$('brPaybill').value=b.paybill||'';$('brTill').value=b.till||'';
+$('brName').scrollIntoView({behavior:'smooth',block:'center'});$('brName').focus();alert('Editing branch: '+b.name+'\nLocation: '+(b.loc||'')+'\nManager: '+(b.manager||''))}
 function saveStaff(){let o={name:$('opName').value,phone:$('opPhone').value,id:$('opID').value,branch:$('opBranch').value,role:'staff'};
-if(!o.name||!o.phone||!o.id)return alert('Required');if(editStaff>=0){DB.ops[editStaff]=o;editStaff=-1}else DB.ops.push(o);save();renderAll();alert('Staff saved')}
-function editStaffFn(i){let o=DB.ops[i];editStaff=i;$('opName').value=o.name;$('opPhone').value=o.phone;$('opID').value=o.id;$('opBranch').value=o.branch}
-function clearAll(){if(!confirm('Clear all?'))return;exportBackup();['patients','visits','payments','debts','dispensed','labResults','appointments','shaClaims','expenses','referrals'].forEach(k=>DB[k]=[]);save();renderAll()}
-function resetCustomer(){if(!confirm('Reset new customer?'))return;exportBackup();['patients','visits','payments','debts','dispensed','labResults','appointments','shaClaims','expenses','referrals'].forEach(k=>DB[k]=[]);DB.admin.clinic='NEW CLINIC';save();renderAll();alert('Ready')}
-function updOffline(){$('offlineBar').style.display=navigator.onLine?'none':'block'}
-window.addEventListener('online',updOffline);window.addEventListener('offline',updOffline);updOffline();
-</script></body></html>
+if(!o.name||!o.phone||!o.id)return alert('Staff name, phone and ID required.');
+if(editStaff>=0){DB.ops[editStaff]=o;editStaff=-1}else DB.ops.push(o);save();renderAll();alert('Staff saved.')}
+function editStaffFn(i){let o=DB.ops[i];editStaff=i;$('opName').value=o.name;$('opPhone').value=o.phone;$('opID').value=o.id;$('opBranch').value=o.branch;window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});alert('Editing staff: '+o.name)}
+function clearAll(){if(!confirm('Clear all records? A backup will be downloaded first.'))return;exportBackup();
+['patients','visits','payments','debts','dispensed','labResults','appointments','shaClaims','expenses','referrals'].forEach(k=>DB[k]=[]);save();renderAll()}
+function resetCustomer(){if(!confirm('Reset for new customer? A backup will be downloaded first.'))return;exportBackup();
+['patients','visits','payments','debts','dispensed','labResults','appointments','shaClaims','expenses','referrals'].forEach(k=>DB[k]=[]);
+DB.admin.clinic='NEW CLINIC';save();renderAll();alert('System ready for new customer.')}
+window.addEventListener('online',()=>{if(DB.currentUser)renderAll()});
+window.addEventListener('offline',()=>{if(DB.currentUser)renderAll()});
+renderNav();applyLogo();
+</script></body></html> 
