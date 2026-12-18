@@ -1505,4 +1505,15 @@ alert('System has been reset to factory settings.')}
 window.addEventListener('online',()=>{if(DB.currentUser)renderAll()});
 window.addEventListener('offline',()=>{if(DB.currentUser)renderAll()});
 renderNav();applyLogo();
+function setTheme(c){
+  document.documentElement.style.setProperty('--primary', c);
+  document.querySelectorAll('button:not([onclick*="setTheme"]),.btn:not([onclick*="setTheme"]),.navBtn,.bigBtn').forEach(function(b){
+    b.style.setProperty('background', 'linear-gradient(135deg,'+c+','+c+')', 'important');
+    b.style.setProperty('background-color', c, 'important');
+    b.style.setProperty('color', '#fff', 'important');
+  });
+  localStorage.setItem('btnColour', c);
+}
+var savedColour = localStorage.getItem('btnColour');
+if(savedColour) setTheme(savedColour);
 </script></body></html>
